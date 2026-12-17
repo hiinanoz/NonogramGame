@@ -128,6 +128,84 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(model.nextPuzzle(after: t2)?.id, "s1")
         XCTAssertEqual(model.chapter(withID: "siamese")?.puzzles.count, 1)
     }
+    /// Yıldızlar en iyi çözümü tutar; daha kötü bir tekrar düşürmez.
+    func testKeepsBestStars() throws {
+        let model = try makeModel()
+        let puzzle = try XCTUnwrap(model.catalog.puzzle(withID: "t1"))
+        XCTAssertNil(model.stars(for: puzzle))
+
+        let slow = model.record(PuzzleCompletion(puzzleID: "t1", completedAt: Date(), elapsed: 30, mistakes: 1))
+        XCTAssertEqual(slow.stars, 2)
+        XCTAssertEqual(model.stars(for: puzzle), 2)
+
+        model.record(PuzzleCompletion(puzzleID: "t1", completedAt: Date(), elapsed: 5, mistakes: 0))
+        XCTAssertEqual(model.stars(for: puzzle), 4)
+
+        model.record(PuzzleCompletion(puzzleID: "t1", completedAt: Date(), elapsed: 90, mistakes: 3))
+        XCTAssertEqual(model.stars(for: puzzle), 4)
+        XCTAssertEqual(model.totalStars, 4)
+    }
+
+    /// Günlük bulmaca: güne özel kimlik, seri bugün ya da dünden geriye sayılır.
+    func testDailyPuzzleAndStreak() throws {
+        let catalog = try makeModel().catalog
+        var clock = DayKey(year: 2026, month: 10, day: 9).date.addingTimeInterval(12 * 3600)
+        let model = AppModel(
+            catalog: catalog,
+            progress: .inMemory(),
+            daily: DailyPuzzles(pool: [Puzzle(id: "pool-1", pattern: ["#"])]),
+            now: { clock }
+        )
+        let today = try XCTUnwrap(model.todaysPuzzle)
+        XCTAssertEqual(today.id, "daily-2026-10-09")
+        let found = try XCTUnwrap(model.puzzle(withID: today.id))
+        XCTAssertEqual(found.id, today.id)
+        XCTAssertFalse(model.isTodaysPuzzleSolved)
+        XCTAssertEqual(model.dailyStreak, 0)
+
+        let result = model.record(PuzzleCompletion(puzzleID: today.id, completedAt: clock, elapsed: 5, mistakes: 0))
+        XCTAssertEqual(result.stars, 4)
+        XCTAssertTrue(model.isTodaysPuzzleSolved)
+        XCTAssertEqual(model.dailyStreak, 1)
+        // Günlük bulmaca bölüm ilerlemesini etkilemez
+        XCTAssertEqual(model.completedCount, 0)
+
+        clock = clock.addingTimeInterval(24 * 3600)
+        XCTAssertFalse(model.isTodaysPuzzleSolved)
+        XCTAssertEqual(model.dailyStreak, 1)
+        clock = clock.addingTimeInterval(24 * 3600)
+        XCTAssertEqual(model.dailyStreak, 0)
+    }
+
+    /// Rozetler çözümle birlikte bir kez gelir; sıfırlayınca silinir.
+    func testAwardsBadgesOnce() throws {
+        let model = try makeModel()
+        XCTAssertTrue(model.badges.earned.isEmpty)
+
+        // 1x1 bulmaca 10 sn'de hatasız: 4 yıldız
+        XCTAssertEqual(model.record(completion("t1")).newBadges, [.fourStars])
+        XCTAssertEqual(model.record(completion("t2")).newBadges, [.graduate])
+        // Örnek katalogda tek tür var: ilk kartla tüm türler de toplanmış olur
+        XCTAssertEqual(model.record(completion("s1")).newBadges, [.firstCard, .allBreeds])
+        XCTAssertTrue(model.record(completion("s1")).newBadges.isEmpty)
+        XCTAssertEqual(model.badges.perfectRun, 4)
+
+        model.record(PuzzleCompletion(puzzleID: "t1", completedAt: Date(), elapsed: 10, mistakes: 1))
+        XCTAssertEqual(model.badges.perfectRun, 0)
+
+        model.resetProgress()
+        XCTAssertTrue(model.badges.earned.isEmpty)
+    }
+
+    func testBadgeRules() {
+        var progress = BadgeProgress(totalBreeds: 26)
+        XCTAssertTrue(Badge.allCases.allSatisfy { !$0.isEarned(progress) })
+        progress.perfectRun = 5
+        progress.collectedBreeds = 26
+        XCTAssertTrue(Badge.perfectFive.isEarned(progress))
+        XCTAssertTrue(Badge.allBreeds.isEarned(progress))
+        XCTAssertFalse(Badge.dailyWeek.isEarned(progress))
+    }
 }
 
 @MainActor

@@ -1,34 +1,45 @@
 import NonogramKit
 import SwiftUI
 
-/// Kazanılan kedi kartları. Toplam tür sayısı bilerek gösterilmez; yeni türler geldikçe koleksiyon büyür.
+/// Kedi kartları: kazanılanlar (Altın Kartlar ayrı) kazanma sırasıyla, ardından henüz
+/// tanışılmayan türler soluk ve kilitli. Kazanılan karta dokununca kart açılır.
 @MainActor
 struct CollectionView: View {
     @Environment(AppModel.self) private var model
+    @Environment(Router.self) private var router
     @Environment(\.appTheme) private var theme
     @State private var selected: CardSelection?
 
-    private let columns = [GridItem(.adaptive(minimum: 150), spacing: 14)]
+    private let columns = [GridItem(.adaptive(minimum: 100), spacing: 12)]
 
     var body: some View {
+        let others = model.breeds.filter { !model.isCollected($0) }
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 16) {
                 CollectionSummary()
+                ProgressBar(
+                    value: model.breeds.isEmpty ? 0 : Double(model.collectedBreeds.count) / Double(model.breeds.count),
+                    tint: ModeStyle.collection.tint(theme)
+                )
 
-                LazyVGrid(columns: columns, spacing: 14) {
+                LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(model.collectedCards) { selection in
-                        if let card = selection.chapter.card {
-                            Button {
-                                selected = selection
-                            } label: {
-                                BreedCardView(chapter: selection.chapter, card: card, style: .compact, isGolden: selection.isGolden)
-                            }
-                            .buttonStyle(PressableButtonStyle())
-                            .accessibilityIdentifier("collection.card.\(selection.id)")
+                        Button {
+                            selected = selection
+                        } label: {
+                            BreedTile(chapter: selection.chapter, isCollected: true, isGolden: selection.isGolden)
                         }
+                        .buttonStyle(PressableButtonStyle())
+                        .accessibilityIdentifier("collection.card.\(selection.id)")
                     }
-                    if model.hasUnmetBreeds {
-                        MysteryCardView()
+                    ForEach(others) { chapter in
+                        Button {
+                            router.push(.chapter(id: chapter.id))
+                        } label: {
+                            BreedTile(chapter: chapter, isCollected: false, isLocked: true)
+                        }
+                        .buttonStyle(PressableButtonStyle())
+                        .disabled(!model.progression.isUnlocked(chapter))
                     }
                 }
             }
@@ -77,6 +88,23 @@ struct CardDetailSheet: View {
     var unlocksGoldenGift = false
     /// Yeni kartın ekrana geliş animasyonu bitti mi? Bitene kadar düğme görünmez.
     @State private var hasArrived = false
+    @AppStorage(SettingsKeys.playMode) private var playMode = PlayMode.dopamine
+    /// Dopamin modu: "Koleksiyona Ekle"ye basınca kart küçülüp yukarı, koleksiyona uçar.
+    @State private var isFlyingAway = false
+
+    /// Dopamin modunda yeni kart önce koleksiyona uçar, sonra pencere kapanır.
+    private func addToCollection() {
+        guard isNewCard, playMode == .dopamine, !reduceMotion, !isFlyingAway else {
+            dismiss()
+            return
+        }
+        Haptics.selection()
+        withAnimation(.easeIn(duration: 0.45)) { isFlyingAway = true }
+        Task {
+            try? await Task.sleep(for: .seconds(0.5))
+            dismiss()
+        }
+    }
 
     var body: some View {
         ScrollView {
@@ -115,13 +143,16 @@ struct CardDetailSheet: View {
                             .degrees(isNewCard && !hasArrived && !reduceMotion ? -200 : 0),
                             axis: (x: 0, y: 1, z: 0), perspective: 0.6
                         )
-                        .opacity(isNewCard && !hasArrived ? 0 : 1)
+                        .opacity(isNewCard && !hasArrived ? 0 : (isFlyingAway ? 0 : 1))
+                        .scaleEffect(isFlyingAway ? 0.15 : 1)
+                        .offset(y: isFlyingAway ? -520 : 0)
+                        .rotationEffect(.degrees(isFlyingAway ? -25 : 0))
                     Label("Tap the card to flip it", systemImage: "hand.tap.fill")
                         .font(.footnote)
                         .foregroundStyle(theme.textSecondary)
                         .opacity(hasArrived || !isNewCard ? 1 : 0)
                 }
-                Button(isNewCard ? "Add to Collection" : "Close") { dismiss() }
+                Button(isNewCard ? "Add to Collection" : "Close") { addToCollection() }
                     .buttonStyle(PrimaryButtonStyle())
                     .frame(maxWidth: 360)
                     .opacity(hasArrived || !isNewCard ? 1 : 0)
@@ -130,6 +161,20 @@ struct CardDetailSheet: View {
             }
             .padding(24)
             .frame(maxWidth: .infinity)
+        }
+        // Kartı paylaş: kartın görseli, altında oyunun adı
+        .overlay(alignment: .topTrailing) {
+            if let card = chapter.card, hasArrived || !isNewCard {
+                ShareResultButton(
+                    headline: Text("Nonogram · Cat Puzzle · Cards"),
+                    message: String(localized: "I collected the \(chapter.title.resolved) card in Catgrid Collection! 🐾"),
+                    isFullArt: true
+                ) {
+                    BreedCardView(chapter: chapter, card: card, isGolden: isGolden)
+                }
+                .padding(.trailing, 16)
+                .padding(.top, 16)
+            }
         }
         .background(theme.background.ignoresSafeArea())
         .appChrome()
@@ -156,49 +201,5 @@ struct CardDetailSheet: View {
             .animation(.easeOut(duration: 1.6), value: hasArrived)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-    }
-}
-
-/// Ana sayfadaki yatay kart şeridi.
-@MainActor
-struct CollectionShelf: View {
-    @Environment(AppModel.self) private var model
-    @Environment(Router.self) private var router
-    @Environment(\.appTheme) private var theme
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text("Card Collection")
-                    .font(.title3.bold())
-                    .foregroundStyle(theme.textPrimary)
-                Spacer()
-                Button("See All") { router.push(.collection) }
-                    .accessibilityIdentifier("home.collection")
-                    .font(.subheadline.bold())
-            }
-            CollectionSummary()
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    ForEach(model.collectedCards.reversed()) { selection in
-                        if let card = selection.chapter.card {
-                            Button {
-                                router.push(.collection)
-                            } label: {
-                                BreedCardView(chapter: selection.chapter, card: card, style: .compact, isGolden: selection.isGolden)
-                                    .frame(width: 104)
-                            }
-                            .buttonStyle(PressableButtonStyle())
-                        }
-                    }
-                    if model.hasUnmetBreeds {
-                        MysteryCardView()
-                            .frame(width: 104)
-                    }
-                }
-                .padding(.vertical, 6)
-                .padding(.horizontal, 2)
-            }
-        }
     }
 }

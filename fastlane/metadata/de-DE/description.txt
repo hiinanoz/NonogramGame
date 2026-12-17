@@ -1,15 +1,35 @@
-Füll das Raster, folge den Zahlen und sieh zu, wie eine süße Pixelkatze erscheint!
+Füll das Raster, folge den Zahlen und sieh zu, wie ein verstecktes Katzenbild erscheint!
 
 Catgrid Collection ist ein gemütliches Nonogramm-Spiel (auch bekannt als Griddler oder Hanjie) für alle Katzenfans. Jedes Rätsel lässt sich mit reiner Logik lösen – raten musst du nie.
 
-25 KATZENRASSEN ZUM KENNENLERNEN
+26 KATZENRASSEN ZUM KENNENLERNEN
 Von Siamkatze und Perserkatze bis zu Maine Coon, Türkisch Van und Japanese Bobtail. Jede Rasse hat 16 Rätsel, die von leichten 5×5-Rastern bis zu kniffligen 12×12-Herausforderungen reichen.
 
 SAMMLE RASSEKARTEN
 Löse alle Rätsel einer Rasse und gewinne ihre Sammelkarte mit Herkunft, Lebenserwartung, Fell, Charakterwerten und einem spannenden Fakt. Dreh die Karte um, um mehr über die Rasse zu erfahren.
 
+KATZENRÄTSEL
+Setze in jede Farbe, jede Zeile und jede Spalte genau eine Katze, und keine zwei Katzen dürfen sich berühren. 335 Level auf vier Abenteuerkarten der Jahreszeiten, vom Frühlingsgarten bis zum Wintermärchen. Im leichten Modus werden die Felder um jede gefundene Katze automatisch durchgestrichen, im schweren Modus machst du alles selbst.
+
+NEU: MEOW CRUSH
+Kombiniere drei oder mehr Katzenleckerlis, erschaffe gestreifte Wollknäuel und Power-ups und erfülle die Ziele jedes Levels. 300 Level in den vier Gebäuden des Katzenturms, jedes Zimmer voller schläfriger Katzen.
+
+NEU: MIAU SORT
+Sortiere die Vögel, bis auf jedem Ast nur eine Art sitzt. Ist ein Ast voll, fliegen die Vögel davon und die kleine Katze darunter freut sich. 450 Level auf sechs Inseln.
+
+NEU: KATZENBLOCK
+Lege Pastellblöcke auf ein 8×8-Feld und räume volle Reihen und Spalten ab. Verkette Kombos, räume das Feld komplett leer und knacke deinen Rekord.
+
+Jederzeit pausieren: Meow Crush, Miau Sort und Katzenblock gehen genau dort weiter, wo du aufgehört hast.
+
+TAGESRÄTSEL
+Jeden Tag ein neues Experten-Nonogramm. Halte deine Serie, hole verpasste Tage nach und verdiene Wochenabzeichen.
+
+TEILEN UND WETTEIFERN
+Teile gelöste Rätsel mit Freunden und klettere in den Game Center-Bestenlisten nach oben.
+
 IN MINUTEN GELERNT
-Die Kätzchenschule bringt dir in 11 kurzen Lektionen Schritt für Schritt jede Technik bei.
+Die Kätzchenschule bringt dir in 6 kurzen Lektionen Schritt für Schritt jede Technik bei.
 
 SPIEL, WIE DU WILLST
 • Im Modus Leicht werden fertige Reihen automatisch mit X markiert, im Modus Schwer setzt du jedes X selbst
@@ -22,10 +42,11 @@ Entspannende Musik und Soundeffekte, vier Farbpaletten mit hellem und dunklem Mo
 
 CATGRID PREMIUM (OPTIONALES ABO)
 • Keine Werbung
-• 9 Goldene Rätsel für jede Rasse, insgesamt 225
+• 9 Goldene Rätsel für jede Rasse, insgesamt 234
 • Glänzende Goldene Karten für deine Sammlung
 
 Premium wird als sich automatisch verlängerndes Monats- oder Jahresabo angeboten. Die Zahlung wird bei Bestätigung des Kaufs über deinen Apple Account abgerechnet. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Du kannst es in deinen App Store-Accounteinstellungen verwalten oder kündigen.
 
 Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Datenschutzerklärung: https://uyelikposya.github.io/NonogramGame/privacy.html
+Datenschutzerklärung: https://hii.othinks.com/catgrid/privacy
+Support: https://hii.othinks.com/catgrid/support

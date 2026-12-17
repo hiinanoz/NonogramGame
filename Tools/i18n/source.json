@@ -40,10 +40,6 @@
    "en": "9 golden puzzles for every breed",
    "tr": "Her tür için 9 altın bulmaca"
   },
-  "A 0 means the line has no filled squares at all.": {
-   "en": "A 0 means the line has no filled squares at all.",
-   "tr": "0, o satırda hiç dolu kare olmadığı anlamına gelir."
-  },
   "A filled square touching the edge tells you exactly where a block begins.": {
    "en": "A filled square touching the edge tells you exactly where a block begins.",
    "tr": "Kenara değen dolu bir kare, bloğun tam olarak nerede başladığını söyler."
@@ -164,10 +160,6 @@
    "en": "Dark",
    "tr": "Koyu"
   },
-  "Empty lines": {
-   "en": "Empty lines",
-   "tr": "Boş satırlar"
-  },
   "Ends on %@": {
    "en": "Ends on %@",
    "tr": "Bitiş: %@"
@@ -284,10 +276,6 @@
    "en": "Manage Subscription",
    "tr": "Aboneliği Yönet"
   },
-  "Mark with X": {
-   "en": "Mark with X",
-   "tr": "X ile işaretle"
-  },
   "Match System": {
    "en": "Match System",
    "tr": "Sistemle Aynı"
@@ -339,10 +327,6 @@
   "No ads, 9 golden puzzles for every breed and Golden Cards. Monthly or yearly subscription.": {
    "en": "No ads, 9 golden puzzles for every breed and Golden Cards. Monthly or yearly subscription.",
    "tr": "Reklamsız oyun, her tür için 9 altın bulmaca ve Altın Kartlar. Aylık ya da yıllık abonelik."
-  },
-  "Numbers tell you how many squares in a line are filled. A 3 means three filled squares side by side. Tap a square to fill it.": {
-   "en": "Numbers tell you how many squares in a line are filled. A 3 means three filled squares side by side. Tap a square to fill it.",
-   "tr": "Sayılar bir satırda kaç karenin dolu olduğunu söyler. 3, yan yana üç dolu kare demektir. Doldurmak için bir kareye dokun."
   },
   "Origin": {
    "en": "Origin",
@@ -496,10 +480,6 @@
    "en": "Support new cat breeds and puzzles",
    "tr": "Yeni kedi türlerine ve bulmacalara destek ol"
   },
-  "Switch to the X tool to mark squares you know are empty. It keeps your thinking tidy.": {
-   "en": "Switch to the X tool to mark squares you know are empty. It keeps your thinking tidy.",
-   "tr": "Boş olduğunu bildiğin kareleri X aracıyla işaretle. Böylece kafan karışmaz."
-  },
   "Tap for a hint": {
    "en": "Tap for a hint",
    "tr": "İpucu için dokun"
@@ -507,10 +487,6 @@
   "Tap the card to flip it": {
    "en": "Tap the card to flip it",
    "tr": "Kartı çevirmek için üstüne dokun"
-  },
-  "Tap to fill": {
-   "en": "Tap to fill",
-   "tr": "Doldurmak için dokun"
   },
   "Tap to flip the card": {
    "en": "Tap to flip the card",
@@ -559,10 +535,6 @@
   "Watch an ad: +60 seconds": {
    "en": "Watch an ad: +60 seconds",
    "tr": "Reklam izle: +60 saniye"
-  },
-  "When a clue is as long as the line, the whole line is filled. Start there!": {
-   "en": "When a clue is as long as the line, the whole line is filled. Start there!",
-   "tr": "İpucu satır kadar uzunsa satırın tamamı doludur. Oradan başla!"
   },
   "Yearly plan": {
    "en": "Yearly plan",
@@ -671,6 +643,1470 @@
   "Your card is on its way…": {
    "en": "Your card is on its way…",
    "tr": "Kartın geliyor…"
+  },
+  "Pause": {
+   "en": "Pause",
+   "tr": "Duraklat"
+  },
+  "Paused": {
+   "en": "Paused",
+   "tr": "Duraklatıldı"
+  },
+  "Take a break. Your puzzle will wait for you.": {
+   "en": "Take a break. Your puzzle will wait for you.",
+   "tr": "Biraz mola ver. Bulmacan seni bekliyor."
+  },
+  "Home": {
+   "en": "Home",
+   "tr": "Ana Sayfa"
+  },
+  "Stars": {
+   "en": "Stars",
+   "tr": "Yıldız"
+  },
+  "%lld of 4 stars": {
+   "en": "%lld of 4 stars",
+   "tr": "4 yıldızdan %lld"
+  },
+  "Solve within %@ for the 4th star": {
+   "en": "Solve within %@ for the 4th star",
+   "tr": "4. yıldız için %@ içinde çöz"
+  },
+  "Daily Puzzle": {
+   "en": "Daily Puzzle",
+   "tr": "Günlük Bulmaca"
+  },
+  "%lld-day streak": {
+   "en": "%lld-day streak",
+   "tr": "%lld günlük seri"
+  },
+  "A new puzzle is waiting tomorrow.": {
+   "en": "A new puzzle is waiting tomorrow.",
+   "tr": "Yarın seni yeni bir bulmaca bekliyor."
+  },
+  "Solved! A new one tomorrow.": {
+   "en": "Solved! A new one tomorrow.",
+   "tr": "Çözüldü! Yarın yenisi gelecek."
+  },
+  "Expert · %lld×%lld": {
+   "en": "Expert · %lld×%lld",
+   "tr": "Uzman · %lld×%lld"
+  },
+  "Meowminder 🐾": {
+   "en": "Meowminder 🐾",
+   "tr": "Miyavdirim 🐾"
+  },
+  "Don't break your %lld-day streak! Today's puzzle is waiting.": {
+   "en": "Don't break your %lld-day streak! Today's puzzle is waiting.",
+   "tr": "%lld günlük serini bozma! Bugünün bulmacası seni bekliyor."
+  },
+  "The cats have a new puzzle ready for you.": {
+   "en": "The cats have a new puzzle ready for you.",
+   "tr": "Kediler senin için yeni bir bulmaca hazırladı."
+  },
+  "Today's Daily Puzzle is waiting. Can you get 4 stars?": {
+   "en": "Today's Daily Puzzle is waiting. Can you get 4 stars?",
+   "tr": "Günün bulmacası seni bekliyor. 4 yıldız alabilir misin?"
+  },
+  "A few minutes of logic, a lot of cats. Ready to play?": {
+   "en": "A few minutes of logic, a lot of cats. Ready to play?",
+   "tr": "Biraz mantık, bolca kedi. Oynamaya hazır mısın?"
+  },
+  "A new cat card could be one puzzle away!": {
+   "en": "A new cat card could be one puzzle away!",
+   "tr": "Yeni bir kedi kartı belki de bir bulmaca uzağında!"
+  },
+  "Daily reminder?": {
+   "en": "Daily reminder?",
+   "tr": "Günlük hatırlatma ister misin?"
+  },
+  "Remind Me": {
+   "en": "Remind Me",
+   "tr": "Hatırlat"
+  },
+  "Not Now": {
+   "en": "Not Now",
+   "tr": "Şimdi Değil"
+  },
+  "We'll send one gentle reminder a day, only on days you haven't played. You can change this in Settings.": {
+   "en": "We'll send one gentle reminder a day, only on days you haven't played. You can change this in Settings.",
+   "tr": "Günde tek bir nazik hatırlatma göndeririz, yalnızca oynamadığın günlerde. Bunu Ayarlar'dan değiştirebilirsin."
+  },
+  "Reminders": {
+   "en": "Reminders",
+   "tr": "Hatırlatmalar"
+  },
+  "Daily Reminder": {
+   "en": "Daily Reminder",
+   "tr": "Günlük Hatırlatma"
+  },
+  "Time": {
+   "en": "Time",
+   "tr": "Saat"
+  },
+  "Only on days you haven't played.": {
+   "en": "Only on days you haven't played.",
+   "tr": "Yalnızca oynamadığın günlerde."
+  },
+  "Notifications are off": {
+   "en": "Notifications are off",
+   "tr": "Bildirimler kapalı"
+  },
+  "Open Settings": {
+   "en": "Open Settings",
+   "tr": "Ayarları Aç"
+  },
+  "To get reminders, allow notifications for Catgrid in Settings.": {
+   "en": "To get reminders, allow notifications for Catgrid in Settings.",
+   "tr": "Hatırlatma almak için Ayarlar'dan Catgrid bildirimlerine izin ver."
+  },
+  "Badges": {
+   "en": "Badges",
+   "tr": "Rozetler"
+  },
+  "New badge: %@": {
+   "en": "New badge: %@",
+   "tr": "Yeni rozet: %@"
+  },
+  "Graduate": {
+   "en": "Graduate",
+   "tr": "Mezun"
+  },
+  "First Card": {
+   "en": "First Card",
+   "tr": "İlk Kart"
+  },
+  "Cat Collector": {
+   "en": "Cat Collector",
+   "tr": "Kedi Koleksiyoncusu"
+  },
+  "Cat Expert": {
+   "en": "Cat Expert",
+   "tr": "Kedi Uzmanı"
+  },
+  "Cat Encyclopedia": {
+   "en": "Cat Encyclopedia",
+   "tr": "Kedi Ansiklopedisi"
+  },
+  "Golden Touch": {
+   "en": "Golden Touch",
+   "tr": "Altın Dokunuş"
+  },
+  "Purrfect Score": {
+   "en": "Purrfect Score",
+   "tr": "Kusursuz Puan"
+  },
+  "Flawless Five": {
+   "en": "Flawless Five",
+   "tr": "Kusursuz Beşli"
+  },
+  "Daily Habit": {
+   "en": "Daily Habit",
+   "tr": "Günlük Alışkanlık"
+  },
+  "Puzzle Master": {
+   "en": "Puzzle Master",
+   "tr": "Bulmaca Ustası"
+  },
+  "Star Hunter": {
+   "en": "Star Hunter",
+   "tr": "Yıldız Avcısı"
+  },
+  "Collect your first cat card.": {
+   "en": "Collect your first cat card.",
+   "tr": "İlk kedi kartını topla."
+  },
+  "Collect 5 cat breeds.": {
+   "en": "Collect 5 cat breeds.",
+   "tr": "5 kedi türü topla."
+  },
+  "Collect 10 cat breeds.": {
+   "en": "Collect 10 cat breeds.",
+   "tr": "10 kedi türü topla."
+  },
+  "Collect every cat breed.": {
+   "en": "Collect every cat breed.",
+   "tr": "Tüm kedi türlerini topla."
+  },
+  "Win your first Golden Card.": {
+   "en": "Win your first Golden Card.",
+   "tr": "İlk Altın Kartını kazan."
+  },
+  "Get 4 stars on a puzzle.": {
+   "en": "Get 4 stars on a puzzle.",
+   "tr": "Bir bulmacadan 4 yıldız al."
+  },
+  "Solve 5 puzzles in a row without a mistake.": {
+   "en": "Solve 5 puzzles in a row without a mistake.",
+   "tr": "Art arda 5 bulmacayı hatasız çöz."
+  },
+  "Solve the Daily Puzzle 7 days in a row.": {
+   "en": "Solve the Daily Puzzle 7 days in a row.",
+   "tr": "Günlük Bulmaca'yı 7 gün üst üste çöz."
+  },
+  "Solve 100 puzzles.": {
+   "en": "Solve 100 puzzles.",
+   "tr": "100 bulmaca çöz."
+  },
+  "Collect 100 stars.": {
+   "en": "Collect 100 stars.",
+   "tr": "100 yıldız topla."
+  },
+  "Breed Story": {
+   "en": "Breed Story",
+   "tr": "Türün Hikâyesi"
+  },
+  "Care Guide": {
+   "en": "Care Guide",
+   "tr": "Bakım Rehberi"
+  },
+  "Weight": {
+   "en": "Weight",
+   "tr": "Kilo"
+  },
+  "Finish Muffin's School.": {
+   "en": "Finish Muffin's School.",
+   "tr": "Muffin'in Okulu'nu bitir."
+  },
+  "Your first square": {
+   "en": "Your first square",
+   "tr": "İlk karen"
+  },
+  "Hi, I'm Muffin! The 1 next to the row means one square is filled. The 1 above a column shows which one. Tap it!": {
+   "en": "Hi, I'm Muffin! The 1 next to the row means one square is filled. The 1 above a column shows which one. Tap it!",
+   "tr": "Merhaba, ben Muffin! Satırın yanındaki 1, o satırda bir karenin dolu olduğunu söyler. Sütunun üstündeki 1 hangisi olduğunu gösterir. Ona dokun!"
+  },
+  "Tip: pick your favorite colors in Settings → Color Palette.": {
+   "en": "Tip: pick your favorite colors in Settings → Color Palette.",
+   "tr": "İpucu: En sevdiğin renkleri Ayarlar → Renk Paleti'nden seçebilirsin."
+  },
+  "Tip: you can turn the music off in Settings → Sound.": {
+   "en": "Tip: you can turn the music off in Settings → Sound.",
+   "tr": "İpucu: Müziği Ayarlar → Ses bölümünden kapatabilirsin."
+  },
+  "Stuck? Pet the little cat below the board and it will show you a line to look at.": {
+   "en": "Stuck? Pet the little cat below the board and it will show you a line to look at.",
+   "tr": "Takıldın mı? Tahtanın altındaki küçük kediyi sev, sana bakman gereken satırı göstersin."
+  },
+  "Tip: pause any time with the button at the top right.": {
+   "en": "Tip: pause any time with the button at the top right.",
+   "tr": "İpucu: Sağ üstteki düğmeyle istediğin zaman duraklatabilirsin."
+  },
+  "Skip tutorial": {
+   "en": "Skip tutorial",
+   "tr": "Eğitimi atla"
+  },
+  "Skip the tutorial?": {
+   "en": "Skip the tutorial?",
+   "tr": "Eğitim atlansın mı?"
+  },
+  "The first cat breed opens right away. You can come back to Muffin's School any time from All Levels.": {
+   "en": "The first cat breed opens right away. You can come back to Muffin's School any time from All Levels.",
+   "tr": "İlk kedi türü hemen açılır. Muffin'in Okulu'na istediğin zaman Tüm Bölümler'den dönebilirsin."
+  },
+  "Play Style": {
+   "en": "Play Style",
+   "tr": "Oyun Tarzı"
+  },
+  "Calm and simple: soft music, no distractions.": {
+   "en": "Calm and simple: soft music, no distractions.",
+   "tr": "Sakin ve sade: yumuşak müzik, dikkat dağıtan hiçbir şey yok."
+  },
+  "Sparkles for every line, celebrations for every puzzle and upbeat music.": {
+   "en": "Sparkles for every line, celebrations for every puzzle and upbeat music.",
+   "tr": "Her satırda parıltı, her bulmacada kutlama ve hareketli müzik."
+  },
+  "Zoom out": {
+   "en": "Zoom out",
+   "tr": "Uzaklaştır"
+  },
+  "Calm": {
+   "en": "Calm",
+   "tr": "Sakin"
+  },
+  "Energetic": {
+   "en": "Energetic",
+   "tr": "Enerjik"
+  },
+  "Tip: like it calm or lively? Pick Calm or Energetic mode in Settings → Play Style.": {
+   "en": "Tip: like it calm or lively? Pick Calm or Energetic mode in Settings → Play Style.",
+   "tr": "İpucu: Sakin mi seversin, hareketli mi? Ayarlar → Oyun Tarzı'ndan Sakin ya da Enerjik modu seç."
+  },
+  "Start Over": {
+   "en": "Start Over",
+   "tr": "Baştan Başla"
+  },
+  "Zeros and crosses": {
+   "en": "Zeros and crosses",
+   "tr": "Sıfırlar ve çarpılar"
+  },
+  "Blocks side by side": {
+   "en": "Blocks side by side",
+   "tr": "Yan yana kareler"
+  },
+  "Your turn": {
+   "en": "Your turn",
+   "tr": "Sıra sende"
+  },
+  "Numbers show how many squares in a row are filled. A 0 means the row has no filled squares. Tap the X below to add crosses.": {
+   "en": "Numbers show how many squares in a row are filled. A 0 means the row has no filled squares. Tap the X below to add crosses.",
+   "tr": "Sayılar bir satırda kaç karenin dolu olduğunu gösterir. 0, satırda dolu kare olmadığı anlamına gelir. Çarpı işareti eklemek için alttaki çarpıya dokun."
+  },
+  "If a clue is as long as the row, the whole row is filled. Starting there makes it easier.": {
+   "en": "If a clue is as long as the row, the whole row is filled. Starting there makes it easier.",
+   "tr": "İpucu satır kadar uzunsa satırın tamamı dolu demektir. Oradan başlamak işini kolaylaştırır."
+  },
+  "Remember, a 0 means that row has no filled squares? Let's start by placing crosses.": {
+   "en": "Remember, a 0 means that row has no filled squares? Let's start by placing crosses.",
+   "tr": "0, o satırda dolu kare olmadığı anlamına geliyordu hatırladın mı? Hadi çarpı koyarak başlayalım."
+  },
+  "There's a row that's completely full. Let's pick Fill again and find the filled squares.": {
+   "en": "There's a row that's completely full. Let's pick Fill again and find the filled squares.",
+   "tr": "Tamamı dolu olan bir satır var. Tekrar doldurmayı seçelim ve dolu kareleri bulalım."
+  },
+  "Numbers tell you how many squares sit side by side in a row or column. How can 2 squares together and 1 square alone fit?": {
+   "en": "Numbers tell you how many squares sit side by side in a row or column. How can 2 squares together and 1 square alone fit?",
+   "tr": "Sayılar bir satırda veya sütunda kaç karenin yan yana dolu olduğunu söyler. 2 kare yan yana ve 1 kare tek başına nasıl olabilir?"
+  },
+  "One row is empty and one is completely full. Find those first and you won't get confused. Your turn!": {
+   "en": "One row is empty and one is completely full. Find those first and you won't get confused. Your turn!",
+   "tr": "Bir satır boş, bir satır tamamen dolu. Öncelikle buraları bulursan kafan karışmaz. Hadi sıra sende!"
+  },
+  "Cursor on Large Puzzles": {
+   "en": "Cursor on Large Puzzles",
+   "tr": "Büyük bulmacalarda imleç"
+  },
+  "Puzzles bigger than 10×10 are played with a cursor: pick a square, then Fill or X.": {
+   "en": "Puzzles bigger than 10×10 are played with a cursor: pick a square, then Fill or X.",
+   "tr": "10×10'dan büyük bulmacalar imleçle oynanır: kareyi seç, sonra Doldur ya da X."
+  },
+  "Tap a square to move the cursor. Hold Fill or X and slide right to lock it.": {
+   "en": "Tap a square to move the cursor. Hold Fill or X and slide right to lock it.",
+   "tr": "İmleci taşımak için kareye dokun. Kilitlemek için Doldur ya da X'e basılı tutup sağa kaydır."
+  },
+  "Lock": {
+   "en": "Lock",
+   "tr": "Kilitle"
+  },
+  "Move cursor": {
+   "en": "Move cursor",
+   "tr": "İmleci taşı"
+  },
+  "Cat Card Collection": {
+   "en": "Cat Card Collection",
+   "tr": "Kedi Kart Koleksiyonu"
+  },
+  "Cat Puzzle": {
+   "en": "Cat Puzzle",
+   "tr": "Kedi Bulmaca"
+  },
+  "Solve picture puzzles, collect cat cards": {
+   "en": "Solve picture puzzles, collect cat cards",
+   "tr": "Resimli bulmacaları çöz, kedi kartlarını topla"
+  },
+  "One cat per color, row and column": {
+   "en": "One cat per color, row and column",
+   "tr": "Her renkte, satırda ve sütunda bir kedi"
+  },
+  "%lld/%lld breeds": {
+   "en": "%lld/%lld breeds",
+   "tr": "%lld/%lld tür"
+  },
+  "Level %lld": {
+   "en": "Level %lld",
+   "tr": "Bölüm %lld"
+  },
+  "Continue where you left off": {
+   "en": "Continue where you left off",
+   "tr": "Kaldığın yerden devam et"
+  },
+  "%@ · Puzzle %lld": {
+   "en": "%@ · Puzzle %lld",
+   "tr": "%@ · Bulmaca %lld"
+  },
+  "Level %lld · %lld×%lld": {
+   "en": "Level %lld · %lld×%lld",
+   "tr": "Bölüm %lld · %lld×%lld"
+  },
+  "%lld×%lld": {
+   "en": "%lld×%lld",
+   "tr": "%lld×%lld"
+  },
+  "%lld of %lld breeds collected": {
+   "en": "%lld of %lld breeds collected",
+   "tr": "%lld/%lld tür toplandı"
+  },
+  "%lld of %lld levels solved": {
+   "en": "%lld of %lld levels solved",
+   "tr": "%lld/%lld bölüm çözüldü"
+  },
+  "%lld of %lld cats found": {
+   "en": "%lld of %lld cats found",
+   "tr": "%lld/%lld kedi bulundu"
+  },
+  "More cats are on their way.": {
+   "en": "More cats are on their way.",
+   "tr": "Yeni kediler yolda."
+  },
+  "My Badges": {
+   "en": "My Badges",
+   "tr": "Rozetlerim"
+  },
+  "Cat Finder: %lld": {
+   "en": "Cat Finder: %lld",
+   "tr": "Kedi bulucu: %lld"
+  },
+  "Hints: %lld": {
+   "en": "Hints: %lld",
+   "tr": "İpucu: %lld"
+  },
+  "Premium refills both to 6 every day at midnight.": {
+   "en": "Premium refills both to 6 every day at midnight.",
+   "tr": "Premium'da ikisi de her gece 00:00'da 6'ya tamamlanır."
+  },
+  "When they run out, watch a short video for one more. Premium refills them to 6 every day.": {
+   "en": "When they run out, watch a short video for one more. Premium refills them to 6 every day.",
+   "tr": "Bitince kısa bir video izleyerek bir hak daha alabilirsin. Premium'da her gün 6'ya tamamlanır."
+  },
+  "Levels Solved": {
+   "en": "Levels Solved",
+   "tr": "Çözülen bölüm"
+  },
+  "Cats Found": {
+   "en": "Cats Found",
+   "tr": "Bulunan kedi"
+  },
+  "Flawless": {
+   "en": "Flawless",
+   "tr": "Kusursuz"
+  },
+  "Best Flawless Run": {
+   "en": "Best Flawless Run",
+   "tr": "En uzun kusursuz seri"
+  },
+  "Best Combo": {
+   "en": "Best Combo",
+   "tr": "En iyi kombo"
+  },
+  "Perfectly Marked": {
+   "en": "Perfectly Marked",
+   "tr": "Tam isabet"
+  },
+  "Total Score": {
+   "en": "Total Score",
+   "tr": "Toplam puan"
+  },
+  "Fastest": {
+   "en": "Fastest",
+   "tr": "En hızlı"
+  },
+  "Mistakes": {
+   "en": "Mistakes",
+   "tr": "Hatalar"
+  },
+  "Cat Finders Used": {
+   "en": "Cat Finders Used",
+   "tr": "Kullanılan kedi bulucu"
+  },
+  "Hints Used": {
+   "en": "Hints Used",
+   "tr": "Kullanılan ipucu"
+  },
+  "Today": {
+   "en": "Today",
+   "tr": "Bugün"
+  },
+  "Play": {
+   "en": "Play",
+   "tr": "Oyna"
+  },
+  "Play Again": {
+   "en": "Play Again",
+   "tr": "Tekrar oyna"
+  },
+  "Streak": {
+   "en": "Streak",
+   "tr": "Seri"
+  },
+  "Missed a day? You can solve the puzzles of the last 10 days.": {
+   "en": "Missed a day? You can solve the puzzles of the last 10 days.",
+   "tr": "Bir günü mü kaçırdın? Son 10 günün bulmacalarını çözebilirsin."
+  },
+  "Daily Puzzles": {
+   "en": "Daily Puzzles",
+   "tr": "Günlük bulmacalar"
+  },
+  "Score": {
+   "en": "Score",
+   "tr": "Skor"
+  },
+  "More": {
+   "en": "More",
+   "tr": "Diğer"
+  },
+  "Start over?": {
+   "en": "Start over?",
+   "tr": "Baştan başlansın mı?"
+  },
+  "Level not found": {
+   "en": "Level not found",
+   "tr": "Bölüm bulunamadı"
+  },
+  "No Cat Finders Left": {
+   "en": "No Cat Finders Left",
+   "tr": "Kedi bulucu kalmadı"
+  },
+  "No Hints Left": {
+   "en": "No Hints Left",
+   "tr": "İpucu kalmadı"
+  },
+  "Watch Video": {
+   "en": "Watch Video",
+   "tr": "Video izle"
+  },
+  "Watch a short video for one more. Premium refills to 6 every day at midnight.": {
+   "en": "Watch a short video for one more. Premium refills to 6 every day at midnight.",
+   "tr": "Kısa bir video izleyerek bir hak daha al. Premium'da her gece 00:00'da 6'ya tamamlanır."
+  },
+  "Watch a short video for one more. With Premium you get 6 every day.": {
+   "en": "Watch a short video for one more. With Premium you get 6 every day.",
+   "tr": "Kısa bir video izleyerek bir hak daha al. Premium'da her gün 6 hakkın olur."
+  },
+  "Cancel": {
+   "en": "Cancel",
+   "tr": "Vazgeç"
+  },
+  "Apply": {
+   "en": "Apply",
+   "tr": "Uygula"
+  },
+  "Find a Cat": {
+   "en": "Find a Cat",
+   "tr": "Kedi bul"
+  },
+  "Hint": {
+   "en": "Hint",
+   "tr": "İpucu"
+  },
+  "No sure step right now. Try placing X's first.": {
+   "en": "No sure step right now. Try placing X's first.",
+   "tr": "Şu an kesin bir adım yok. Önce X koymayı dene."
+  },
+  "%lld left": {
+   "en": "%lld left",
+   "tr": "%lld kaldı"
+  },
+  "1 cat per color": {
+   "en": "1 cat per color",
+   "tr": "Renk başına 1 kedi"
+  },
+  "1 per row & column": {
+   "en": "1 per row & column",
+   "tr": "Satır ve sütun başına 1"
+  },
+  "Cats can't touch": {
+   "en": "Cats can't touch",
+   "tr": "Kediler birbirine değemez"
+  },
+  "Found!": {
+   "en": "Found!",
+   "tr": "Bulundu!"
+  },
+  "Perfectly marked!": {
+   "en": "Perfectly marked!",
+   "tr": "Tam isabet!"
+  },
+  "Nice!": {
+   "en": "Nice!",
+   "tr": "Güzel!"
+  },
+  "Great!": {
+   "en": "Great!",
+   "tr": "Harika!"
+  },
+  "Perfect!": {
+   "en": "Perfect!",
+   "tr": "Mükemmel!"
+  },
+  "Excellent!": {
+   "en": "Excellent!",
+   "tr": "Muhteşem!"
+  },
+  "Amazing!": {
+   "en": "Amazing!",
+   "tr": "İnanılmaz!"
+  },
+  "Unstoppable!": {
+   "en": "Unstoppable!",
+   "tr": "Durdurulamaz!"
+  },
+  "Flawless!": {
+   "en": "Flawless!",
+   "tr": "Kusursuz!"
+  },
+  "Clever!": {
+   "en": "Clever!",
+   "tr": "Zeki!"
+  },
+  "Solved!": {
+   "en": "Solved!",
+   "tr": "Çözdün!"
+  },
+  "0 mistakes! Every cat is right where it belongs!": {
+   "en": "0 mistakes! Every cat is right where it belongs!",
+   "tr": "0 hata! Her kedi tam yerinde!"
+  },
+  "Outstanding logic!": {
+   "en": "Outstanding logic!",
+   "tr": "Olağanüstü bir mantık gösterdin!"
+  },
+  "Just one slip. Well done!": {
+   "en": "Just one slip. Well done!",
+   "tr": "Yalnızca bir küçük hata. Aferin!"
+  },
+  "You found every cat!": {
+   "en": "You found every cat!",
+   "tr": "Bütün kedileri buldun!"
+  },
+  "Out of paws!": {
+   "en": "Out of paws!",
+   "tr": "Patiler bitti!"
+  },
+  "A cat slipped through your paws. Keep going with one more paw, or start this level over.": {
+   "en": "A cat slipped through your paws. Keep going with one more paw, or start this level over.",
+   "tr": "Bir kedi patilerinden kaçtı. Bir pati daha alarak devam et ya da bölüme baştan başla."
+  },
+  "Continue (+1 Paw)": {
+   "en": "Continue (+1 Paw)",
+   "tr": "Devam et (+1 pati)"
+  },
+  "Watch Video (+1 Paw)": {
+   "en": "Watch Video (+1 Paw)",
+   "tr": "Video izle (+1 pati)"
+  },
+  "Cat Puzzle: 6 Cat Finders and 6 hints every day": {
+   "en": "Cat Puzzle: 6 Cat Finders and 6 hints every day",
+   "tr": "Kedi Bulmaca: her gün 6 kedi bulucu ve 6 ipucu"
+  },
+  "No other cat can be in this cat's row, column or color, or right next to it.": {
+   "en": "No other cat can be in this cat's row, column or color, or right next to it.",
+   "tr": "Bu kedinin satırında, sütununda, renginde ve hemen yanında başka kedi olamaz."
+  },
+  "This row has only one spot left for its cat.": {
+   "en": "This row has only one spot left for its cat.",
+   "tr": "Bu satırda kedi için tek bir yer kaldı."
+  },
+  "This column has only one spot left for its cat.": {
+   "en": "This column has only one spot left for its cat.",
+   "tr": "Bu sütunda kedi için tek bir yer kaldı."
+  },
+  "This color has only one spot left for its cat.": {
+   "en": "This color has only one spot left for its cat.",
+   "tr": "Bu renkte kedi için tek bir yer kaldı."
+  },
+  "This color fits in a single row, so no other cat can be in the rest of that row.": {
+   "en": "This color fits in a single row, so no other cat can be in the rest of that row.",
+   "tr": "Bu renk tek bir satıra sığıyor; o satırın geri kalanında başka kedi olamaz."
+  },
+  "This color fits in a single column, so no other cat can be in the rest of that column.": {
+   "en": "This color fits in a single column, so no other cat can be in the rest of that column.",
+   "tr": "Bu renk tek bir sütuna sığıyor; o sütunun geri kalanında başka kedi olamaz."
+  },
+  "These colors fit in exactly as many rows, so other colors can't have a cat in those rows.": {
+   "en": "These colors fit in exactly as many rows, so other colors can't have a cat in those rows.",
+   "tr": "Bu renkler tam kendi sayıları kadar satıra sığıyor; o satırlarda başka renklerin kedisi olamaz."
+  },
+  "These colors fit in exactly as many columns, so other colors can't have a cat in those columns.": {
+   "en": "These colors fit in exactly as many columns, so other colors can't have a cat in those columns.",
+   "tr": "Bu renkler tam kendi sayıları kadar sütuna sığıyor; o sütunlarda başka renklerin kedisi olamaz."
+  },
+  "Every free spot in this row belongs to one color, so that color's cat can't be anywhere else.": {
+   "en": "Every free spot in this row belongs to one color, so that color's cat can't be anywhere else.",
+   "tr": "Bu satırdaki tüm boş yerler tek bir renge ait; o rengin kedisi başka yerde olamaz."
+  },
+  "Every free spot in this column belongs to one color, so that color's cat can't be anywhere else.": {
+   "en": "Every free spot in this column belongs to one color, so that color's cat can't be anywhere else.",
+   "tr": "Bu sütundaki tüm boş yerler tek bir renge ait; o rengin kedisi başka yerde olamaz."
+  },
+  "These rows only have free spots in as many colors, so those colors' cats can't be anywhere else.": {
+   "en": "These rows only have free spots in as many colors, so those colors' cats can't be anywhere else.",
+   "tr": "Bu satırlardaki boş yerler satır sayısı kadar renge ait; o renklerin kedileri başka yerde olamaz."
+  },
+  "These columns only have free spots in as many colors, so those colors' cats can't be anywhere else.": {
+   "en": "These columns only have free spots in as many colors, so those colors' cats can't be anywhere else.",
+   "tr": "Bu sütunlardaki boş yerler sütun sayısı kadar renge ait; o renklerin kedileri başka yerde olamaz."
+  },
+  "A cat here would leave no room for a cat in the highlighted row.": {
+   "en": "A cat here would leave no room for a cat in the highlighted row.",
+   "tr": "Buraya kedi konursa vurgulanan satırda kediye yer kalmaz."
+  },
+  "A cat here would leave no room for a cat in the highlighted column.": {
+   "en": "A cat here would leave no room for a cat in the highlighted column.",
+   "tr": "Buraya kedi konursa vurgulanan sütunda kediye yer kalmaz."
+  },
+  "A cat here would leave no room for a cat in the highlighted color.": {
+   "en": "A cat here would leave no room for a cat in the highlighted color.",
+   "tr": "Buraya kedi konursa vurgulanan renkte kediye yer kalmaz."
+  },
+  "A cat here leads to a dead end: the highlighted row would soon have no room left.": {
+   "en": "A cat here leads to a dead end: the highlighted row would soon have no room left.",
+   "tr": "Buraya kedi konursa çıkmaza girilir: vurgulanan satırda kısa sürede yer kalmaz."
+  },
+  "A cat here leads to a dead end: the highlighted column would soon have no room left.": {
+   "en": "A cat here leads to a dead end: the highlighted column would soon have no room left.",
+   "tr": "Buraya kedi konursa çıkmaza girilir: vurgulanan sütunda kısa sürede yer kalmaz."
+  },
+  "A cat here leads to a dead end: the highlighted color would soon have no room left.": {
+   "en": "A cat here leads to a dead end: the highlighted color would soon have no room left.",
+   "tr": "Buraya kedi konursa çıkmaza girilir: vurgulanan renkte kısa sürede yer kalmaz."
+  },
+  "Well done! Squares where no cat can be were crossed out for you. Now this color has only one free square. Find its cat!": {
+   "en": "Well done! Squares where no cat can be were crossed out for you. Now this color has only one free square. Find its cat!",
+   "tr": "Aferin! Kedi olamayacak kareler senin için X'lendi. Şimdi bu renkte tek bir boş kare kaldı. Kedisini bul!"
+  },
+  "Warming Up": {
+   "en": "Warming Up",
+   "tr": "Isınma Turu"
+  },
+  "Cat Scholar": {
+   "en": "Cat Scholar",
+   "tr": "Kedi Bilgini"
+  },
+  "Cat Professor": {
+   "en": "Cat Professor",
+   "tr": "Kedi Profesörü"
+  },
+  "Golden Paws": {
+   "en": "Golden Paws",
+   "tr": "Altın Patiler"
+  },
+  "Treasure Hunter": {
+   "en": "Treasure Hunter",
+   "tr": "Hazine Avcısı"
+  },
+  "Purrfectionist": {
+   "en": "Purrfectionist",
+   "tr": "Mırmükemmeliyetçi"
+  },
+  "Steady Paws": {
+   "en": "Steady Paws",
+   "tr": "Sağlam Patiler"
+  },
+  "Untouchable": {
+   "en": "Untouchable",
+   "tr": "Dokunulmaz"
+  },
+  "Puzzle Fan": {
+   "en": "Puzzle Fan",
+   "tr": "Bulmaca Sever"
+  },
+  "Puzzle Legend": {
+   "en": "Puzzle Legend",
+   "tr": "Bulmaca Efsanesi"
+  },
+  "Star Collector": {
+   "en": "Star Collector",
+   "tr": "Yıldız Koleksiyoncusu"
+  },
+  "Big Thinker": {
+   "en": "Big Thinker",
+   "tr": "Büyük Düşünür"
+  },
+  "Solve 10 puzzles.": {
+   "en": "Solve 10 puzzles.",
+   "tr": "10 bulmaca çöz."
+  },
+  "Collect 15 cat breeds.": {
+   "en": "Collect 15 cat breeds.",
+   "tr": "15 kedi türü topla."
+  },
+  "Collect 20 cat breeds.": {
+   "en": "Collect 20 cat breeds.",
+   "tr": "20 kedi türü topla."
+  },
+  "Win 3 Golden Cards.": {
+   "en": "Win 3 Golden Cards.",
+   "tr": "3 Altın Kart kazan."
+  },
+  "Win 10 Golden Cards.": {
+   "en": "Win 10 Golden Cards.",
+   "tr": "10 Altın Kart kazan."
+  },
+  "Get 4 stars on 10 puzzles.": {
+   "en": "Get 4 stars on 10 puzzles.",
+   "tr": "10 bulmacada 4 yıldız al."
+  },
+  "Solve 10 puzzles in a row without a mistake.": {
+   "en": "Solve 10 puzzles in a row without a mistake.",
+   "tr": "Art arda 10 bulmacayı hatasız çöz."
+  },
+  "Solve 25 puzzles in a row without a mistake.": {
+   "en": "Solve 25 puzzles in a row without a mistake.",
+   "tr": "Art arda 25 bulmacayı hatasız çöz."
+  },
+  "Solve 50 puzzles.": {
+   "en": "Solve 50 puzzles.",
+   "tr": "50 bulmaca çöz."
+  },
+  "Solve 200 puzzles.": {
+   "en": "Solve 200 puzzles.",
+   "tr": "200 bulmaca çöz."
+  },
+  "Collect 500 stars.": {
+   "en": "Collect 500 stars.",
+   "tr": "500 yıldız topla."
+  },
+  "Solve a puzzle 15 squares wide or bigger.": {
+   "en": "Solve a puzzle 15 squares wide or bigger.",
+   "tr": "15 kare genişliğinde ya da daha büyük bir bulmaca çöz."
+  },
+  "Daily Debut": {
+   "en": "Daily Debut",
+   "tr": "Günlük İlk Adım"
+  },
+  "Three in a Row": {
+   "en": "Three in a Row",
+   "tr": "Üst Üste Üç"
+  },
+  "Two Weeks Strong": {
+   "en": "Two Weeks Strong",
+   "tr": "İki Hafta Boyunca"
+  },
+  "Monthly Regular": {
+   "en": "Monthly Regular",
+   "tr": "Ayın Müdavimi"
+  },
+  "Unbreakable": {
+   "en": "Unbreakable",
+   "tr": "Kırılmaz"
+  },
+  "Century Streak": {
+   "en": "Century Streak",
+   "tr": "Yüz Günlük Seri"
+  },
+  "Daily Ten": {
+   "en": "Daily Ten",
+   "tr": "Günlük On"
+  },
+  "Daily Regular": {
+   "en": "Daily Regular",
+   "tr": "Günlük Müdavim"
+  },
+  "Daily Fan": {
+   "en": "Daily Fan",
+   "tr": "Günlük Hayranı"
+  },
+  "Daily Hundred": {
+   "en": "Daily Hundred",
+   "tr": "Günlük Yüz"
+  },
+  "Daily Devotee": {
+   "en": "Daily Devotee",
+   "tr": "Günlük Tutkunu"
+  },
+  "A Year of Puzzles": {
+   "en": "A Year of Puzzles",
+   "tr": "Bir Yıl Bulmaca"
+  },
+  "Flawless Day": {
+   "en": "Flawless Day",
+   "tr": "Kusursuz Gün"
+  },
+  "Steady Hands": {
+   "en": "Steady Hands",
+   "tr": "Sağlam Eller"
+  },
+  "Daily Star": {
+   "en": "Daily Star",
+   "tr": "Günün Yıldızı"
+  },
+  "Star of the Day": {
+   "en": "Star of the Day",
+   "tr": "Günlerin Yıldızı"
+  },
+  "Time Traveler": {
+   "en": "Time Traveler",
+   "tr": "Zaman Yolcusu"
+  },
+  "Catching Up": {
+   "en": "Catching Up",
+   "tr": "Telafi Ustası"
+  },
+  "Weekend Warrior": {
+   "en": "Weekend Warrior",
+   "tr": "Hafta Sonu Savaşçısı"
+  },
+  "Speedy Daily": {
+   "en": "Speedy Daily",
+   "tr": "Hızlı Günlük"
+  },
+  "Solve your first Daily Puzzle.": {
+   "en": "Solve your first Daily Puzzle.",
+   "tr": "İlk günlük bulmacanı çöz."
+  },
+  "Solve the Daily Puzzle 3 days in a row.": {
+   "en": "Solve the Daily Puzzle 3 days in a row.",
+   "tr": "Günlük bulmacayı 3 gün üst üste çöz."
+  },
+  "Solve the Daily Puzzle 14 days in a row.": {
+   "en": "Solve the Daily Puzzle 14 days in a row.",
+   "tr": "Günlük bulmacayı 14 gün üst üste çöz."
+  },
+  "Solve the Daily Puzzle 30 days in a row.": {
+   "en": "Solve the Daily Puzzle 30 days in a row.",
+   "tr": "Günlük bulmacayı 30 gün üst üste çöz."
+  },
+  "Solve the Daily Puzzle 60 days in a row.": {
+   "en": "Solve the Daily Puzzle 60 days in a row.",
+   "tr": "Günlük bulmacayı 60 gün üst üste çöz."
+  },
+  "Solve the Daily Puzzle 100 days in a row.": {
+   "en": "Solve the Daily Puzzle 100 days in a row.",
+   "tr": "Günlük bulmacayı 100 gün üst üste çöz."
+  },
+  "Solve 10 Daily Puzzles.": {
+   "en": "Solve 10 Daily Puzzles.",
+   "tr": "10 günlük bulmaca çöz."
+  },
+  "Solve 25 Daily Puzzles.": {
+   "en": "Solve 25 Daily Puzzles.",
+   "tr": "25 günlük bulmaca çöz."
+  },
+  "Solve 50 Daily Puzzles.": {
+   "en": "Solve 50 Daily Puzzles.",
+   "tr": "50 günlük bulmaca çöz."
+  },
+  "Solve 100 Daily Puzzles.": {
+   "en": "Solve 100 Daily Puzzles.",
+   "tr": "100 günlük bulmaca çöz."
+  },
+  "Solve 200 Daily Puzzles.": {
+   "en": "Solve 200 Daily Puzzles.",
+   "tr": "200 günlük bulmaca çöz."
+  },
+  "Solve 365 Daily Puzzles.": {
+   "en": "Solve 365 Daily Puzzles.",
+   "tr": "365 günlük bulmaca çöz."
+  },
+  "Solve a Daily Puzzle without a mistake.": {
+   "en": "Solve a Daily Puzzle without a mistake.",
+   "tr": "Bir günlük bulmacayı hatasız çöz."
+  },
+  "Solve 10 Daily Puzzles without a mistake.": {
+   "en": "Solve 10 Daily Puzzles without a mistake.",
+   "tr": "10 günlük bulmacayı hatasız çöz."
+  },
+  "Get 4 stars on a Daily Puzzle.": {
+   "en": "Get 4 stars on a Daily Puzzle.",
+   "tr": "Bir günlük bulmacada 4 yıldız al."
+  },
+  "Get 4 stars on 10 Daily Puzzles.": {
+   "en": "Get 4 stars on 10 Daily Puzzles.",
+   "tr": "10 günlük bulmacada 4 yıldız al."
+  },
+  "Solve a Daily Puzzle from a past day.": {
+   "en": "Solve a Daily Puzzle from a past day.",
+   "tr": "Geçmiş bir günün bulmacasını çöz."
+  },
+  "Solve 10 Daily Puzzles from past days.": {
+   "en": "Solve 10 Daily Puzzles from past days.",
+   "tr": "Geçmiş günlerden 10 bulmaca çöz."
+  },
+  "Solve both the Saturday and Sunday puzzles of a weekend.": {
+   "en": "Solve both the Saturday and Sunday puzzles of a weekend.",
+   "tr": "Bir hafta sonunun hem cumartesi hem pazar bulmacasını çöz."
+  },
+  "Solve a Daily Puzzle in under 3 minutes.": {
+   "en": "Solve a Daily Puzzle in under 3 minutes.",
+   "tr": "Bir günlük bulmacayı 3 dakikadan kısa sürede çöz."
+  },
+  "First Whiskers": {
+   "en": "First Whiskers",
+   "tr": "İlk Bıyıklar"
+  },
+  "Cat Puzzle Graduate": {
+   "en": "Cat Puzzle Graduate",
+   "tr": "Kedi Bulmaca Mezunu"
+  },
+  "Cat Spotter": {
+   "en": "Cat Spotter",
+   "tr": "Kedi Gözcüsü"
+  },
+  "Cat Seeker": {
+   "en": "Cat Seeker",
+   "tr": "Kedi Arayıcı"
+  },
+  "Cat Tracker": {
+   "en": "Cat Tracker",
+   "tr": "Kedi İz Sürücüsü"
+  },
+  "Cat Detective": {
+   "en": "Cat Detective",
+   "tr": "Kedi Dedektifi"
+  },
+  "Cat Whisperer": {
+   "en": "Cat Whisperer",
+   "tr": "Kedi Fısıldayan"
+  },
+  "Queen of Cats": {
+   "en": "Queen of Cats",
+   "tr": "Kedilerin Kraliçesi"
+  },
+  "Hundred Whiskers": {
+   "en": "Hundred Whiskers",
+   "tr": "Yüz Bıyık"
+  },
+  "Cat Crowd": {
+   "en": "Cat Crowd",
+   "tr": "Kedi Kalabalığı"
+  },
+  "Thousand Cats": {
+   "en": "Thousand Cats",
+   "tr": "Bin Kedi"
+  },
+  "Cat Kingdom": {
+   "en": "Cat Kingdom",
+   "tr": "Kedi Krallığı"
+  },
+  "Clean Sweep": {
+   "en": "Clean Sweep",
+   "tr": "Tertemiz"
+  },
+  "Sharp Mind": {
+   "en": "Sharp Mind",
+   "tr": "Keskin Zekâ"
+  },
+  "Logic Wizard": {
+   "en": "Logic Wizard",
+   "tr": "Mantık Büyücüsü"
+  },
+  "Hot Streak": {
+   "en": "Hot Streak",
+   "tr": "Seri Başladı"
+  },
+  "On Fire": {
+   "en": "On Fire",
+   "tr": "Alev Alev"
+  },
+  "Combo Cat": {
+   "en": "Combo Cat",
+   "tr": "Kombo Kedi"
+  },
+  "Unstoppable": {
+   "en": "Unstoppable",
+   "tr": "Durdurulamaz"
+  },
+  "Sharp Eye": {
+   "en": "Sharp Eye",
+   "tr": "Keskin Göz"
+  },
+  "Grid Master": {
+   "en": "Grid Master",
+   "tr": "Tahta Ustası"
+  },
+  "Giant Grid": {
+   "en": "Giant Grid",
+   "tr": "Dev Tahta"
+  },
+  "High Scorer": {
+   "en": "High Scorer",
+   "tr": "Rekortmen"
+  },
+  "Quick Paws": {
+   "en": "Quick Paws",
+   "tr": "Hızlı Patiler"
+  },
+  "Find your first cat.": {
+   "en": "Find your first cat.",
+   "tr": "İlk kedini bul."
+  },
+  "Finish the first Cat Puzzle level.": {
+   "en": "Finish the first Cat Puzzle level.",
+   "tr": "Kedi Bulmaca'nın ilk bölümünü bitir."
+  },
+  "Solve 10 Cat Puzzle levels.": {
+   "en": "Solve 10 Cat Puzzle levels.",
+   "tr": "Kedi Bulmaca'da 10 bölüm çöz."
+  },
+  "Solve 25 Cat Puzzle levels.": {
+   "en": "Solve 25 Cat Puzzle levels.",
+   "tr": "Kedi Bulmaca'da 25 bölüm çöz."
+  },
+  "Solve 50 Cat Puzzle levels.": {
+   "en": "Solve 50 Cat Puzzle levels.",
+   "tr": "Kedi Bulmaca'da 50 bölüm çöz."
+  },
+  "Solve 100 Cat Puzzle levels.": {
+   "en": "Solve 100 Cat Puzzle levels.",
+   "tr": "Kedi Bulmaca'da 100 bölüm çöz."
+  },
+  "Solve 200 Cat Puzzle levels.": {
+   "en": "Solve 200 Cat Puzzle levels.",
+   "tr": "Kedi Bulmaca'da 200 bölüm çöz."
+  },
+  "Solve every Cat Puzzle level.": {
+   "en": "Solve every Cat Puzzle level.",
+   "tr": "Kedi Bulmaca'nın tüm bölümlerini çöz."
+  },
+  "Find 100 cats.": {
+   "en": "Find 100 cats.",
+   "tr": "100 kedi bul."
+  },
+  "Find 500 cats.": {
+   "en": "Find 500 cats.",
+   "tr": "500 kedi bul."
+  },
+  "Find 1,000 cats.": {
+   "en": "Find 1,000 cats.",
+   "tr": "1.000 kedi bul."
+  },
+  "Find 2,500 cats.": {
+   "en": "Find 2,500 cats.",
+   "tr": "2.500 kedi bul."
+  },
+  "Solve a level with no mistakes and no hints.": {
+   "en": "Solve a level with no mistakes and no hints.",
+   "tr": "Bir bölümü hatasız ve ipucusuz çöz."
+  },
+  "Solve 10 levels with no mistakes and no hints.": {
+   "en": "Solve 10 levels with no mistakes and no hints.",
+   "tr": "10 bölümü hatasız ve ipucusuz çöz."
+  },
+  "Solve 50 levels with no mistakes and no hints.": {
+   "en": "Solve 50 levels with no mistakes and no hints.",
+   "tr": "50 bölümü hatasız ve ipucusuz çöz."
+  },
+  "Solve 5 levels in a row with no mistakes and no hints.": {
+   "en": "Solve 5 levels in a row with no mistakes and no hints.",
+   "tr": "Art arda 5 bölümü hatasız ve ipucusuz çöz."
+  },
+  "Solve 15 levels in a row with no mistakes and no hints.": {
+   "en": "Solve 15 levels in a row with no mistakes and no hints.",
+   "tr": "Art arda 15 bölümü hatasız ve ipucusuz çöz."
+  },
+  "Find 4 cats in a quick combo.": {
+   "en": "Find 4 cats in a quick combo.",
+   "tr": "Hızlı bir komboyla 4 kedi bul."
+  },
+  "Find 7 cats in a quick combo.": {
+   "en": "Find 7 cats in a quick combo.",
+   "tr": "Hızlı bir komboyla 7 kedi bul."
+  },
+  "Find 25 cats after crossing out the rest of their color.": {
+   "en": "Find 25 cats after crossing out the rest of their color.",
+   "tr": "Renginin geri kalanını X'ledikten sonra 25 kedi bul."
+  },
+  "Solve a 10×10 level.": {
+   "en": "Solve a 10×10 level.",
+   "tr": "10×10 bir bölüm çöz."
+  },
+  "Solve a 15×15 level.": {
+   "en": "Solve a 15×15 level.",
+   "tr": "15×15 bir bölüm çöz."
+  },
+  "Score 100,000 points in total.": {
+   "en": "Score 100,000 points in total.",
+   "tr": "Toplamda 100.000 puan topla."
+  },
+  "Solve a level in under a minute.": {
+   "en": "Solve a level in under a minute.",
+   "tr": "Bir bölümü bir dakikadan kısa sürede çöz."
+  },
+  "Clear!": {
+   "en": "Clear!",
+   "tr": "Tamam!"
+  },
+  "The cats didn't even have time to hide!": {
+   "en": "The cats didn't even have time to hide!",
+   "tr": "Kediler saklanmaya zaman bile bulamadı!"
+  },
+  "Every cat is found. Nothing gets past you!": {
+   "en": "Every cat is found. Nothing gets past you!",
+   "tr": "Bütün kediler bulundu. Senden hiçbir şey kaçmıyor!"
+  },
+  "Hide and seek is over. You win!": {
+   "en": "Hide and seek is over. You win!",
+   "tr": "Saklambaç bitti. Sen kazandın!"
+  },
+  "Now this color has only one free square left. Find its cat!": {
+   "en": "Now this color has only one free square left. Find its cat!",
+   "tr": "Şimdi bu renkte tek bir boş kare kaldı. Kedisini bul!"
+  },
+  "Stuck? The cat button below shows where a cat is hiding. You get 6 Cat Finders and 6 hints; watch a short video for more.": {
+   "en": "Stuck? The cat button below shows where a cat is hiding. You get 6 Cat Finders and 6 hints; watch a short video for more.",
+   "tr": "Takıldın mı? Alttaki kedi düğmesi bir kedinin saklandığı yeri gösterir. 6 kedi bulucu ve 6 ipucu hakkın var; daha fazlası için kısa bir video izleyebilirsin."
+  },
+  "Solve %lld levels of %lld×%lld to unlock.": {
+   "en": "Solve %lld levels of %lld×%lld to unlock.",
+   "tr": "Açmak için %lld adet %lld×%lld bölüm çöz."
+  },
+  "Two-Hand Cursor": {
+   "en": "Two-Hand Cursor",
+   "tr": "Çift el imleç"
+  },
+  "One-Hand Cursor": {
+   "en": "One-Hand Cursor",
+   "tr": "Tek el imleç"
+  },
+  "Cursor Type": {
+   "en": "Cursor Type",
+   "tr": "İmleç türü"
+  },
+  "Fill and X on the left. Touch anywhere on the right side to steer the cursor with a joystick.": {
+   "en": "Fill and X on the left. Touch anywhere on the right side to steer the cursor with a joystick.",
+   "tr": "Doldur ve X solda. Sağ tarafta herhangi bir yere dokununca çıkan joystick ile imleci yönlendir."
+  },
+  "A small panel next to the cursor: Fill, X and a move button.": {
+   "en": "A small panel next to the cursor: Fill, X and a move button.",
+   "tr": "İmlecin yanında küçük bir panel: Doldur, X ve taşıma düğmesi."
+  },
+  "What's New": {
+   "en": "What's New",
+   "tr": "Yenilikler"
+  },
+  "A brand-new mode: find the hidden cats, one per color, row and column. 335 levels!": {
+   "en": "A brand-new mode: find the hidden cats, one per color, row and column. 335 levels!",
+   "tr": "Yepyeni bir mod: her renkte, satırda ve sütunda bir tane olan gizli kedileri bul. 335 bölüm!"
+  },
+  "Daily Puzzle history": {
+   "en": "Daily Puzzle history",
+   "tr": "Günlük bulmaca geçmişi"
+  },
+  "Missed a day? Solve the puzzles of the last 10 days.": {
+   "en": "Missed a day? Solve the puzzles of the last 10 days.",
+   "tr": "Bir günü mü kaçırdın? Son 10 günün bulmacalarını çöz."
+  },
+  "More badges": {
+   "en": "More badges",
+   "tr": "Daha çok rozet"
+  },
+  "At least 20 badges for every mode.": {
+   "en": "At least 20 badges for every mode.",
+   "tr": "Her mod için en az 20 rozet."
+  },
+  "Cursor for big puzzles": {
+   "en": "Cursor for big puzzles",
+   "tr": "Büyük bulmacalar için imleç"
+  },
+  "Play puzzles bigger than 10×10 with a two-hand cursor.": {
+   "en": "Play puzzles bigger than 10×10 with a two-hand cursor.",
+   "tr": "10×10'dan büyük bulmacaları çift el imleçle oyna."
+  },
+  "New music": {
+   "en": "New music",
+   "tr": "Yeni müzikler"
+  },
+  "Fresh tracks for Energetic mode.": {
+   "en": "Fresh tracks for Energetic mode.",
+   "tr": "Enerjik mod için yeni parçalar."
+  },
+  "Let's Play!": {
+   "en": "Let's Play!",
+   "tr": "Hadi oynayalım!"
+  },
+  "Nonogram · Cat Puzzle · Cards": {
+   "en": "Nonogram · Cat Puzzle · Cards",
+   "tr": "Nonogram · Kedi Bulmaca · Kartlar"
+  },
+  "Today's nonogram": {
+   "en": "Today's nonogram",
+   "tr": "Bugünün nonogramı"
+  },
+  "Daily streak": {
+   "en": "Daily streak",
+   "tr": "Günlük seri"
+  },
+  "Collection": {
+   "en": "Collection",
+   "tr": "Koleksiyon"
+  },
+  "Last level": {
+   "en": "Last level",
+   "tr": "Son bölüm"
+  },
+  "Cats from My Collection": {
+   "en": "Cats from My Collection",
+   "tr": "Koleksiyonumdan Kediler"
+  },
+  "All": {
+   "en": "All",
+   "tr": "Tümü"
+  },
+  "More with Premium": {
+   "en": "More with Premium",
+   "tr": "Premium ile daha fazlası"
+  },
+  "Ad-free · Golden puzzles · Special cards": {
+   "en": "Ad-free · Golden puzzles · Special cards",
+   "tr": "Reklamsız · Altın bulmacalar · Özel kartlar"
+  },
+  "All Badges": {
+   "en": "All Badges",
+   "tr": "Tüm Rozetler"
+  },
+  "Collected": {
+   "en": "Collected",
+   "tr": "Toplandı"
+  },
+  "Puzzles": {
+   "en": "Puzzles",
+   "tr": "Bulmacalar"
+  },
+  "Cards": {
+   "en": "Cards",
+   "tr": "Kartlar"
+  },
+  "Previous month": {
+   "en": "Previous month",
+   "tr": "Önceki ay"
+  },
+  "Next month": {
+   "en": "Next month",
+   "tr": "Sonraki ay"
+  },
+  "Today's Puzzle": {
+   "en": "Today's Puzzle",
+   "tr": "Bugünün Bulmacası"
+  },
+  "Weekly Badge": {
+   "en": "Weekly Badge",
+   "tr": "Haftalık Rozet"
+  },
+  "This week: %lld/7 days": {
+   "en": "This week: %lld/7 days",
+   "tr": "Bu hafta: %lld/7 gün"
+  },
+  "Solve all 7 daily puzzles of a week, Monday to Sunday.": {
+   "en": "Solve all 7 daily puzzles of a week, Monday to Sunday.",
+   "tr": "Bir haftanın 7 günlük bulmacasının hepsini çöz (pazartesiden pazara)."
+  },
+  "Congratulations!": {
+   "en": "Congratulations!",
+   "tr": "Tebrikler!"
+  },
+  "You completed today's puzzle.": {
+   "en": "You completed today's puzzle.",
+   "tr": "Bugünün bulmacasını tamamladın."
+  },
+  "Your Rewards": {
+   "en": "Your Rewards",
+   "tr": "Kazandıkların"
+  },
+  "New card!": {
+   "en": "New card!",
+   "tr": "Yeni kart!"
+  },
+  "Expert": {
+   "en": "Expert",
+   "tr": "Uzman"
+  },
+  "Medium": {
+   "en": "Medium",
+   "tr": "Orta"
+  },
+  "Chapters": {
+   "en": "Chapters",
+   "tr": "Bölümler"
+  },
+  "Difficulties": {
+   "en": "Difficulties",
+   "tr": "Zorluklar"
+  },
+  "Spring Garden": {
+   "en": "Spring Garden",
+   "tr": "Bahar Bahçesi"
+  },
+  "Summer Beach": {
+   "en": "Summer Beach",
+   "tr": "Yaz Sahili"
+  },
+  "Autumn Forest": {
+   "en": "Autumn Forest",
+   "tr": "Sonbahar Ormanı"
+  },
+  "Winter Tale": {
+   "en": "Winter Tale",
+   "tr": "Kış Masalı"
+  },
+  "You found a cat! No other cat can be in its row, column or color, or right next to it. Tap ? below and I'll cross those squares out for you.": {
+   "en": "You found a cat! No other cat can be in its row, column or color, or right next to it. Tap ? below and I'll cross those squares out for you.",
+   "tr": "Bir kedi buldun! Onun satırında, sütununda, renginde ve hemen yanında başka kedi olamaz. Alttaki ?'ye dokun, o kareleri senin için X'leyeyim."
+  },
+  "Magic Eraser": {
+   "en": "Magic Eraser",
+   "tr": "Sihirli Silgi"
+  },
+  "On": {
+   "en": "On",
+   "tr": "Açık"
+  },
+  "Off": {
+   "en": "Off",
+   "tr": "Kapalı"
+  },
+  "Assisted Drag": {
+   "en": "Assisted Drag",
+   "tr": "Yardımlı Kaydırma"
+  },
+  "Free Drag": {
+   "en": "Free Drag",
+   "tr": "Serbest Kaydırma"
+  },
+  "Drag Mode": {
+   "en": "Drag Mode",
+   "tr": "Kaydırma Türü"
+  },
+  "Hold a square and slide: only that row or column is marked, in a straight line.": {
+   "en": "Hold a square and slide: only that row or column is marked, in a straight line.",
+   "tr": "Bir kareyi basılı tutup kaydır: yalnızca o satır ya da sütun, düz bir çizgide işaretlenir."
+  },
+  "Hold a square and slide in any direction, even diagonally: every square you pass is marked.": {
+   "en": "Hold a square and slide in any direction, even diagonally: every square you pass is marked.",
+   "tr": "Bir kareyi basılı tutup istediğin yöne, çapraz da olsa kaydır: geçtiğin her kare işaretlenir."
+  },
+  "Every color hides one cat. Each row and column has one cat too, and cats never touch, not even diagonally. This color is a single square, so its cat is there. Double-tap it quickly to place the cat!": {
+   "en": "Every color hides one cat. Each row and column has one cat too, and cats never touch, not even diagonally. This color is a single square, so its cat is there. Double-tap it quickly to place the cat!",
+   "tr": "Her renkte bir kedi saklanıyor. Her satırda ve sütunda da bir kedi var; kediler birbirine çaprazdan bile değmez. Bu renk tek bir kare, yani kedisi orada. Kediyi koymak için kareye hızlıca çift dokun!"
+  },
+  "You've got it! Tap once for X, tap an X again to clear it, double-tap for a cat, and swipe to place many X's. Find the rest of the cats!": {
+   "en": "You've got it! Tap once for X, tap an X again to clear it, double-tap for a cat, and swipe to place many X's. Find the rest of the cats!",
+   "tr": "Kaptın! Bir dokunuş X koyar, X'e tekrar dokunmak onu siler, hızlı çift dokunuş kedi koyar; kaydırarak çok sayıda X koyabilirsin. Kalan kedileri bul!"
+  },
+  "Previous season": {
+   "en": "Previous season",
+   "tr": "Önceki sezon"
+  },
+  "Next season": {
+   "en": "Next season",
+   "tr": "Sonraki sezon"
+  },
+  "Back": {
+   "en": "Back",
+   "tr": "Geri"
+  },
+  "%lld of 3 stars": {
+   "en": "%lld of 3 stars",
+   "tr": "3 üzerinden %lld yıldız"
+  },
+  "Easy: X's go around every cat you find.": {
+   "en": "Easy: X's go around every cat you find.",
+   "tr": "Kolay: Bulduğun her kedinin çevresine X'ler kendiliğinden konur."
+  },
+  "Share": {
+   "en": "Share",
+   "tr": "Paylaş"
+  },
+  "Game Center Leaderboards": {
+   "en": "Game Center Leaderboards",
+   "tr": "Game Center Sıralamaları"
+  },
+  "I solved this puzzle in Catgrid Collection! Can you? 🐾": {
+   "en": "I solved this puzzle in Catgrid Collection! Can you? 🐾",
+   "tr": "Bu bulmacayı Catgrid Collection'da çözdüm! Sen de çözebilir misin? 🐾"
+  },
+  "I collected the %@ card in Catgrid Collection! 🐾": {
+   "en": "I collected the %@ card in Catgrid Collection! 🐾",
+   "tr": "Catgrid Collection'da %@ kartını topladım! 🐾"
   }
  },
  "infoplist": {
@@ -1439,6 +2875,298 @@
   "Cat Basket": {
    "tr": "Kedi Sepeti",
    "kind": "title"
+  },
+  "Mosaic": {
+   "tr": "Mozaik",
+   "kind": "title"
+  },
+  "Totem": {
+   "tr": "Totem",
+   "kind": "title"
+  },
+  "Lantern": {
+   "tr": "Fener",
+   "kind": "title"
+  },
+  "Tapestry": {
+   "tr": "Duvar Halısı",
+   "kind": "title"
+  },
+  "Ornament": {
+   "tr": "Süsleme",
+   "kind": "title"
+  },
+  "Crystal": {
+   "tr": "Kristal",
+   "kind": "title"
+  },
+  "Labyrinth": {
+   "tr": "Labirent",
+   "kind": "title"
+  },
+  "Kilim": {
+   "tr": "Kilim",
+   "kind": "title"
+  },
+  "Stained Glass": {
+   "tr": "Vitray",
+   "kind": "title"
+  },
+  "Snowflake": {
+   "tr": "Kar Tanesi",
+   "kind": "title"
+  },
+  "Mask": {
+   "tr": "Maske",
+   "kind": "title"
+  },
+  "Emblem": {
+   "tr": "Amblem",
+   "kind": "title"
+  },
+  "Himalayan": {
+   "tr": "Himalaya Kedisi",
+   "kind": "title"
+  },
+  "Persian coat, Siamese points": {
+   "tr": "İran tüyü, Siyam uçları",
+   "kind": "subtitle"
+  },
+  "United States & United Kingdom": {
+   "tr": "ABD ve Birleşik Krallık",
+   "kind": "origin"
+  },
+  "Long, colorpoint": {
+   "tr": "Uzun, uçları koyu",
+   "kind": "coat"
+  },
+  "Created by crossing Persians with Siamese: a long coat with colorpoint markings and blue eyes.": {
+   "tr": "İran kedileriyle Siyamların melezlenmesiyle oluşturuldu: uzun tüy, koyu uçlar ve mavi gözler.",
+   "kind": "fact"
+  },
+  "Breeders in the United States and Britain worked from the 1930s to the 1950s to combine the Persian's long coat with the Siamese colorpoint pattern. The result is a calm, cuddly cat with sapphire-blue eyes. Some associations count it as a color variety of the Persian rather than a separate breed. Its long coat needs daily brushing.": {
+   "tr": "ABD ve İngiltere'deki üreticiler 1930'lardan 1950'lere kadar İran kedisinin uzun tüyünü Siyam'ın koyu uçlu deseniyle birleştirmeye çalıştı. Sonuç, safir mavisi gözlü, sakin ve sevgi dolu bir kedi oldu. Bazı kuruluşlar onu ayrı bir tür değil, İran kedisinin bir renk çeşidi sayar. Uzun tüyü her gün taranmalıdır.",
+   "kind": "about"
+  },
+  "Its name comes from the Himalayan rabbit, which has the same dark-pointed coloring, not from the mountains.": {
+   "tr": "Adını dağlardan değil, aynı koyu uçlu renklere sahip Himalaya tavşanından alır.",
+   "kind": "goldenFact"
+  },
+  "First Square": {
+   "tr": "İlk Kare",
+   "kind": "title"
+  },
+  "Muffin's School": {
+   "tr": "Muffin'in Okulu",
+   "kind": "title"
+  },
+  "The Siamese appears in the Tamra Maew, a book of cat poems from old Siam, where pointed cats were treasured by royalty and temples. The first Siamese reached Britain in the 1880s as gifts from the Siamese court. Early cats often had crossed eyes and kinked tails, traits breeders later bred away. Today's Siamese comes in two looks: the slender modern type and the rounder 'traditional' or 'applehead' type.": {
+   "tr": "Siyam kedisi, eski Siyam'dan kalma bir kedi şiirleri kitabı olan Tamra Maew'de geçer; uçları koyu kediler saray ve tapınaklarda çok değerliydi. İlk Siyam kedileri 1880'lerde Siyam sarayının hediyesi olarak İngiltere'ye geldi. İlk kedilerde şaşı gözler ve kıvrık kuyruklar sık görülürdü; üreticiler bu özellikleri zamanla azalttı. Bugün iki tip vardır: ince yapılı modern tip ve daha yuvarlak 'geleneksel' ya da 'elma kafa' tipi.",
+   "kind": "goldenAbout"
+  },
+  "Its short coat needs only a weekly brush. Siamese need company and play every day; a bored Siamese will let you know loudly.": {
+   "tr": "Kısa tüyü haftada bir taranması yeterlidir. Her gün arkadaşlık ve oyun ister; canı sıkılan bir Siyam bunu yüksek sesle belli eder.",
+   "kind": "care"
+  },
+  "The British Shorthair was one of the stars of the first modern cat show, held at London's Crystal Palace in 1871. The breed nearly vanished during the two World Wars and was rebuilt with help from Persians and other cats. Although blue-grey is the classic color, it also comes in cream, black, lilac, golden and many patterns. It is famously independent and usually prefers sitting beside you rather than on your lap.": {
+   "tr": "British Shorthair, 1871'de Londra'daki Crystal Palace'ta düzenlenen ilk modern kedi sergisinin yıldızlarından biriydi. Tür iki dünya savaşı sırasında neredeyse yok oldu ve İran kedileri gibi başka kedilerin yardımıyla yeniden kuruldu. Klasik rengi mavi-gri olsa da krem, siyah, lila, altın ve pek çok desende görülür. Bağımsızlığıyla ünlüdür; çoğu zaman kucağınızda değil, yanınızda oturmayı tercih eder.",
+   "kind": "goldenAbout"
+  },
+  "Brush its dense coat once or twice a week, more during seasonal shedding. It gains weight easily, so measured meals and daily play help.": {
+   "tr": "Yoğun tüyünü haftada bir iki kez, mevsimsel tüy dökümünde daha sık tarayın. Kolay kilo alır; ölçülü öğünler ve günlük oyun iyi gelir.",
+   "kind": "care"
+  },
+  "In 1961 a shepherd named William Ross noticed Susie, a white farm cat with folded ears, near Coupar Angus in Scotland. Her kittens carried the same dominant gene, and the breed grew from them. Folds are calm, adaptable and often sleep flat on their backs. Because the fold gene also affects cartilage and joints, some cat associations do not register the breed, and responsible breeders always pair a Fold with a straight-eared cat.": {
+   "tr": "1961'de William Ross adlı bir çoban, İskoçya'da Coupar Angus yakınlarında katlanmış kulaklı beyaz bir çiftlik kedisi olan Susie'yi fark etti. Yavruları aynı baskın geni taşıyordu ve tür onlardan çoğaldı. Fold'lar sakin ve uyumludur, çoğu zaman sırtüstü yatarak uyurlar. Kulak katlanmasına yol açan gen kıkırdağı ve eklemleri de etkilediği için bazı kedi kuruluşları türü kabul etmez; sorumlu üreticiler bir Fold'u her zaman düz kulaklı bir kediyle eşleştirir.",
+   "kind": "goldenAbout"
+  },
+  "Check and gently clean the folded ears regularly. Watch for stiffness in the tail or legs and have the joints checked at yearly vet visits.": {
+   "tr": "Katlanmış kulakları düzenli kontrol edip nazikçe temizleyin. Kuyrukta ya da bacaklarda sertliğe dikkat edin; yıllık veteriner kontrolünde eklemlere de baktırın.",
+   "kind": "care"
+  },
+  "Queen Victoria kept blue Persians, which helped make the breed a favorite of Victorian Britain. Over the 20th century breeders gave it a rounder head and an ever shorter nose. Today many breeders and vets favor a more moderate face that makes breathing easier. Persians are gentle, quiet cats that enjoy a calm routine and rarely climb or leap like more athletic breeds.": {
+   "tr": "Kraliçe Victoria'nın mavi İran kedileri vardı ve bu, türün Viktorya dönemi İngiltere'sinde gözde olmasına katkı sağladı. 20. yüzyıl boyunca üreticiler ona daha yuvarlak bir baş ve giderek kısalan bir burun kazandırdı. Bugün pek çok üretici ve veteriner, nefes almayı kolaylaştıran daha ılımlı bir yüzü tercih ediyor. İran kedileri sakin düzeni seven nazik, sessiz kedilerdir; atletik türler gibi pek tırmanıp zıplamazlar.",
+   "kind": "goldenAbout"
+  },
+  "Comb the long coat every day to prevent mats, and wipe around the eyes gently. Regular baths keep the coat clean and silky.": {
+   "tr": "Keçeleşmeyi önlemek için uzun tüyünü her gün tarayın, göz çevresini nazikçe silin. Düzenli banyo tüyü temiz ve ipeksi tutar.",
+   "kind": "care"
+  },
+  "The Ragdoll was developed by Ann Baker in Riverside, California, starting with a white longhaired cat named Josephine. It is one of the largest domestic breeds, and males can take four years to fully mature. Ragdolls come in colorpoint, mitted and bicolor patterns, always with blue eyes. Their easygoing nature makes them popular with families, and many learn to fetch toys.": {
+   "tr": "Ragdoll, Kaliforniya'nın Riverside kentinde Ann Baker tarafından, Josephine adlı beyaz uzun tüylü bir kediyle başlanarak geliştirildi. En iri evcil türlerden biridir; erkeklerin tamamen olgunlaşması dört yıl sürebilir. Ragdoll'lar uçları koyu, eldivenli ve iki renkli desenlerde görülür; gözleri her zaman mavidir. Rahat yapıları onları ailelerin gözdesi yapar ve çoğu oyuncak getirmeyi öğrenir.",
+   "kind": "goldenAbout"
+  },
+  "Brush the silky coat two or three times a week; it mats less than many longhaired breeds. Indoor life suits this trusting cat best.": {
+   "tr": "İpeksi tüyünü haftada iki üç kez tarayın; pek çok uzun tüylü türe göre daha az keçeleşir. Bu güvenen kedi için en uygunu ev içinde yaşamaktır.",
+   "kind": "care"
+  },
+  "Sailors are said to have brought the first Russian Blues from the White Sea port of Arkhangelsk, which is why early cats were called Archangel Blues. After World War II, breeders in Scandinavia and Britain crossed them with Siamese and British Blues to save the line. Its gentle, slightly upturned mouth gives it a quiet 'smile'. It bonds deeply with its family and likes a predictable routine.": {
+   "tr": "İlk Rus Mavilerini Beyaz Deniz kıyısındaki Arhangelsk limanından denizcilerin getirdiği söylenir; ilk kedilere bu yüzden 'Archangel Blue' denirdi. II. Dünya Savaşı'ndan sonra İskandinav ve İngiliz üreticiler soyu korumak için onları Siyam ve British Blue kedileriyle melezledi. Hafif yukarı kıvrık ağzı ona sessiz bir 'gülümseme' verir. Ailesine derinden bağlanır ve öngörülebilir bir düzeni sever.",
+   "kind": "goldenAbout"
+  },
+  "A weekly brush keeps the dense double coat shiny. It sheds little but loves food, so keep an eye on portion sizes.": {
+   "tr": "Haftada bir tarama yoğun çift kat tüyünü parlak tutar. Az tüy döker ama yemeyi çok sever; porsiyonlara dikkat edin.",
+   "kind": "care"
+  },
+  "A cat named Zula, brought to England from Abyssinia in 1868 by the wife of a British officer, is often linked to the breed's beginnings. Each hair of its coat is 'ticked' with three or four bands of color, so the coat seems to glow. The classic color is a warm 'ruddy', and blue, fawn and sorrel are also seen. Abyssinians rarely sit still; they prefer exploring shelves and supervising whatever you are doing.": {
+   "tr": "1868'de bir İngiliz subayının eşi tarafından Habeşistan'dan İngiltere'ye getirilen Zula adlı kedi, türün başlangıcıyla sık sık ilişkilendirilir. Tüyündeki her tel üç dört renk bandıyla 'kırçıllıdır', bu yüzden tüy parlıyormuş gibi görünür. Klasik rengi sıcak bir kızıl kahvedir; mavi, açık kahve ve kızıl tonları da görülür. Habeş kedileri pek yerinde durmaz; rafları keşfetmeyi ve ne yapıyorsanız denetlemeyi tercih eder.",
+   "kind": "goldenAbout"
+  },
+  "The short coat needs little grooming. Give it climbing spaces, puzzle feeders and daily play to keep its busy mind happy.": {
+   "tr": "Kısa tüyü az bakım ister. Meşgul zihnini mutlu tutmak için tırmanma alanları, zekâ mama kapları ve her gün oyun sağlayın.",
+   "kind": "care"
+  },
+  "The Birman's legend tells of Sinh, a temple cat whose coat turned golden and paws turned white as he guarded his dying priest. The breed was established in France in the 1920s, and after World War II only a few cats remained to rebuild it. Its white 'gloves' on the front paws and 'laces' up the back legs are judged closely at shows. Every Birman has deep sapphire-blue eyes, and kittens are born almost white, with their points darkening over time.": {
+   "tr": "Birman efsanesi, ölmekte olan rahibini korurken tüyü altın rengine, patileri beyaza dönen Sinh adlı bir tapınak kedisini anlatır. Tür 1920'lerde Fransa'da oluşturuldu; II. Dünya Savaşı'ndan sonra yeniden kurmak için yalnızca birkaç kedi kalmıştı. Ön patilerdeki beyaz 'eldivenler' ve arka bacaklardaki beyaz 'bağcıklar' sergilerde titizlikle değerlendirilir. Her Birman'ın gözleri koyu safir mavisidir; yavrular neredeyse beyaz doğar, koyu uçları zamanla belirginleşir.",
+   "kind": "goldenAbout"
+  },
+  "Brush the silky coat a few times a week; it has no thick undercoat, so it mats less than a Persian's. Birmans enjoy calm company and gentle play.": {
+   "tr": "İpeksi tüyünü haftada birkaç kez tarayın; kalın alt tüyü olmadığından İran kedisininki kadar keçeleşmez. Birman'lar sakin bir arkadaşlık ve yumuşak oyunlardan hoşlanır.",
+   "kind": "care"
+  },
+  "Jean Mill of California began the modern Bengal program in the 1970s and 80s, crossing domestic cats with the Asian leopard cat. Pet Bengals are several generations removed from their wild ancestor. Some have a 'glitter' gene that makes the coat sparkle in the light, and rare snow Bengals are pale with blue or green eyes. They are agile climbers, many enjoy playing in water, and some can learn to open doors.": {
+   "tr": "Kaliforniyalı Jean Mill, 1970'ler ve 80'lerde evcil kedileri Asya leopar kedisiyle melezleyerek modern Bengal çalışmalarını başlattı. Ev kedisi olarak yaşayan Bengal'ler vahşi atalarından birkaç kuşak uzaktır. Bazılarında tüyün ışıkta parlamasını sağlayan bir 'parıltı' geni vardır; nadir görülen kar Bengal'leri açık renkli ve mavi ya da yeşil gözlüdür. Çevik tırmanıcılardır, çoğu suyla oynamayı sever, bazıları kapı açmayı bile öğrenir.",
+   "kind": "goldenAbout"
+  },
+  "The sleek coat needs only a weekly brush. Plan daily active play, tall cat trees and toys that let it 'hunt'.": {
+   "tr": "Parlak tüyü haftada bir taranması yeterlidir. Her gün hareketli oyun, yüksek kedi ağaçları ve 'avlanmasına' izin veren oyuncaklar sağlayın.",
+   "kind": "care"
+  },
+  "Hairless kittens have appeared naturally from time to time, but the modern Sphynx traces to Prune, born in Toronto in 1966, and to hairless cats found in Minnesota and Toronto in the 1970s. Its skin feels like warm suede and can tan or burn in the sun. Without fur to absorb oil, it needs regular baths and ear cleaning. Sphynx cats are famously social and often greet visitors at the door.": {
+   "tr": "Tüysüz yavrular zaman zaman doğal olarak görülmüştür ama modern Sfenks, 1966'da Toronto'da doğan Prune'a ve 1970'lerde Minnesota ile Toronto'da bulunan tüysüz kedilere dayanır. Derisi sıcak bir süet gibidir; güneşte bronzlaşabilir ya da yanabilir. Yağı emecek tüyü olmadığı için düzenli banyo ve kulak temizliği gerekir. Sfenks kedileri çok sosyaldir ve misafirleri çoğu zaman kapıda karşılar.",
+   "kind": "goldenAbout"
+  },
+  "Bathe it every week or two and clean the ears and nails often. Keep it warm indoors and protect it from strong sun.": {
+   "tr": "Bir iki haftada bir yıkayın, kulaklarını ve tırnaklarını sık temizleyin. Ev içinde sıcak tutun ve güçlü güneşten koruyun.",
+   "kind": "care"
+  },
+  "Angoras from Ankara were among the first longhaired cats seen in Europe, arriving in France and Britain by the 1600s. In the early 1900s they were mixed into Persian lines and almost disappeared as a separate breed. Ankara Zoo's breeding program kept the pure white, odd-eyed Angora alive, and the modern breed was rebuilt from those cats. White cats with one or two blue eyes can be born deaf, so careful breeders test their kittens' hearing.": {
+   "tr": "Ankara'nın kedileri Avrupa'da görülen ilk uzun tüylü kediler arasındaydı; 1600'lere kadar Fransa ve İngiltere'ye ulaşmışlardı. 1900'lerin başında İran kedisi soylarına karıştırıldılar ve ayrı bir tür olarak neredeyse yok oldular. Ankara Hayvanat Bahçesi'nin üretim programı saf beyaz, farklı renkte gözlü Ankara kedisini yaşattı; modern tür bu kedilerden yeniden kuruldu. Bir ya da iki gözü mavi olan beyaz kediler sağır doğabildiğinden özenli üreticiler yavruların işitmesini test eder.",
+   "kind": "goldenAbout"
+  },
+  "The single-layer coat mats little; a weekly comb is enough. Angoras are athletic and curious, so give them high perches and interactive toys.": {
+   "tr": "Tek katlı tüyü az keçeleşir; haftada bir taramak yeterlidir. Ankara kedileri atletik ve meraklıdır; yüksek tüneme yerleri ve etkileşimli oyuncaklar sağlayın.",
+   "kind": "care"
+  },
+  "Forest cats have lived in Norway for centuries, and they may have travelled on Viking ships as mousers. After a near disappearance, enthusiasts began a breeding program in the 1930s, and King Olav V later named it Norway's official cat. Its glossy outer coat sheds water while a woolly undercoat keeps it warm. It reaches full size slowly, at around five years old.": {
+   "tr": "Orman kedileri yüzyıllardır Norveç'te yaşıyor; fare avcısı olarak Viking gemileriyle yolculuk etmiş olabilirler. Neredeyse yok olduktan sonra meraklılar 1930'larda bir üretim programı başlattı; Kral V. Olav daha sonra onu Norveç'in resmî kedisi ilan etti. Parlak dış tüyü suyu iterken yünümsü alt tüyü onu sıcak tutar. Tam boyutuna yavaşça, yaklaşık beş yaşında ulaşır.",
+   "kind": "goldenAbout"
+  },
+  "Brush once or twice a week and daily during the spring shed. Provide tall, sturdy cat trees for this natural climber.": {
+   "tr": "Haftada bir iki kez, ilkbahardaki tüy dökümünde her gün tarayın. Bu doğuştan tırmanıcıya yüksek ve sağlam kedi ağaçları sağlayın.",
+   "kind": "care"
+  },
+  "Two British travellers brought the first Van cats from Türkiye to England in 1955, and the breed was recognized there in 1969. The 'Van pattern' keeps color only on the head and tail, sometimes with a small spot on the back that legend calls the 'thumbprint of Allah'. Its cashmere-like coat has no woolly undercoat, which helps it dry quickly after a swim. Vans are strong, energetic cats that stay playful well into adulthood.": {
+   "tr": "İki İngiliz gezgin ilk Van kedilerini 1955'te Türkiye'den İngiltere'ye götürdü; tür orada 1969'da tanındı. 'Van deseni'nde renk yalnızca başta ve kuyrukta kalır; bazen sırtta, efsanede 'Allah'ın parmak izi' denen küçük bir leke de bulunur. Kaşmir gibi tüyünün yünümsü alt katmanı yoktur, bu da yüzdükten sonra çabuk kurumasını sağlar. Van kedileri güçlü ve enerjiktir, yetişkinlikte de oyunbazlığını korur.",
+   "kind": "goldenAbout"
+  },
+  "A weekly brush is enough for its silky coat. Offer lots of active play, high perches and, if it likes, a shallow bowl of water to splash in.": {
+   "tr": "İpeksi tüyü için haftada bir tarama yeterlidir. Bol hareketli oyun, yüksek tüneme yerleri ve isterse içinde su sıçratabileceği sığ bir kap sunun.",
+   "kind": "care"
+  },
+  "A brown tabby Maine Coon named Cosey won the first major cat show in North America, held at Madison Square Garden in 1895. Its large, round paws, tufted ears and long bushy tail help it cope with snowy New England winters. Many Maine Coons have a chirping, trilling voice rather than a loud meow. Some have extra toes, a trait called polydactyly that was once common in the breed.": {
+   "tr": "Cosey adlı kahverengi tekir bir Maine Coon, 1895'te Madison Square Garden'da düzenlenen Kuzey Amerika'nın ilk büyük kedi sergisini kazandı. İri, yuvarlak patileri, püsküllü kulakları ve uzun kabarık kuyruğu karlı New England kışlarına dayanmasına yardım eder. Pek çok Maine Coon yüksek sesle miyavlamak yerine cıvıltılı, titrek sesler çıkarır. Bazılarında fazladan parmak bulunur; polidaktili denen bu özellik bir zamanlar türde yaygındı.",
+   "kind": "goldenAbout"
+  },
+  "Comb the shaggy coat two or three times a week, paying attention to the belly and back legs. Give this large cat sturdy scratching posts and roomy litter boxes.": {
+   "tr": "Gür tüyünü haftada iki üç kez, karın ve arka bacaklara özen göstererek tarayın. Bu iri kediye sağlam tırmalama direkleri ve geniş kum kapları sağlayın.",
+   "kind": "care"
+  },
+  "American Shorthair breeders first crossed their cats with Persians to improve coat color, and the round-faced, plush-coated kittens became a breed of their own. The Exotic was recognized in the late 1960s. It shares the Persian's sweet temperament but tends to be a little more playful. Like the Persian, its short nose means it should be kept cool in hot weather.": {
+   "tr": "Amerikan Kısa Tüylü üreticileri tüy rengini geliştirmek için önce kedilerini İran kedileriyle melezledi; ortaya çıkan yuvarlak yüzlü, peluş tüylü yavrular kendi türlerini oluşturdu. Egzotik, 1960'ların sonunda tanındı. İran kedisinin tatlı mizacını paylaşır ama biraz daha oyunbaz olma eğilimindedir. İran kedisi gibi burnu kısa olduğundan sıcak havalarda serin tutulmalıdır.",
+   "kind": "goldenAbout"
+  },
+  "Comb the plush coat once or twice a week and wipe the eyes daily. Keep it indoors in a cool, calm home.": {
+   "tr": "Peluş tüyünü haftada bir iki kez tarayın, gözlerini her gün silin. Serin ve sakin bir evde, ev içinde tutun.",
+   "kind": "care"
+  },
+  "Dr. Joseph Thompson of San Francisco studied Wong Mau's kittens in the 1930s, and his work became one of the first genetic studies of a cat breed. American and European breeders later developed slightly different types: the American Burmese is rounder, the European more oriental. Beyond sable brown, the breed comes in blue, champagne, platinum and other colors. Burmese often stay kittenish and playful into old age.": {
+   "tr": "San Franciscolu Dr. Joseph Thompson 1930'larda Wong Mau'nun yavrularını inceledi; çalışması bir kedi türü üzerine yapılan ilk genetik araştırmalardan biri oldu. Amerikan ve Avrupalı üreticiler zamanla biraz farklı tipler geliştirdi: Amerikan Burması daha yuvarlak, Avrupa Burması daha oryantal görünümlüdür. Samur kahvesi dışında mavi, şampanya, platin ve başka renklerde görülür. Burmalar çoğu zaman yaşlılıklarında bile yavru gibi oyunbaz kalır.",
+   "kind": "goldenAbout"
+  },
+  "The satin coat needs little more than a weekly stroke with a soft brush. Burmese dislike being alone, so they do well with company.": {
+   "tr": "Saten tüyü haftada bir yumuşak fırçayla taramaktan fazlasını istemez. Burmalar yalnız kalmayı sevmez; yanlarında biri olduğunda mutlu olurlar.",
+   "kind": "care"
+  },
+  "Blue-grey cats were described in France as early as the 1700s, and the Léger sisters bred them on the island of Belle-Île in the 1920s. The breed is famous for its quiet nature; many Chartreux chirp instead of meowing. Its coat is so dense that it 'breaks' like sheepskin when the cat bends its neck. The French writer Colette and President Charles de Gaulle are both said to have kept Chartreux.": {
+   "tr": "Mavi-gri kediler Fransa'da 1700'lerde bile anlatılmıştır; Léger kardeşler 1920'lerde Belle-Île adasında onları üretti. Tür sessizliğiyle ünlüdür; pek çok Chartreux miyavlamak yerine cıvıldar. Tüyü o kadar yoğundur ki kedi boynunu büktüğünde koyun postu gibi 'açılır'. Fransız yazar Colette'in ve Cumhurbaşkanı Charles de Gaulle'ün Chartreux beslediği söylenir.",
+   "kind": "goldenAbout"
+  },
+  "Brush weekly, and more during the heavy seasonal shed. A patient, gentle cat, it enjoys quiet play and a regular routine.": {
+   "tr": "Haftada bir, yoğun mevsimsel tüy dökümünde daha sık tarayın. Sabırlı ve nazik bir kedidir; sakin oyunları ve düzenli bir günlük akışı sever.",
+   "kind": "care"
+  },
+  "The modern breed began when Princess Nathalie Troubetzkoy brought spotted cats from Egypt to Italy and then to the United States in 1956. Its spots appear only on the tips of the hairs, and the coat comes in silver, bronze and smoke. When happy, a Mau may wiggle its tail and 'paddle' its front feet. It is loyal to its family and can be reserved with strangers.": {
+   "tr": "Modern tür, Prenses Nathalie Troubetzkoy'un benekli kedileri Mısır'dan İtalya'ya, ardından 1956'da ABD'ye götürmesiyle başladı. Benekler yalnızca tüylerin uçlarında bulunur; tüy gümüş, bronz ve duman renklerinde görülür. Mutlu olduğunda Mau kuyruğunu titretip ön ayaklarıyla 'kürek çeker'. Ailesine sadıktır, yabancılara karşı mesafeli olabilir.",
+   "kind": "goldenAbout"
+  },
+  "A weekly brush is enough. Mau cats love chasing toys at full speed, so give them space to run and things to climb.": {
+   "tr": "Haftada bir tarama yeterlidir. Mau kedileri oyuncakları son hızla kovalamayı sever; koşabilecekleri alan ve tırmanacakları yerler sağlayın.",
+   "kind": "care"
+  },
+  "The Manx has lived on the Isle of Man for centuries, and its tailless gene spread easily in the small island population. Folk stories joke that it lost its tail by being late to Noah's Ark. The same gene can cause spine problems, so breeders pair cats carefully. The Cymric is the longhaired version of the Manx.": {
+   "tr": "Manx yüzyıllardır Man Adası'nda yaşıyor; kuyruksuzluk geni küçük ada nüfusunda kolayca yayıldı. Halk hikâyeleri, Nuh'un Gemisi'ne geç kaldığı için kuyruğunu kaybettiğini şakayla anlatır. Aynı gen omurga sorunlarına yol açabildiğinden üreticiler kedileri dikkatle eşleştirir. Cymric, Manx'in uzun tüylü biçimidir.",
+   "kind": "goldenAbout"
+  },
+  "Brush weekly; longhaired Cymrics need a little more. Manx cats are playful and smart, and many enjoy fetch and puzzle toys.": {
+   "tr": "Haftada bir tarayın; uzun tüylü Cymric'ler biraz daha fazla bakım ister. Manx kedileri oyunbaz ve zekidir; çoğu top getirmeyi ve zekâ oyuncaklarını sever.",
+   "kind": "care"
+  },
+  "Breeder Nikki Horner in Kentucky set out in the 1950s to create a 'parlor panther' by crossing sable Burmese with black American Shorthairs. Recognition took years, and the breed was accepted for championship in 1976. A Bombay's coat is black to the roots, and its copper or gold eyes shine against it. Bombays love warm spots and are known for following their people from room to room.": {
+   "tr": "Kentuckyli üretici Nikki Horner 1950'lerde samur Burma kedilerini siyah Amerikan Kısa Tüylülerle melezleyerek bir 'salon panteri' yaratmaya girişti. Tanınması yıllar sürdü; tür 1976'da şampiyonluk statüsü aldı. Bombay'ın tüyü köklerine kadar siyahtır; bakır ya da altın rengi gözleri bu siyahın üzerinde parlar. Bombay'lar sıcak köşeleri sever ve insanlarını odadan odaya takip etmeleriyle bilinir.",
+   "kind": "goldenAbout"
+  },
+  "Stroke the glossy coat with a soft cloth or brush once a week. Measured meals help, as Bombays love food.": {
+   "tr": "Parlak tüyünü haftada bir yumuşak bir bez ya da fırçayla okşayın. Bombay'lar yemeği çok sevdiğinden ölçülü öğünler yararlı olur.",
+   "kind": "care"
+  },
+  "Longhaired forest cats have lived in Russia for at least a thousand years, appearing in fairy tales and folk stories. The first Siberians arrived in the United States in 1990. Many owners say they react less to Siberians, possibly because some cats produce less of the main allergen, Fel d 1, but no cat is truly hypoallergenic. Siberians are strong jumpers and are often fascinated by water.": {
+   "tr": "Uzun tüylü orman kedileri en az bin yıldır Rusya'da yaşıyor ve masallarla halk hikâyelerinde yer alıyor. İlk Sibirya kedileri 1990'da ABD'ye geldi. Pek çok sahibi Sibirya kedilerine daha az alerji gösterdiğini söyler; bunun nedeni bazı kedilerin ana alerjen olan Fel d 1'i daha az üretmesi olabilir, ama hiçbir kedi tamamen antialerjik değildir. Sibirya kedileri güçlü zıplayıcılardır ve çoğu zaman suya ilgi duyar.",
+   "kind": "goldenAbout"
+  },
+  "Brush two or three times a week and more during the spring and autumn sheds. Tall cat trees and active play suit this athletic cat.": {
+   "tr": "Haftada iki üç kez, ilkbahar ve sonbahar tüy dökümünde daha sık tarayın. Bu atletik kediye yüksek kedi ağaçları ve hareketli oyunlar uygundur.",
+   "kind": "care"
+  },
+  "Beryl Cox found the first Devon Rex, a curly kitten named Kirlee, in Buckfastleigh, England, in 1960. Breeders first thought it was related to the Cornish Rex, but the curls turned out to come from a different gene. Its short, soft coat lacks most of the longer guard hairs, so it feels warm and suede-like. Devons are clever and can learn tricks, and they love to sit on their people's shoulders.": {
+   "tr": "Beryl Cox ilk Devon Rex'i, Kirlee adlı kıvırcık bir yavruyu 1960'ta İngiltere'nin Buckfastleigh kasabasında buldu. Üreticiler önce onun Cornish Rex'le akraba olduğunu düşündü ama kıvırcıklığın farklı bir genden geldiği ortaya çıktı. Kısa, yumuşak tüyünde uzun koruyucu tüylerin çoğu yoktur; bu yüzden sıcak ve süet gibi hissettirir. Devon'lar zekidir, numara öğrenebilir ve insanlarının omzuna oturmayı çok sever.",
+   "kind": "goldenAbout"
+  },
+  "Its delicate coat needs only gentle grooming; wipe the large ears clean regularly. Keep it warm, as it feels the cold.": {
+   "tr": "Narin tüyü yalnızca nazik bir bakım ister; iri kulaklarını düzenli olarak silin. Soğuktan etkilendiği için sıcak tutun.",
+   "kind": "care"
+  },
+  "British breeders in the 1950s and 60s set out to create Siamese-type cats in solid colors and patterns, and the Oriental Shorthair was the result. It is recognized in more than 300 color and pattern combinations. The longhaired version is called the Oriental Longhair. Orientals are as talkative as their Siamese cousins and want to be part of everything their people do.": {
+   "tr": "1950'ler ve 60'larda İngiliz üreticiler düz renk ve desenlerde Siyam tipi kediler yaratmaya girişti; Oryantal Kısa Tüylü bunun sonucudur. 300'den fazla renk ve desen kombinasyonunda tanınır. Uzun tüylü biçimine Oryantal Uzun Tüylü denir. Oryantaller Siyam kuzenleri kadar konuşkandır ve insanlarının yaptığı her şeye katılmak ister.",
+   "kind": "goldenAbout"
+  },
+  "A quick weekly brush keeps the fine coat glossy. Orientals need lots of attention and play, and they are happiest with company.": {
+   "tr": "Haftada bir kısa bir tarama ince tüyünü parlak tutar. Oryantaller bol ilgi ve oyun ister, yanlarında biri olduğunda en mutludur.",
+   "kind": "care"
+  },
+  "Bobtailed cats are said to have reached Japan from China or Korea more than a thousand years ago. In 1602, Japanese officials ordered cats to be set free to protect silkworms from rodents, and bobtails became familiar street and farm cats. The tail is formed by a natural gene and is curled or kinked into a unique pom-pom. Bobtails often 'sing' in a range of soft chirps and tones.": {
+   "tr": "Kısa kuyruklu kedilerin bin yıldan uzun süre önce Çin ya da Kore'den Japonya'ya geldiği söylenir. 1602'de Japon yetkililer ipek böceklerini kemirgenlerden korumak için kedilerin serbest bırakılmasını emretti; bobtail'ler böylece sokak ve çiftlik kedisi olarak yaygınlaştı. Kuyruk doğal bir genle oluşur ve her kedide kendine özgü bir ponpon gibi kıvrılır. Bobtail'ler çoğu zaman yumuşak cıvıltılar ve tonlarla 'şarkı söyler'.",
+   "kind": "goldenAbout"
+  },
+  "A weekly brush is enough for both short- and longhaired Bobtails; handle the tail gently. They love active games and learning tricks.": {
+   "tr": "Kısa ve uzun tüylü Bobtail'ler için haftada bir tarama yeterlidir; kuyruğa nazik dokunun. Hareketli oyunları ve numara öğrenmeyi severler.",
+   "kind": "care"
+  },
+  "Longhaired kittens occasionally appeared in Abyssinian litters, and in the 1960s and 70s breeders such as Evelyn Mague in the United States chose to develop them as a breed. The name refers to Somalia, Ethiopia's neighbor, as a nod to the Abyssinian. A Somali's coat can have as many as ten bands of color on a single hair. Somalis are clever problem-solvers and are known to open cupboards.": {
+   "tr": "Habeş kedisi yavruları arasında zaman zaman uzun tüylüler doğuyordu; 1960'lar ve 70'lerde ABD'de Evelyn Mague gibi üreticiler onları ayrı bir tür olarak geliştirmeye karar verdi. Adı, Habeş kedisine selam olarak Etiyopya'nın komşusu Somali'den gelir. Somali'nin tüyünde tek bir telde ona kadar renk bandı bulunabilir. Somali'ler zeki problem çözücülerdir ve dolap kapaklarını açmalarıyla bilinirler.",
+   "kind": "goldenAbout"
+  },
+  "Brush two or three times a week, especially the ruff and tail. Give it plenty of play and puzzle toys to keep it busy.": {
+   "tr": "Özellikle yele ve kuyruk olmak üzere haftada iki üç kez tarayın. Meşgul kalması için bol oyun ve zekâ oyuncakları sağlayın.",
+   "kind": "care"
+  },
+  "In the 1930s, Harvard researchers Virginia Cobb and Clyde Keeler crossed Siamese and Persians to study how the colorpoint gene is inherited. Breeders in Britain and the United States later built on this work, and the breed was recognized in the 1950s. Himalayans come in seal, blue, chocolate, lilac, flame and many other point colors. They usually enjoy a quiet home and gentle attention more than climbing and racing around.": {
+   "tr": "1930'larda Harvard araştırmacıları Virginia Cobb ve Clyde Keeler, uçlu renk geninin kalıtımını incelemek için Siyam ve İran kedilerini melezledi. İngiltere ve ABD'deki üreticiler bu çalışmayı geliştirdi ve tür 1950'lerde tanındı. Himalaya kedileri samur, mavi, çikolata, lila, alev ve daha pek çok uç renginde görülür. Tırmanıp koşturmaktan çok sakin bir evi ve nazik ilgiyi severler.",
+   "kind": "goldenAbout"
+  },
+  "Comb the long coat every day and wipe the eyes gently. Keep it in a cool, calm home and check its breathing in hot weather.": {
+   "tr": "Uzun tüyünü her gün tarayın, gözlerini nazikçe silin. Serin ve sakin bir evde tutun, sıcak havalarda nefes alışına dikkat edin.",
+   "kind": "care"
   }
  },
  "storekit": {

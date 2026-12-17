@@ -6,6 +6,55 @@ enum SettingsKeys {
     static let haptics = "settings.haptics"
     /// "Zor": tamamlanan satırlara otomatik X konmaz.
     static let hardMode = "settings.hardMode"
+    /// Kedi Bulmaca zorluğu: Kolay'da bulunan kedinin etrafına X'ler kendiliğinden konur.
+    static let catHardMode = "settings.catHardMode"
+    /// Rahat ya da Dopamin modu.
+    static let playMode = "settings.playMode"
+    /// 10x10'dan büyük bulmacalarda imleçle oynama.
+    static let largeBoardCursor = "settings.largeBoardCursor"
+    /// Çift el (joystick) ya da tek el (panel) imleç.
+    static let cursorStyle = "settings.cursorStyle"
+    /// Yardımlı kaydırma (düz çizgi) ya da serbest kaydırma.
+    static let assistedDrag = "settings.assistedDrag"
+}
+
+/// Sakin: sade oyun. Enerjik (varsayılan): satır parıltıları, kutlamalar, hareketli müzik.
+/// Kayıtlı değerler (relax/dopamine) eski sürümlerle uyum için değişmedi.
+enum PlayMode: String, CaseIterable, Identifiable {
+    case relax
+    case dopamine
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .relax: "Calm"
+        case .dopamine: "Energetic"
+        }
+    }
+
+    /// Sakin: iki sakin parça 5'er dakika sırayla (her biri kendi içinde döner).
+    /// Enerjik: iki hareketli parça arka arkaya, sonsuz döngü.
+    var playlist: MusicPlaylist {
+        switch self {
+        case .relax:
+            MusicPlaylist(
+                tracks: [
+                    MusicTrack(name: "music_cozy", fileExtension: "m4a", gain: 1.5),
+                    MusicTrack(name: "music_upbeat", fileExtension: "m4a", gain: 1.6),
+                ],
+                segmentDuration: 5 * 60
+            )
+        case .dopamine:
+            MusicPlaylist(
+                tracks: [
+                    MusicTrack(name: "music_quest_1", fileExtension: "mp3", gain: 0.75),
+                    MusicTrack(name: "music_quest_2", fileExtension: "mp3", gain: 0.75),
+                ],
+                segmentDuration: nil
+            )
+        }
+    }
 }
 
 @MainActor
@@ -20,11 +69,17 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
     @AppStorage(SettingsKeys.haptics) private var hapticsEnabled = true
+    @AppStorage(SettingsKeys.largeBoardCursor) private var usesLargeBoardCursor = true
+    @AppStorage(SettingsKeys.cursorStyle) private var cursorStyle = CursorStyle.twoHands
+    @AppStorage(SettingsKeys.assistedDrag) private var assistedDrag = true
+    @AppStorage(SettingsKeys.playMode) private var playMode = PlayMode.dopamine
     @State private var isConfirmingReset = false
     @State private var isShowingPaywall = false
     @State private var isManagingSubscription = false
     @State private var restoreResult: StoreManager.RestoreResult?
     @State private var isRestoring = false
+    @Environment(ReminderManager.self) private var reminders
+    @State private var isShowingNotificationsOff = false
 
     private let paletteColumns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
@@ -47,6 +102,23 @@ struct SettingsView: View {
                             }
                             .buttonStyle(PressableButtonStyle())
                         }
+                    }
+                }
+
+                section("Play Style") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Picker("Play Style", selection: $playMode) {
+                            ForEach(PlayMode.allCases) { mode in
+                                Text(mode.title).tag(mode)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .accessibilityIdentifier("settings.playMode")
+                        Text(playMode == .relax
+                             ? LocalizedStringKey("Calm and simple: soft music, no distractions.")
+                             : LocalizedStringKey("Sparkles for every line, celebrations for every puzzle and upbeat music."))
+                            .font(.footnote)
+                            .foregroundStyle(theme.textSecondary)
                     }
                 }
 
@@ -132,12 +204,58 @@ struct SettingsView: View {
                 }
 
                 section("Gameplay") {
-                    Toggle(isOn: $hapticsEnabled) {
-                        Label("Haptics", systemImage: "iphone.radiowaves.left.and.right")
-                            .foregroundStyle(theme.textPrimary)
+                    VStack(alignment: .leading, spacing: 14) {
+                        Toggle(isOn: $hapticsEnabled) {
+                            Label("Haptics", systemImage: "iphone.radiowaves.left.and.right")
+                                .foregroundStyle(theme.textPrimary)
+                        }
+                        Divider()
+                        Picker(selection: $assistedDrag) {
+                            Text("Assisted Drag").tag(true)
+                            Text("Free Drag").tag(false)
+                        } label: {
+                            Text("Drag Mode")
+                        }
+                        .pickerStyle(.segmented)
+                        .accessibilityIdentifier("settings.dragMode")
+                        Text(assistedDrag
+                             ? LocalizedStringKey("Hold a square and slide: only that row or column is marked, in a straight line.")
+                             : LocalizedStringKey("Hold a square and slide in any direction, even diagonally: every square you pass is marked."))
+                            .font(.footnote)
+                            .foregroundStyle(theme.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Divider()
+                        Toggle(isOn: $usesLargeBoardCursor) {
+                            Label("Cursor on Large Puzzles", systemImage: "scope")
+                                .foregroundStyle(theme.textPrimary)
+                        }
+                        Text("Puzzles bigger than 10×10 are played with a cursor: pick a square, then Fill or X.")
+                            .font(.footnote)
+                            .foregroundStyle(theme.textSecondary)
+                        if usesLargeBoardCursor {
+                            Picker(selection: $cursorStyle) {
+                                ForEach(CursorStyle.allCases) { style in
+                                    Text(style.title).tag(style)
+                                }
+                            } label: {
+                                Text("Cursor Type")
+                            }
+                            .pickerStyle(.segmented)
+                            .accessibilityIdentifier("settings.cursorStyle")
+                            Text(cursorStyle.detail)
+                                .font(.footnote)
+                                .foregroundStyle(theme.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     .padding(16)
                     .card(cornerRadius: 16)
+                }
+
+                section("Reminders") {
+                    reminderSettings
+                        .padding(16)
+                        .card(cornerRadius: 16)
                 }
 
                 section("Progress") {
@@ -176,6 +294,10 @@ struct SettingsView: View {
                             if let url = AppLinks.writeReview { openURL(url) } else { requestReview() }
                         }
                         Divider()
+                        linkRow("Game Center Leaderboards", icon: "trophy.fill") {
+                            GameCenterService.shared.showLeaderboards()
+                        }
+                        Divider()
                         linkRow("Support", icon: "questionmark.circle.fill") { openURL(AppLinks.support) }
                         Divider()
                         linkRow("Privacy Policy", icon: "hand.raised.fill") { openURL(AppLinks.privacyPolicy) }
@@ -208,6 +330,60 @@ struct SettingsView: View {
             PremiumPaywall()
         }
         .manageSubscriptionsSheet(isPresented: $isManagingSubscription)
+    }
+
+    private var reminderSettings: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Toggle(isOn: Binding(
+                get: { reminders.isEnabled },
+                set: { isOn in
+                    if isOn {
+                        Task {
+                            if await reminders.enable() {
+                                await reschedule()
+                            } else {
+                                isShowingNotificationsOff = true
+                            }
+                        }
+                    } else {
+                        reminders.disable()
+                    }
+                }
+            )) {
+                Label("Daily Reminder", systemImage: "bell.fill")
+                    .foregroundStyle(theme.textPrimary)
+            }
+            .accessibilityIdentifier("settings.reminder")
+            if reminders.isEnabled {
+                DatePicker(selection: Binding(
+                    get: { Calendar.current.date(bySettingHour: reminders.hour, minute: reminders.minute, second: 0, of: Date()) ?? Date() },
+                    set: { date in
+                        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+                        reminders.hour = parts.hour ?? 19
+                        reminders.minute = parts.minute ?? 0
+                        Task { await reschedule() }
+                    }
+                ), displayedComponents: .hourAndMinute) {
+                    Label("Time", systemImage: "clock.fill")
+                        .foregroundStyle(theme.textPrimary)
+                }
+            }
+            Text("Only on days you haven't played.")
+                .font(.footnote)
+                .foregroundStyle(theme.textSecondary)
+        }
+        .alert("Notifications are off", isPresented: $isShowingNotificationsOff) {
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+            }
+            Button("Not Now", role: .cancel) {}
+        } message: {
+            Text("To get reminders, allow notifications for Catgrid in Settings.")
+        }
+    }
+
+    private func reschedule() async {
+        await reminders.reschedule(lastPlayedAt: model.lastPlayedAt, streak: model.dailyStreak)
     }
 
     @ViewBuilder

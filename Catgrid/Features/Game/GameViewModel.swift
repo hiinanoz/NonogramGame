@@ -12,6 +12,13 @@ enum GameEvent: Equatable {
     case failed
 }
 
+/// Tamamlanan satır/sütun. `serial` her yeni tamamlamada artar (aynı satır tekrar parlasın diye).
+struct CompletedLines: Equatable {
+    var row: Int?
+    var column: Int?
+    var serial = 0
+}
+
 /// Oyun ekranının durumu. Kurallar `NonogramGame`'de; burası yalnızca arayüz akışını
 /// (seçili araç, sürükleme, zamanlayıcı, bitiş bildirimi) yönetir.
 @MainActor
@@ -23,6 +30,8 @@ final class GameViewModel {
     private(set) var lastMistake: GridPosition?
     /// Parmağın altındaki kare; satırı ve sütunu vurgulanır.
     private(set) var activeCell: GridPosition?
+    /// Son hamleyle tamamlanan satır ve/veya sütun (Dopamin modunda parıldar).
+    private(set) var completedLines = CompletedLines()
 
     /// Bulmaca çözülünce çağrılır (ilerleme kaydı, reklam sayacı).
     var onSolved: ((PuzzleCompletion) -> Void)?
@@ -45,6 +54,9 @@ final class GameViewModel {
     var puzzle: Puzzle { game.puzzle }
     var isFinished: Bool { game.status != .playing }
 
+    /// Duraklatıldı: süre durur, tahta duraklatma menüsünün altında gizlenir.
+    private(set) var isPaused = false
+
     /// Kaydedilecek yarım oyun. Bitmiş ya da hiç dokunulmamış oyunda `nil`:
     /// o durumda varsa eski kayıt silinmelidir.
     var snapshotToSave: GameSnapshot? {
@@ -61,17 +73,71 @@ final class GameViewModel {
         handle(game.toggle(at: position, with: tool), at: position, target: target)
     }
 
+    /// Yardımlı kaydırma (varsayılan): sürükleme ilk karenin satırında ya da sütununda düz
+    /// ilerler; parmak biraz kaysa da yalnızca o çizgi işaretlenir. Kapalıyken serbest kaydırma:
+    /// parmağın geçtiği her kare (çapraz dahil) işaretlenir.
+    var assistedDrag = true
+    private var dragStart: GridPosition?
+    private var dragAxis: HintFinder.Axis?
+    private var dragLast: GridPosition?
+
     /// Sürüklemenin ilk karesi hedefi belirler: boş kareden başlanırsa aracın işareti
     /// konur, işaretli kareden başlanırsa geçilen aynı işaretler silinir.
     func dragBegan(at position: GridPosition) {
         guard game.board.contains(position) else { return }
         let current = game.board[position]
         dragTarget = current == .blank ? tool.cellState : (current == tool.cellState ? .blank : nil)
-        dragMoved(to: position)
+        dragStart = position
+        dragAxis = nil
+        dragLast = position
+        apply(at: position)
     }
 
     func dragMoved(to position: GridPosition) {
         guard game.board.contains(position) else { return }
+        guard assistedDrag, let start = dragStart else {
+            apply(at: position)
+            return
+        }
+        if position == start {
+            // Başlangıç karesine dönünce yön yeniden seçilebilir
+            dragAxis = nil
+            dragLast = start
+            apply(at: start)
+            return
+        }
+        if dragAxis == nil {
+            let rowDelta = abs(position.row - start.row)
+            let columnDelta = abs(position.column - start.column)
+            dragAxis = columnDelta >= rowDelta ? .row : .column
+        }
+        // Parmak çizgiden sapsa da hedef, başlangıcın satırına/sütununa izdüşürülür
+        let target = dragAxis == .row
+            ? GridPosition(row: start.row, column: position.column)
+            : GridPosition(row: position.row, column: start.column)
+        let from = dragLast ?? start
+        // Hızlı kaydırmada atlanan kareler de sırayla işaretlenir
+        for cell in Self.cells(from: from, to: target) where cell != from {
+            apply(at: cell)
+            if isFinished { break }
+        }
+        dragLast = target
+    }
+
+    /// Aynı satır ya da sütundaki iki kare arasındaki kareler (ikisi dahil, sırayla).
+    static func cells(from: GridPosition, to: GridPosition) -> [GridPosition] {
+        if from.row == to.row {
+            let step = to.column >= from.column ? 1 : -1
+            return stride(from: from.column, through: to.column, by: step).map { GridPosition(row: from.row, column: $0) }
+        }
+        if from.column == to.column {
+            let step = to.row >= from.row ? 1 : -1
+            return stride(from: from.row, through: to.row, by: step).map { GridPosition(row: $0, column: from.column) }
+        }
+        return [to]
+    }
+
+    private func apply(at position: GridPosition) {
         // Aynı karede sürüklerken gözlemcileri boşuna tetikleme
         if !isFinished, activeCell != position { activeCell = position }
         guard let target = dragTarget else { return }
@@ -88,6 +154,9 @@ final class GameViewModel {
 
     func dragEnded() {
         dragTarget = nil
+        dragStart = nil
+        dragAxis = nil
+        dragLast = nil
         if activeCell != nil { activeCell = nil }
     }
 
@@ -95,10 +164,79 @@ final class GameViewModel {
         game.undo()
     }
 
+    // MARK: - İmleç (10x10'dan büyük tahtalar)
+
+    /// İmlecin bulunduğu kare. Küçük karelere parmakla isabet etmek zor olduğundan büyük
+    /// bulmacalarda oyuncu kareyi seçer, sonra imleç panelindeki Doldur/X ile işaretler.
+    private(set) var cursor = GridPosition(row: 0, column: 0)
+    /// Kilitli araç: imleç hareket ettikçe geçtiği karelere bu işaret konur.
+    private(set) var cursorLock: MarkTool?
+    /// Kilitliyken imleç yalnızca tek satırda ya da sütunda ilerler (ilk harekette belirlenir).
+    private var cursorAxis: HintFinder.Axis?
+
+    /// Kareye dokunma ya da imleç panelindeki taşıma: imleç oraya gider. Kilitliyse
+    /// aradaki tüm kareler sırayla işaretlenir.
+    func moveCursor(to target: GridPosition) {
+        guard !isFinished else { return }
+        var target = GridPosition(
+            row: min(max(target.row, 0), puzzle.rows - 1),
+            column: min(max(target.column, 0), puzzle.columns - 1)
+        )
+        guard target != cursor else { return }
+        guard cursorLock != nil else {
+            cursor = target
+            return
+        }
+        if cursorAxis == nil {
+            cursorAxis = abs(target.row - cursor.row) > abs(target.column - cursor.column) ? .column : .row
+        }
+        // Kilitli eksende kal
+        if cursorAxis == .row {
+            target = GridPosition(row: cursor.row, column: target.column)
+        } else {
+            target = GridPosition(row: target.row, column: cursor.column)
+        }
+        while cursor != target, !isFinished {
+            cursor = GridPosition(
+                row: cursor.row + (target.row - cursor.row).signum(),
+                column: cursor.column + (target.column - cursor.column).signum()
+            )
+            dragMoved(to: cursor)
+        }
+    }
+
+    /// İmleç panelindeki Doldur/X'e dokunma: imlecin karesini işaretler ya da siler.
+    func markAtCursor(with markTool: MarkTool) {
+        if cursorLock != nil { unlockCursor() }
+        tool = markTool
+        tap(cursor)
+    }
+
+    /// Doldur/X'e basılı tutup sağa kaydırınca: araç kilitlenir, imlecin karesi hemen işaretlenir.
+    func lockCursor(with markTool: MarkTool) {
+        guard !isFinished else { return }
+        if cursorLock != nil { dragEnded() }
+        tool = markTool
+        cursorLock = markTool
+        cursorAxis = nil
+        dragBegan(at: cursor)
+    }
+
+    func unlockCursor() {
+        cursorLock = nil
+        cursorAxis = nil
+        dragEnded()
+    }
+
     /// "Kolay": tamamlanan satır/sütuna X otomatik gelir. "Zor": oyuncu X'leri kendisi koyar.
     /// "Tekrar Dene" ile yeni oyun açılınca da korunur.
     var autoCrosses = true {
         didSet { game.autoCrossesCompletedLines = autoCrosses }
+    }
+
+    /// "Kolay" modda X'ler tamamlanınca dolu karelerin kendiliğinden gelmesi (eğitimde kapatılabilir).
+    var autoFills = true {
+        didSet { game.autoFillsCrossedLines = autoFills }
     }
 
     /// Ödüllü reklam karşılığı bir kez devam hakkı (bulmaca başına).
@@ -123,16 +261,20 @@ final class GameViewModel {
         stop()
         game = NonogramGame(puzzle: puzzle, rules: rules)
         game.autoCrossesCompletedLines = autoCrosses
+        game.autoFillsCrossedLines = autoFills
         lastMistake = nil
         hasRevived = false
         activeCell = nil
+        isPaused = false
+        cursorLock = nil
+        cursorAxis = nil
         start()
     }
 
     // MARK: - Zamanlayıcı
 
     func start() {
-        guard timerTask == nil, !isFinished else { return }
+        guard timerTask == nil, !isFinished, !isPaused else { return }
         timerTask = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
@@ -150,12 +292,31 @@ final class GameViewModel {
         timerTask = nil
     }
 
+    /// Duraklat düğmesi ya da uygulama arka plana geçince. Biten oyunda bir şey yapmaz.
+    func pause() {
+        guard !isFinished else { return }
+        isPaused = true
+        dragTarget = nil
+        activeCell = nil
+        stop()
+    }
+
+    func resume() {
+        isPaused = false
+        start()
+    }
+
     // MARK: - Yardımcılar
 
     private func handle(_ outcome: NonogramGame.MoveOutcome, at position: GridPosition, target: CellState) {
         switch outcome {
         case .changed:
             if target == .filled, game.isRowSatisfied(position.row) || game.isColumnSatisfied(position.column) {
+                completedLines = CompletedLines(
+                    row: game.isRowSatisfied(position.row) ? position.row : nil,
+                    column: game.isColumnSatisfied(position.column) ? position.column : nil,
+                    serial: completedLines.serial + 1
+                )
                 onEvent?(.lineCompleted)
             } else {
                 onEvent?(target == .filled ? .filled : (target == .crossed ? .crossed : .erased))

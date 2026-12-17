@@ -1,12 +1,39 @@
 import SwiftUI
 
 enum Route: Hashable {
+    /// Kedi Kart Koleksiyonu (resimli bulmacalar) modunun giriş ekranı.
+    case collectionHub
     case chapters
     case chapter(id: String)
     case game(puzzleID: String)
+    /// Günlük bulmaca: bugün ve önceki 10 gün.
+    case daily
     case settings
     case stats
+    case badges(BadgeMode)
     case collection
+    /// Kedi Bulmaca modu.
+    case catHub
+    case catLevels
+    /// Kedi Bulmaca teması (1–4): o temanın boyutlarındaki bölümler.
+    case catTheme(Int)
+    case catGame(levelID: String)
+    case catStats
+    /// Miyav Crush (3'lü eşleştirme) modu.
+    case crushHub
+    case crushGame(levelID: String)
+    case birdHub
+    case birdIsland(Int)
+    case birdGame(level: Int)
+    case blockHub
+    /// Her açılışta yeni kimlik: ekran yeniden kurulur (yeni oyun ya da kayıttan devam).
+    case blockGame(String)
+    /// Yumak Taksi (park et ve bindir) modu.
+    case taxiHub
+    case taxiGame(level: Int)
+    /// Pati Kolonisi (yün yollarıyla evleri kazanma) modu.
+    case colonyHub
+    case colonyGame(level: Int)
 }
 
 /// Uygulama içi gezinme yığını. Ekranlar doğrudan `NavigationLink` yerine bunu kullanır
@@ -28,5 +55,10 @@ final class Router {
 
     func pop() {
         if !path.isEmpty { path.removeLast() }
+    }
+
+    /// Ana sayfaya döner.
+    func popToRoot() {
+        path.removeAll()
     }
 }

@@ -16,27 +16,38 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+# Sıra: 01 ana sayfa, 02 Miyav Crush, 03 Miyav Sort, 04 Kedi Kutusu, 05 Kedi Bulmaca haritası,
+# 06 Kedi Bulmaca oyunu, 07 nonogram, 08 günlük, 09 koleksiyon.
+# Yalnızca herkesin oynayarak ulaştığı ekranlar; Premium'a özel içerik gösterilmez.
 CAPTIONS = {
-    "en-US": ["Solve puzzles,\ncollect\nCat Fact Cards", "Picture logic\npuzzles", "400 puzzles across\n25 cat breeds",
-              "A fact card for\nevery cat breed", "Premium: extra levels,\nGolden Fact Cards\nand no ads"],
-    "tr": ["Bulmacaları çöz,\nKedi Bilgi\nKartlarını Topla", "Resimli mantık\nbulmacaları", "25 kedi türüne özel\n400 bulmaca",
-           "Her kedi türüne özel\nbilgi kartları", "Premium ile\nekstra bölümler,\naltın bilgi kartı ve\nreklamsız deneyim"],
-    "de-DE": ["Rätsel lösen,\nKatzen-Infokarten\nsammeln", "Logikrätsel\nmit Bildern", "400 Rätsel für\n25 Katzenrassen",
-              "Infokarten für\njede Katzenrasse", "Premium: Extra-Level,\ngoldene Infokarten\nund keine Werbung"],
-    "fr-FR": ["Résolvez les grilles,\ncollectionnez\nles fiches chats", "Grilles logiques\nen images",
-              "400 grilles pour\n25 races de chats", "Une fiche pour\nchaque race de chat",
-              "Premium : niveaux bonus,\nfiches dorées\net zéro publicité"],
-    "es-ES": ["Resuelve puzles,\ncolecciona fichas\nde gatos", "Puzles lógicos\ncon imágenes", "400 puzles para\n25 razas de gatos",
-              "Una ficha para\ncada raza de gato", "Premium: niveles extra,\nfichas doradas\ny sin anuncios"],
-    "pt-BR": ["Resolva desafios,\ncolecione fichas\nde gatos", "Quebra-cabeças\nlógicos com imagens", "400 desafios para\n25 raças de gatos",
-              "Uma ficha para\ncada raça de gato", "Premium: fases extras,\nfichas douradas\ne sem anúncios"],
-    "ja": ["パズルを解いて\n猫の図鑑カードを\n集めよう", "イラスト\nロジックパズル", "25の猫種に\n400のパズル",
-           "猫種ごとの\n図鑑カード", "Premiumで追加ステージ、\nゴールデンカード、\n広告なし"],
-    "ko": ["퍼즐을 풀고\n고양이 정보 카드를\n모아요", "그림 로직\n퍼즐", "25가지 고양이를 위한\n400개의 퍼즐",
-           "품종마다 특별한\n정보 카드", "프리미엄: 추가 스테이지,\n골든 정보 카드,\n광고 없는 플레이"],
+    "en-US": ["5 cozy cat games\nin one app", "Meow Crush:\nmatch treats in\nthe Cat Tower", "Meow Sort:\nsort the birds\non their branches",
+              "Cat Block:\nclear lines,\nbeat your record", "Cat Puzzle:\n335 levels across\n4 seasons", "One cat per color,\nrow and column",
+              "Picture logic puzzles\nwith 26 cat breeds", "A fresh puzzle\nevery day", "Collect a card\nfor every breed"],
+    "tr": ["Tek uygulamada\n5 sevimli kedi oyunu", "Miyav Crush:\nKedi Kulesi'nde\neşleştir", "Miyav Sort:\nkuşları dallarına\ngöre sırala",
+           "Kedi Kutusu:\nsatırları temizle,\nrekorunu geç", "Kedi Bulmaca:\n4 mevsimde\n335 bölüm", "Her renge, satıra ve\nsütuna bir kedi",
+           "26 kedi türüyle\nresimli mantık\nbulmacaları", "Her gün\nyeni bir bulmaca", "Her türün kartını\nkoleksiyonuna ekle"],
+    "de-DE": ["5 gemütliche\nKatzenspiele\nin einer App", "Meow Crush:\nLeckerlis kombinieren\nim Katzenturm",
+              "Miau Sort:\nVögel auf ihre\nÄste sortieren", "Katzenblock:\nReihen abräumen,\nRekord knacken",
+              "Katzenrätsel:\n335 Level in\n4 Jahreszeiten", "Eine Katze pro Farbe,\nZeile und Spalte", "Bilderrätsel mit\n26 Katzenrassen",
+              "Jeden Tag\nein neues Rätsel", "Sammle eine Karte\nfür jede Rasse"],
+    "fr-FR": ["5 jeux de chats\ndouillets\ndans une appli", "Meow Crush :\nassocie les friandises\ndans la Tour des Chats",
+              "Miaou Sort :\ntrie les oiseaux\nsur leurs branches", "Bloc Chat :\nefface les lignes,\nbats ton record",
+              "Puzzle Chat :\n335 niveaux en\n4 saisons", "Un chat par couleur,\nligne et colonne", "Grilles logiques\navec 26 races de chats",
+              "Une nouvelle grille\nchaque jour", "Une carte\npour chaque race"],
+    "es-ES": ["5 juegos de gatos\nen una sola app", "Meow Crush:\ncombina premios en\nla Torre Gatuna", "Miau Sort:\nordena los pájaros\nen sus ramas",
+              "Bloque Gatuno:\nlimpia líneas y\nsupera tu récord", "Puzle Gatuno:\n335 niveles en\n4 estaciones", "Un gato por color,\nfila y columna",
+              "Puzles lógicos con\n26 razas de gatos", "Un puzle nuevo\ncada día", "Una carta para\ncada raza"],
+    "pt-BR": ["5 jogos de gatos\nem um só app", "Meow Crush:\ncombine petiscos na\nTorre dos Gatos", "Miau Sort:\norganize os pássaros\nnos galhos",
+              "Bloco do Gato:\nlimpe linhas e\nbata seu recorde", "Quebra-Gato:\n335 fases em\n4 estações", "Um gato por cor,\nlinha e coluna",
+              "Desafios lógicos com\n26 raças de gatos", "Um desafio novo\ntodo dia", "Uma carta para\ncada raça"],
+    "ja": ["5つの癒し猫ゲームが\nひとつに", "ニャンクラッシュ：\nキャットタワーで\nおやつをそろえよう", "ニャンソート：\n鳥を枝ごとに\n並べ替えよう",
+           "ネコブロック：\nラインを消して\nハイスコアに挑戦", "ねこパズル：\n4つの季節に\n335ステージ", "色・行・列に\n猫を1匹ずつ",
+           "26の猫種の\nイラストロジック", "毎日\n新しいパズル", "猫種ごとの\nカードを集めよう"],
+    "ko": ["귀여운 고양이 게임\n5가지를 한 앱에서", "야옹 크러시:\n캣타워에서\n간식을 맞춰요", "냥 정렬:\n새들을 가지별로\n정렬해요",
+           "고양이 블록:\n줄을 지우고\n최고 점수에 도전", "고양이 퍼즐:\n사계절 335개 레벨", "색, 행, 열마다\n고양이 한 마리",
+           "26가지 품종의\n그림 로직 퍼즐", "매일 새로운\n퍼즐", "품종마다\n카드를 모아요"],
 }
 
-# Uygulamanın renkleri (Theme): sıcak krem zemin, mercan vurgu, koyu kahve yazı
 TOP = (255, 226, 214)
 BOTTOM = (253, 244, 236)
 INK = (74, 59, 53)
@@ -152,7 +163,9 @@ def main(root):
             continue
         shots = sorted(folder.glob("*.png"))
         if len(shots) != len(captions):
-            sys.exit(f"{locale}: {len(shots)} görüntü var, {len(captions)} başlık bekleniyordu")
+            # Test o dilde yarıda kaldıysa iş akışı sonradan durur; teşhis için diğerleri işlenir
+            print(f"✗ {locale}: {len(shots)} görüntü var, {len(captions)} başlık bekleniyordu")
+            continue
         for shot, caption in zip(shots, captions):
             frame(shot, caption, locale)
             total += 1

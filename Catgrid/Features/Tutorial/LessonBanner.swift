@@ -1,52 +1,15 @@
 import NonogramKit
 import SwiftUI
 
-/// Eğitim bulmacalarının üstünde, o bölümün öğrettiği kuralı anlatan balon.
-@MainActor
-struct LessonBanner: View {
-    @Environment(\.appTheme) private var theme
-    let lesson: TutorialLesson
-    @State private var isExpanded = true
-
-    var body: some View {
-        Button {
-            withAnimation(.snappy) { isExpanded.toggle() }
-        } label: {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "lightbulb.fill")
-                    .foregroundStyle(theme.accent)
-                    .font(.title3)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(lesson.title)
-                        .font(.headline)
-                        .foregroundStyle(theme.textPrimary)
-                    if isExpanded {
-                        Text(lesson.message)
-                            .font(.subheadline)
-                            .foregroundStyle(theme.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                Spacer(minLength: 0)
-                Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(theme.textSecondary)
-            }
-            .multilineTextAlignment(.leading)
-            .padding(16)
-            .card(fill: theme.surface, cornerRadius: 18)
-        }
-        .buttonStyle(.plain)
-    }
-}
-
+/// Derslerin başlığı ve Muffin'in anlattığı kural (MuffinLessonBanner gösterir).
 extension TutorialLesson {
     var title: LocalizedStringResource {
         switch self {
-        case .tapToFill: "Tap to fill"
+        case .firstSquare: "Your first square"
+        case .tapToFill: "Zeros and crosses"
         case .fullLines: "Full lines"
-        case .emptyLines: "Empty lines"
-        case .markWithCross: "Mark with X"
+        case .emptyLines: "Blocks side by side"
+        case .markWithCross: "Your turn"
         case .multipleBlocks: "Several blocks"
         case .overlap: "Find the overlap"
         case .edges: "Use the edges"
@@ -57,28 +20,31 @@ extension TutorialLesson {
         }
     }
 
+    /// Muffin'in tek cümlelik anlatımı (uzun yazı okunmuyor; gerisini pati ve parlayan satır gösterir).
     var message: LocalizedStringResource {
         switch self {
+        case .firstSquare:
+            "Hi, I'm Muffin! Tap the square I'm pointing at."
         case .tapToFill:
-            "Numbers tell you how many squares in a line are filled. A 3 means three filled squares side by side. Tap a square to fill it."
+            "0 means empty. Swipe X across the glowing line."
         case .fullLines:
-            "When a clue is as long as the line, the whole line is filled. Start there!"
+            "If a clue is as long as the row, the whole row is filled. Starting there makes it easier."
         case .emptyLines:
-            "A 0 means the line has no filled squares at all."
+            "0 means empty: swipe X across it."
         case .markWithCross:
-            "Switch to the X tool to mark squares you know are empty. It keeps your thinking tidy."
+            "One row is empty and one is completely full. Find those first and you won't get confused. Your turn!"
         case .multipleBlocks:
-            "1 1 1 means three separate blocks with at least one empty square between each of them."
+            "1 1 1 = three single squares with gaps. Solve the glowing line!"
         case .overlap:
             "A long block covers the middle of the line wherever it starts. Fill the squares every position shares."
         case .edges:
             "A filled square touching the edge tells you exactly where a block begins."
         case .crossReference:
-            "Every square belongs to a row and a column. Use what one tells you to solve the other."
+            "Rows and columns help each other. Solve the glowing line!"
         case .mistakesAndLives:
             "From now on each wrong move costs a paw. Lose all three and the puzzle starts over."
         case .difficulty:
-            "The button next to the timer sets the difficulty. On Easy, finished lines are crossed out for you. On Hard, you mark every empty square yourself. Try both!"
+            "Each mistake costs a paw. The button by the timer switches Easy and Hard."
         case .graduation:
             "You know all the rules. Solve this one on your own!"
         }

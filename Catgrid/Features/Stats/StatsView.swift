@@ -5,6 +5,7 @@ import SwiftUI
 @MainActor
 struct StatsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(Router.self) private var router
     @Environment(\.appTheme) private var theme
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
@@ -18,6 +19,7 @@ struct StatsView: View {
                     StatTile(icon: "cat.fill", title: "Breeds Collected", value: Text(verbatim: "\(model.collectedBreeds.count)"))
                     StatTile(icon: "crown.fill", title: "Golden Cards", value: Text(verbatim: "\(model.goldenBreeds.count)"))
                     StatTile(icon: "sparkles", title: "Perfect", value: Text(verbatim: "\(stats.perfectCount)"))
+                    StatTile(icon: "star.fill", title: "Stars", value: Text(verbatim: "\(model.totalStars)"))
                     StatTile(icon: "clock.fill", title: "Total Time", value: Text(formatDuration(stats.totalSolveTime)))
                     StatTile(
                         icon: "speedometer",

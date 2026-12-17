@@ -1,15 +1,35 @@
-Remplis la grille, suis les nombres et regarde un adorable chat en pixel art apparaître !
+Remplis la grille, suis les nombres et regarde une image de chat cachée apparaître !
 
 Catgrid Collection est un jeu de nonogrammes (aussi appelés logigrammes ou hanjie) tout doux, pensé pour les amoureux des chats. Chaque grille se résout par la logique pure : tu n'as jamais besoin de deviner.
 
-25 RACES DE CHATS À RENCONTRER
+26 RACES DE CHATS À RENCONTRER
 Du Siamois et du Persan au Maine Coon, en passant par le Van turc et le Bobtail japonais. Chaque race propose 16 grilles, des grilles faciles en 5×5 jusqu'aux défis corsés en 12×12.
 
 COLLECTIONNE LES CARTES DE RACE
 Termine toutes les grilles d'une race pour gagner sa carte à collectionner, avec son origine, son espérance de vie, son pelage, ses traits de caractère et une anecdote amusante. Retourne la carte pour en savoir plus sur la race.
 
+PUZZLE CHAT
+Place un chat dans chaque couleur, chaque ligne et chaque colonne, sans que deux chats se touchent. 335 niveaux sur quatre cartes d'aventure au fil des saisons, du jardin printanier au conte d'hiver. En mode facile, les cases autour de chaque chat trouvé sont barrées pour toi ; en mode difficile, tout est entre tes pattes.
+
+NOUVEAU : MEOW CRUSH
+Associe au moins trois friandises pour chat, crée des pelotes rayées et des bonus, et remplis les objectifs de chaque niveau. 300 niveaux dans les quatre immeubles de la Tour des Chats, avec des chats endormis dans chaque appartement.
+
+NOUVEAU : MIAOU SORT
+Trie les oiseaux pour qu'il n'y ait qu'une espèce par branche. Une branche complète s'envole et le petit chat en bas se réjouit. 450 niveaux sur six îles.
+
+NOUVEAU : BLOC CHAT
+Pose des blocs pastel sur un plateau 8×8 et efface les lignes et colonnes pleines. Enchaîne les combos, vide tout le plateau et bats ton record.
+
+Pause à tout moment : Meow Crush, Miaou Sort et Bloc Chat reprennent là où tu t'étais arrêté.
+
+GRILLE DU JOUR
+Un nouveau nonogramme expert chaque jour. Garde ta série, rattrape les jours manqués et gagne des badges hebdomadaires.
+
+PARTAGE ET DÉFIS
+Partage tes grilles résolues avec tes amis et grimpe dans les classements Game Center.
+
 APPRENDS EN QUELQUES MINUTES
-L'École des chatons t'enseigne chaque technique pas à pas, en 11 courtes leçons.
+L'École des chatons t'enseigne chaque technique pas à pas, en 6 courtes leçons.
 
 JOUE À TA FAÇON
 • En mode Facile, les lignes terminées sont barrées pour toi ; en mode Difficile, tu places toi-même chaque X
@@ -22,10 +42,11 @@ Musique apaisante et effets sonores, quatre palettes de couleurs avec mode clair
 
 CATGRID PREMIUM (ABONNEMENT FACULTATIF)
 • Sans pubs
-• 9 grilles dorées pour chaque race, 225 au total
+• 9 grilles dorées pour chaque race, 234 au total
 • De brillantes Cartes dorées pour ta collection
 
 Premium est proposé sous forme d'abonnement mensuel ou annuel à renouvellement automatique. Le paiement est débité de ton compte Apple lors de la confirmation de l'achat. L'abonnement se renouvelle automatiquement, sauf s'il est résilié au moins 24 heures avant la fin de la période en cours. Tu peux le gérer ou le résilier dans les réglages de ton compte App Store.
 
 Conditions d'utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Politique de confidentialité : https://uyelikposya.github.io/NonogramGame/privacy.html
+Politique de confidentialité : https://hii.othinks.com/catgrid/privacy
+Assistance : https://hii.othinks.com/catgrid/support

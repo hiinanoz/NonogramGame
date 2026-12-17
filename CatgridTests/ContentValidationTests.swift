@@ -13,7 +13,7 @@ final class ContentValidationTests: XCTestCase {
 
     func testStartsWithTutorialFollowedByBreeds() {
         XCTAssertEqual(catalog.chapters.first?.kind, .tutorial)
-        XCTAssertEqual(catalog.chapters.first?.puzzles.count, 11)
+        XCTAssertEqual(catalog.chapters.first?.puzzles.count, 6)
         let breeds = catalog.chapters.filter { $0.kind == .breed }
         XCTAssertGreaterThanOrEqual(breeds.count, 15)
         for breed in breeds {
@@ -49,6 +49,18 @@ final class ContentValidationTests: XCTestCase {
             XCTAssertTrue((10...12).contains(side(puzzles[15])), "\(breed.id) son bölüm 10-12 dışında")
         }
         XCTAssertEqual(catalog.orderedPuzzles.map(side).max(), 12)
+    }
+
+    /// Günlük havuz: en az bir yıl, genişlik en fazla 10, yükseklik en fazla 20, tahminsiz çözülebilir.
+    func testDailyPoolIsSolvableAndWithinSize() throws {
+        let daily = try DailyPuzzles.load(from: .main)
+        XCTAssertGreaterThanOrEqual(daily.pool.count, 365)
+        for puzzle in daily.pool {
+            XCTAssertLessThanOrEqual(puzzle.columns, 10, puzzle.id)
+            XCTAssertLessThanOrEqual(puzzle.rows, 20, puzzle.id)
+            XCTAssertNotNil(puzzle.title.translations["tr"], "\(puzzle.id) başlığı Türkçe değil")
+            XCTAssertTrue(PuzzleSolver.isLogicallySolvable(puzzle), "\(puzzle.id) mantıkla çözülemiyor")
+        }
     }
 
     func testEveryBreedHasPortraitAndCard() {
@@ -101,8 +113,13 @@ final class ContentValidationTests: XCTestCase {
         XCTAssertEqual(Set(declared), Set(Self.languages))
     }
 
-    func testTutorialCoversEveryLesson() throws {
+    /// Yavru Okulu 6 ders: ilk kare, sıfır ve çarpı, boş/dolu satır, birden çok blok,
+    /// satır-sütun birlikte, canlar ve zorluk (sırayla).
+    func testTutorialHasSixShortLessons() throws {
         let tutorial = try XCTUnwrap(catalog.chapters.first { $0.kind == .tutorial })
-        XCTAssertEqual(Set(tutorial.puzzles.compactMap(\.lesson)), Set(TutorialLesson.allCases))
+        XCTAssertEqual(tutorial.puzzles.compactMap(\.lesson),
+                       [.firstSquare, .tapToFill, .emptyLines, .multipleBlocks, .crossReference, .difficulty])
+        // Son derste canlar devreye girer
+        XCTAssertEqual(tutorial.puzzles.last?.rulesOverride?.mistakeLimit, 3)
     }
 }
