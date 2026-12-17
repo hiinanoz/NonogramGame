@@ -133,9 +133,14 @@ final class ScreenshotTests: XCTestCase {
         let collection = app.buttons["home.collection"]
         XCTAssertTrue(collection.waitForExistence(timeout: 20))
         settle(1)
+        // Koleksiyon önizlemesi sekiz mod kartının altında: görünene kadar kaydır
+        for _ in 0..<5 where !collection.isHittable {
+            app.swipeUp()
+            settle(0.6)
+        }
         let card = app.buttons["collection.card.siamese"]
         for _ in 0..<3 where !card.exists {
-            if collection.exists { collection.tap() }
+            if collection.isHittable { collection.tap() }
             _ = card.waitForExistence(timeout: 8)
         }
         XCTAssertTrue(card.exists, "Koleksiyon ekranı açılmadı")
