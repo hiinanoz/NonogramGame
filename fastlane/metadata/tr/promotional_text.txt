@@ -1,1 +1,1 @@
-Tek uygulamada beş sıcacık kedi oyunu: nonogram, Kedi Bulmaca ve yeni Miyav Crush, Miyav Sort, Kedi Kutusu. Her gün yeni bir bulmaca, 26 kedi türü. Hesap gerekmez!
+Tek uygulamada yedi sıcacık kedi oyunu: nonogram, Kedi Bulmaca, Miyav Crush, Miyav Sort, Kedi Kutusu ve yeni Yumak Taksi ile Pati Kolonisi. Her gün yeni bir bulmaca!

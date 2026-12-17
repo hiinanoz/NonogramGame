@@ -11,16 +11,22 @@ Bir türü bitir, kökeni, ömrü, tüy yapısı, karakter puanları ve ilginç 
 KEDİ BULMACA
 Her renge, her satıra ve her sütuna bir kedi yerleştir; kediler birbirine değmesin. Bahar bahçesinden kış masalına dört mevsimlik serüven haritasında 335 bölüm. Kolay modda bulduğun her kedinin çevresine X'ler kendiliğinden konur, Zor modda hepsi sende.
 
-YENİ: MİYAV CRUSH
+YENİ: YUMAK TAKSİ
+Önü açık bir arabaya dokun: durağa gelir, yumaklar renklerine göre biner. Dolan araba korna çalıp yola çıkar. Durak dolmasın diye önceden düşün. Dört mahallede 300 bölüm.
+
+YENİ: PATİ KOLONİSİ
+Fareler Muffin'in mahallesine yerleşmiş! Evler arasında yün yolları çekip kedilerini gönder, evlerini büyüt ve mahalleyi geri al. Her birinin sonunda bir fare lideri bekleyen beş bölgede 100 bölüm.
+
+MİYAV CRUSH
 Üç ya da daha fazla kedi ödülünü eşleştir, çizgili yumaklar ve güçlendiriciler oluştur, bölüm hedeflerini tamamla. Kedi Kulesi'nin dört binasında 300 bölüm; her dairede uyuklayan kediler.
 
-YENİ: MİYAV SORT
+MİYAV SORT
 Kuşları sırala, her dalda tek tür kalsın. Dal tamamlanınca kuşlar uçar, aşağıdaki minik kedi sevinir. Altı adada 450 bölüm.
 
-YENİ: KEDİ KUTUSU
+KEDİ KUTUSU
 Pastel blokları 8×8 tahtaya yerleştir, dolan satır ve sütunları temizle. Kombolar yap, tahtayı tamamen boşalt ve rekorunu geç.
 
-İstediğin an ara ver: Miyav Crush, Miyav Sort ve Kedi Kutusu kaldığın yerden devam eder.
+İstediğin an ara ver: Miyav Crush, Miyav Sort, Kedi Kutusu, Yumak Taksi ve Pati Kolonisi kaldığın yerden devam eder.
 
 GÜNLÜK BULMACA
 Her gün yeni bir uzman nonogram. Serini sürdür, kaçırdığın günleri tamamla, haftalık rozetler kazan.

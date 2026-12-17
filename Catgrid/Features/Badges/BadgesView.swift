@@ -15,7 +15,7 @@ struct BadgesView: View {
     }
 }
 
-/// Alt menüdeki Rozetler sekmesi: üç modun rozetleri, üstte mod seçici.
+/// Alt menüdeki Rozetler sekmesi: tüm modların rozetleri, üstte mod seçici.
 @MainActor
 struct BadgesTabView: View {
     @Environment(AppModel.self) private var model
@@ -43,13 +43,50 @@ struct BadgesTabView: View {
                     }
                     Spacer()
                 }
-                PillPicker(selection: $mode, options: BadgeMode.allCases.map { ($0, Text($0.shortTitle)) })
+                modePicker
                 BadgeGrid(mode: mode)
             }
             .padding(20)
         }
         .themedScreen()
         .screenTitle("Badges")
+    }
+
+    /// Beş mod tek satıra sığmadığı için yatay kayan seçici; her modda kazanılan/toplam.
+    private var modePicker: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(BadgeMode.allCases) { item in
+                        let badges = Badge.all(in: item)
+                        let earned = badges.filter { model.badges.isEarned($0) }.count
+                        let isSelected = item == mode
+                        Button {
+                            Haptics.selection()
+                            withAnimation(.snappy(duration: 0.25)) { mode = item }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text(item.shortTitle)
+                                Text(verbatim: "\(earned)/\(badges.count)")
+                                    .monospacedDigit()
+                                    .opacity(0.75)
+                            }
+                            .font(.subheadline.weight(.semibold))
+                            .lineLimit(1)
+                            .foregroundStyle(isSelected ? theme.onAccent : theme.textSecondary)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 9)
+                            .background(Capsule().fill(isSelected ? theme.accent : theme.surfaceMuted))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
+                        .accessibilityIdentifier("badges.mode.\(item.rawValue)")
+                        .id(item)
+                    }
+                }
+            }
+            .onChange(of: mode) { _, new in withAnimation { proxy.scrollTo(new, anchor: .center) } }
+        }
     }
 }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Game Center'ı App Store Connect'te kurar: uygulamanın Game Center kaydı, altı sıralama listesi
-ve 8 dildeki adları (altı liste); düzenlenebilir sürümde Game Center'ı açar. Tekrar çalıştırmak güvenlidir.
+"""Game Center'ı App Store Connect'te kurar: uygulamanın Game Center kaydı, sekiz sıralama listesi
+ve 8 dildeki adları; düzenlenebilir sürümde Game Center'ı açar. Tekrar çalıştırmak güvenlidir.
 
 Kullanım (iş akışında):  ASC_KEY_ID=… ASC_ISSUER_ID=… ASC_PRIVATE_KEY=… python3 Tools/asc_gamecenter.py [--report]
 
@@ -71,6 +71,26 @@ LEADERBOARDS = {
         "es-ES": ("Récord de Bloque Gatuno", " puntos", " punto"),
         "pt-BR": ("Recorde do Bloco do Gato", " pontos", " ponto"),
         "ko": ("고양이 블록 최고 점수", "점", "점"),
+    }),
+    "catgrid.taxi.levels": ("Yarn Taxi levels", "DESC", "MOST_RECENT_SCORE", {
+        "en-US": ("Yarn Taxi Levels", " levels", " level"),
+        "tr": ("Yumak Taksi Bölümleri", " bölüm", " bölüm"),
+        "ja": ("毛糸タクシー クリア数", "ステージ", "ステージ"),
+        "de-DE": ("Woll-Taxi-Level", " Level", " Level"),
+        "fr-FR": ("Niveaux Taxi Pelote", " niveaux", " niveau"),
+        "es-ES": ("Niveles de Taxi Ovillo", " niveles", " nivel"),
+        "pt-BR": ("Fases do Táxi Novelo", " fases", " fase"),
+        "ko": ("털실 택시 레벨", "레벨", "레벨"),
+    }),
+    "catgrid.colony.levels": ("Paw Colony levels", "DESC", "MOST_RECENT_SCORE", {
+        "en-US": ("Paw Colony Levels", " levels", " level"),
+        "tr": ("Pati Kolonisi Bölümleri", " bölüm", " bölüm"),
+        "ja": ("肉球コロニー クリア数", "ステージ", "ステージ"),
+        "de-DE": ("Pfotenkolonie-Level", " Level", " Level"),
+        "fr-FR": ("Niveaux Colonie des Pattes", " niveaux", " niveau"),
+        "es-ES": ("Niveles de Colonia de Patitas", " niveles", " nivel"),
+        "pt-BR": ("Fases da Colônia das Patinhas", " fases", " fase"),
+        "ko": ("발바닥 마을 레벨", "레벨", "레벨"),
     }),
 }
 

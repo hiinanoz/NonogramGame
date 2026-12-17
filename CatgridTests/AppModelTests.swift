@@ -206,6 +206,49 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(Badge.allBreeds.isEarned(progress))
         XCTAssertFalse(Badge.dailyWeek.isEarned(progress))
     }
+
+    /// Her rozetin bir modu, simgesi ve metni var; yeni modların rozetleri kendi sekmesinde.
+    func testEveryModeHasBadges() {
+        for mode in BadgeMode.allCases {
+            XCTAssertFalse(Badge.all(in: mode).isEmpty, "\(mode) modunun rozeti yok")
+        }
+        XCTAssertEqual(Badge.all(in: .taxi).first, .taxiFirst)
+        XCTAssertEqual(Badge.all(in: .colony).first, .colonyFirst)
+        XCTAssertEqual(Set(Badge.allCases.map(\.rawValue)).count, Badge.allCases.count)
+    }
+
+    /// Yumak Taksi ve Pati Kolonisi rozetleri bölüm kazanınca gelir; lider bölümleri ayrıca sayılır.
+    func testTaxiAndColonyBadges() throws {
+        let model = try makeModel()
+        model.taxi.recordWin(level: 1, stars: 3)
+        XCTAssertEqual(Set(model.refreshBadges()), [.taxiFirst, .taxiThreeStars])
+
+        for level in 1...19 { model.colony.recordWin(level: level, stars: 2) }
+        XCTAssertEqual(Set(model.refreshBadges()), [.colonyFirst, .colony10])
+        model.colony.recordWin(level: 20, stars: 1)
+        XCTAssertEqual(model.refreshBadges(), [.colonyBoss])
+        XCTAssertEqual(model.badgeProgress.colonyBossesBeaten, 1)
+
+        for level in 2...75 { model.taxi.recordWin(level: level, stars: 1) }
+        let progress = model.badgeProgress
+        XCTAssertEqual(progress.taxiDistrictsDone, 1)
+        XCTAssertEqual(progress.taxiLevelsSolved, 75)
+        XCTAssertTrue(model.refreshBadges().contains(.taxiDistrict))
+        XCTAssertFalse(model.badges.isEarned(.taxiAll))
+    }
+
+    func testNewModeBadgeRules() {
+        var progress = BadgeProgress(taxiLevelsTotal: 300, colonyLevelsTotal: 100)
+        XCTAssertTrue(Badge.allCases.allSatisfy { !$0.isEarned(progress) })
+        progress.taxiLevelsSolved = 300
+        progress.colonyLevelsSolved = 100
+        XCTAssertTrue(Badge.taxiAll.isEarned(progress))
+        XCTAssertTrue(Badge.colonyAll.isEarned(progress))
+        progress.taxiStars = 299
+        XCTAssertFalse(Badge.taxiStars300.isEarned(progress))
+        progress.colonyStars = 150
+        XCTAssertTrue(Badge.colonyStars150.isEarned(progress))
+    }
 }
 
 @MainActor

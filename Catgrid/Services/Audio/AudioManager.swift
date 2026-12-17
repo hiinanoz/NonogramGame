@@ -32,6 +32,9 @@ enum SoundEffect: String, CaseIterable {
     // Kuş Sıralama: kuşlar uçarken kanat sesi, dal dolunca sürü uçup gider
     case wingFlap = "wing_flap"
     case birdsAway = "birds_away"
+    // Yumak Taksi: yumak arabaya binince yaylı "pop", dolan araba yola çıkarken korna
+    case taxiBoard = "taxi_board"
+    case taxiHorn = "taxi_horn"
 }
 
 /// Bir müzik parçası. `gain`: parçalar arası ses farkını dengeler (ses ayarıyla çarpılır).

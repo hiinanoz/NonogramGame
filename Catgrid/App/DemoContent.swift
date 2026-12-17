@@ -40,7 +40,7 @@ enum DemoContent {
     }
 
     /// Miyav Crush ve Miyav Sort: ilk bölümler 1-3 yıldızla bitmiş (tanıtım kartları görülmüş).
-    /// Kedi Kutusu: rekor ve yarım kalmış, yarısı dolu bir oyun ("Devam et").
+    /// Kedi Kutusu: rekor ve yarım kalmış, yarısı dolu bir oyun ("Devam et"). Ardından iki yeni mod.
     @MainActor
     private static func seedModes(_ model: AppModel) {
         model.crush.seedDemoProgress(completed: 13)
@@ -66,6 +66,46 @@ enum DemoContent {
             game.place(trayIndex: slot, row: row, column: column)
         }
         blocks.saveGame(game)
+        seedTaxiAndColony(model)
+    }
+
+    /// Yumak Taksi: ilk 17 bölüm bitmiş, 18. bölümde birkaç araba yola çıkmış.
+    /// Pati Kolonisi: ilk 8 bölüm kazanılmış (hikâye ve kurallar görülmüş), 9. bölümde kediler
+    /// yün yollarını açmış.
+    @MainActor
+    private static func seedTaxiAndColony(_ model: AppModel) {
+        let taxi = model.taxi
+        taxi.markIntroSeen()
+        for level in 1...17 {
+            taxi.recordWin(level: level, stars: level % 6 == 4 ? 2 : 3)
+        }
+        var ride = YarnTaxiCatalog.game(for: YarnTaxiCatalog.level(18))
+        for _ in 0..<3 {
+            guard let car = YarnTaxiSolver.hint(ride) else { break }
+            ride.tap(carID: car)
+        }
+        if ride.status == .playing {
+            taxi.saveGame(YarnTaxiSavedGame(level: 18, game: ride, boostersUsed: 0))
+        }
+
+        let colony = model.colony
+        colony.markStorySeen(region: 0)
+        colony.markRulesSeen()
+        for level in 1...8 {
+            colony.recordWin(level: level, stars: level % 4 == 2 ? 2 : 3)
+        }
+        var battle = PawColonyCatalog.game(for: PawColonyCatalog.level(9))
+        // Her kedi evi en yakın boş eve yol açar; birkaç saniye ilerletilir (yollar ve akış görünsün)
+        for house in battle.nodes where house.owner == .cats {
+            let target = battle.nodes.filter { $0.owner == .neutral }
+                .min { $0.position.distance(to: house.position) < $1.position.distance(to: house.position) }
+            if let target { battle.link(from: house.id, to: target.id) }
+        }
+        battle.advance(4)
+        if battle.status == .playing {
+            colony.saveGame(PawColonySavedGame(level: 9, game: battle))
+        }
+        model.refreshBadges()
     }
 
     /// Son 6 günün günlük bulmacası çözülmüş (seri); bugünkü oynanmayı bekliyor.

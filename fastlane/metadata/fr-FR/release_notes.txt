@@ -1,7 +1,6 @@
-Merci pour vos avis ! Avec cette mise à jour, chaque jeu s'apprend plus facilement et commence en douceur.
+Deux nouveaux jeux de chats rejoignent la collection !
 
-• Puzzle Chat : choisis Croix, Chat ou Gomme sous le plateau et touche simplement ; premier niveau plus clair
-• L'école de Muffin : 6 courtes leçons au lieu de 11, moins de texte, plus de démonstrations
-• Meow Crush : les premiers niveaux commencent sur de petits plateaux et se corsent pas à pas
-• Bloc Chat : un début plus facile qui se corse quand ton score grimpe
-• Moins de pub : aucune pub interstitielle pendant les 12 premiers niveaux de chaque jour
+• Taxi Pelote : fais sortir les voitures du parking et laisse les pelotes monter par couleur. 300 niveaux dans quatre quartiers
+• Colonie des Pattes : relie les maisons par des chemins de laine, reprends la ville de Muffin aux souris et bats cinq chefs souris. 100 niveaux
+• 22 nouveaux badges et deux nouveaux classements Game Center pour les nouveaux jeux
+• Nouvel écran d'accueil : reprends là où tu t'étais arrêté et vois les huit modes d'un coup d'œil

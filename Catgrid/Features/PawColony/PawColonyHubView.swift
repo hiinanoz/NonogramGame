@@ -34,15 +34,20 @@ struct PawColonyHubView: View {
                 BirdSortTitleCapsule(title: Text("Paw Colony"))
             }
             ToolbarItem(placement: .topBarTrailing) {
-                HStack(spacing: 4) {
-                    Image(systemName: "star.fill").foregroundStyle(Gold.mid)
-                    Text(verbatim: "\(taxi.totalStars)")
+                HStack(spacing: 6) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "star.fill").foregroundStyle(Gold.mid)
+                        Text(verbatim: "\(taxi.totalStars)")
+                    }
+                    .font(.caption.weight(.bold).monospacedDigit())
+                    .foregroundStyle(theme.textPrimary)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(theme.surface.opacity(0.95)))
+                    BirdSortRoundButton(symbol: "rosette") { router.push(.badges(.colony)) }
+                        .accessibilityLabel(Text("My Badges"))
+                        .accessibilityIdentifier("paw.hub.badges")
                 }
-                .font(.caption.weight(.bold).monospacedDigit())
-                .foregroundStyle(theme.textPrimary)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(Capsule().fill(theme.surface.opacity(0.95)))
             }
         }
         .onAppear { district = taxi.selectedRegion ?? taxi.currentRegion }

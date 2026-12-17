@@ -11,16 +11,22 @@ Completa una raza para ganar su carta coleccionable con su origen, esperanza de 
 PUZLE GATUNO
 Coloca un gato en cada color, fila y columna, sin que dos gatos se toquen. 335 niveles en cuatro mapas de aventura de temporada, del jardín primaveral al cuento de invierno. En el modo fácil se tachan solas las casillas alrededor de cada gato que encuentres; en el difícil, todo depende de ti.
 
-NUEVO: MEOW CRUSH
+NUEVO: TAXI OVILLO
+Toca un coche con el camino libre: va a la parada y los ovillos suben por colores. Los coches llenos tocan el claxon y se van. Planea con cuidado para que la parada nunca se llene. 300 niveles en cuatro barrios.
+
+NUEVO: COLONIA DE PATITAS
+¡Los ratones se han mudado al pueblo de Muffin! Traza caminos de lana entre las casas para enviar a tus gatos, haz crecer tus casas y recupéralas. Cinco regiones, cada una con su jefe ratón, 100 niveles en total.
+
+MEOW CRUSH
 Combina tres o más premios gatunos, crea ovillos a rayas y potenciadores y cumple los objetivos de cada nivel. 300 niveles en los cuatro edificios de la Torre Gatuna, con gatos dormilones en cada piso.
 
-NUEVO: MIAU SORT
+MIAU SORT
 Ordena los pájaros para que en cada rama quede una sola especie. Al completar una rama, los pájaros echan a volar y el gatito de abajo lo celebra. 450 niveles en seis islas.
 
-NUEVO: BLOQUE GATUNO
+BLOQUE GATUNO
 Coloca bloques pastel en un tablero de 8×8 y limpia filas y columnas completas. Encadena combos, deja el tablero vacío y supera tu récord.
 
-Pausa cuando quieras: Meow Crush, Miau Sort y Bloque Gatuno siguen justo donde lo dejaste.
+Pausa cuando quieras: Meow Crush, Miau Sort, Bloque Gatuno, Taxi Ovillo y Colonia de Patitas siguen justo donde lo dejaste.
 
 PUZLE DIARIO
 Un nuevo nonograma experto cada día. Mantén tu racha, recupera los días perdidos y gana insignias semanales.

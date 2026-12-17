@@ -11,16 +11,22 @@ Conclua uma raça para ganhar a carta colecionável dela, com origem, expectativ
 QUEBRA-GATO
 Coloque um gato em cada cor, linha e coluna, sem que dois gatos se toquem. 335 fases em quatro mapas de aventura das estações, do jardim de primavera ao conto de inverno. No modo fácil, as casas ao redor de cada gato encontrado são marcadas para você; no difícil, é tudo com você.
 
-NOVO: MEOW CRUSH
+NOVO: TÁXI NOVELO
+Toque em um carro com o caminho livre: ele vai até o ponto e os novelos embarcam por cor. Carros cheios buzinam e partem. Planeje para que o ponto nunca lote. 300 fases em quatro bairros.
+
+NOVO: COLÔNIA DAS PATINHAS
+Os ratos se mudaram para a cidade da Muffin! Puxe caminhos de lã entre as casas para enviar seus gatos, faça suas casas crescerem e retome-as. Cinco regiões, cada uma com um chefão rato, 100 fases no total.
+
+MEOW CRUSH
 Combine três ou mais petiscos de gato, crie novelos listrados e poderes especiais e cumpra os objetivos de cada fase. 300 fases nos quatro prédios da Torre dos Gatos, com gatos sonolentos em cada apartamento.
 
-NOVO: MIAU SORT
+MIAU SORT
 Organize os pássaros até que cada galho tenha uma só espécie. Quando um galho fica completo, os pássaros voam e o gatinho lá embaixo comemora. 450 fases em seis ilhas.
 
-NOVO: BLOCO DO GATO
+BLOCO DO GATO
 Encaixe blocos em tons pastel num tabuleiro 8×8 e limpe linhas e colunas completas. Faça combos, deixe o tabuleiro vazio e bata seu recorde.
 
-Pause quando quiser: Meow Crush, Miau Sort e Bloco do Gato continuam de onde você parou.
+Pause quando quiser: Meow Crush, Miau Sort, Bloco do Gato, Táxi Novelo e Colônia das Patinhas continuam de onde você parou.
 
 DESAFIO DIÁRIO
 Um novo nonograma de nível especialista todo dia. Mantenha sua sequência, recupere os dias perdidos e ganhe medalhas semanais.

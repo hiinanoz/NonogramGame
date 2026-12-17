@@ -5,6 +5,8 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
     case collection
     case daily
     case cats
+    case taxi
+    case colony
 
     var id: String { rawValue }
 
@@ -13,6 +15,8 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
         case .collection: "Cat Card Collection"
         case .daily: "Daily Puzzle"
         case .cats: "Cat Puzzle"
+        case .taxi: "Yarn Taxi"
+        case .colony: "Paw Colony"
         }
     }
 
@@ -22,6 +26,8 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
         case .collection: "Card Collection"
         case .daily: "Daily Puzzle"
         case .cats: "Cat Puzzle"
+        case .taxi: "Yarn Taxi"
+        case .colony: "Paw Colony"
         }
     }
 }
@@ -102,6 +108,32 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
     case catScore
     case catFast
 
+    // MARK: Yumak Taksi
+    case taxiFirst
+    case taxi10
+    case taxi25
+    case taxi50
+    case taxi100
+    case taxi200
+    case taxiAll
+    case taxiDistrict
+    case taxiThreeStars
+    case taxiThreeStars25
+    case taxiThreeStars100
+    case taxiStars300
+
+    // MARK: Pati Kolonisi
+    case colonyFirst
+    case colony10
+    case colony25
+    case colony50
+    case colonyBoss
+    case colonyBoss3
+    case colonyAll
+    case colonyThreeStars
+    case colonyThreeStars25
+    case colonyStars150
+
     var id: String { rawValue }
 
     var mode: BadgeMode {
@@ -114,6 +146,12 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
              .daily10, .daily25, .daily50, .daily100, .daily200, .daily365, .dailyPerfect, .dailyPerfect10,
              .dailyFourStars, .dailyFourStars10, .dailyCatchUp, .dailyCatchUp10, .dailyWeekend, .dailyFast, .dailyFullWeek:
             .daily
+        case .taxiFirst, .taxi10, .taxi25, .taxi50, .taxi100, .taxi200, .taxiAll, .taxiDistrict,
+             .taxiThreeStars, .taxiThreeStars25, .taxiThreeStars100, .taxiStars300:
+            .taxi
+        case .colonyFirst, .colony10, .colony25, .colony50, .colonyBoss, .colonyBoss3, .colonyAll,
+             .colonyThreeStars, .colonyThreeStars25, .colonyStars150:
+            .colony
         default:
             .cats
         }
@@ -193,6 +231,28 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .catGrid15: "rectangle.split.3x3.fill"
         case .catScore: "star.circle.fill"
         case .catFast: "hare.fill"
+        case .taxiFirst: "car.fill"
+        case .taxi10: "car.2.fill"
+        case .taxi25: "clock.fill"
+        case .taxi50: "steeringwheel"
+        case .taxi100: "road.lanes"
+        case .taxi200: "building.2.fill"
+        case .taxiAll: "crown.fill"
+        case .taxiDistrict: "map.fill"
+        case .taxiThreeStars: "star.fill"
+        case .taxiThreeStars25: "star.square.on.square.fill"
+        case .taxiThreeStars100: "star.circle.fill"
+        case .taxiStars300: "sparkles"
+        case .colonyFirst: "house.fill"
+        case .colony10: "pawprint.fill"
+        case .colony25: "point.3.connected.trianglepath.dotted"
+        case .colony50: "house.and.flag.fill"
+        case .colonyBoss: "shield.fill"
+        case .colonyBoss3: "shield.lefthalf.filled"
+        case .colonyAll: "crown.fill"
+        case .colonyThreeStars: "star.fill"
+        case .colonyThreeStars25: "star.square.on.square.fill"
+        case .colonyStars150: "sparkles"
         }
     }
 
@@ -266,6 +326,28 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .catGrid15: "Giant Grid"
         case .catScore: "High Scorer"
         case .catFast: "Quick Paws"
+        case .taxiFirst: "First Fare"
+        case .taxi10: "Yarn Driver"
+        case .taxi25: "Rush Hour"
+        case .taxi50: "Taxi Pro"
+        case .taxi100: "Road Veteran"
+        case .taxi200: "City Legend"
+        case .taxiAll: "Yarn Tycoon"
+        case .taxiDistrict: "Neighborhood Hero"
+        case .taxiThreeStars: "Smooth Ride"
+        case .taxiThreeStars25: "Five-Star Driver"
+        case .taxiThreeStars100: "Perfect Route"
+        case .taxiStars300: "Star Taxi"
+        case .colonyFirst: "Homecoming"
+        case .colony10: "Yarn Builder"
+        case .colony25: "Colony Leader"
+        case .colony50: "Town Hero"
+        case .colonyBoss: "Boss Buster"
+        case .colonyBoss3: "Mouse Tamer"
+        case .colonyAll: "Friends Again"
+        case .colonyThreeStars: "Swift Paws"
+        case .colonyThreeStars25: "Master Planner"
+        case .colonyStars150: "Colony Star"
         }
     }
 
@@ -339,6 +421,28 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .catGrid15: "Solve a 15×15 level."
         case .catScore: "Score 100,000 points in total."
         case .catFast: "Solve a level in under a minute."
+        case .taxiFirst: "Finish your first Yarn Taxi level."
+        case .taxi10: "Finish 10 Yarn Taxi levels."
+        case .taxi25: "Finish 25 Yarn Taxi levels."
+        case .taxi50: "Finish 50 Yarn Taxi levels."
+        case .taxi100: "Finish 100 Yarn Taxi levels."
+        case .taxi200: "Finish 200 Yarn Taxi levels."
+        case .taxiAll: "Finish every Yarn Taxi level."
+        case .taxiDistrict: "Finish every level in a Yarn Taxi neighborhood."
+        case .taxiThreeStars: "Get 3 stars on a Yarn Taxi level."
+        case .taxiThreeStars25: "Get 3 stars on 25 Yarn Taxi levels."
+        case .taxiThreeStars100: "Get 3 stars on 100 Yarn Taxi levels."
+        case .taxiStars300: "Collect 300 stars in Yarn Taxi."
+        case .colonyFirst: "Win your first Paw Colony level."
+        case .colony10: "Win 10 Paw Colony levels."
+        case .colony25: "Win 25 Paw Colony levels."
+        case .colony50: "Win 50 Paw Colony levels."
+        case .colonyBoss: "Beat your first mouse boss."
+        case .colonyBoss3: "Beat 3 mouse bosses."
+        case .colonyAll: "Win every Paw Colony level and make friends with the mice."
+        case .colonyThreeStars: "Get 3 stars on a Paw Colony level."
+        case .colonyThreeStars25: "Get 3 stars on 25 Paw Colony levels."
+        case .colonyStars150: "Collect 150 stars in Paw Colony."
         }
     }
 
@@ -412,6 +516,28 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .catGrid15: progress.catLargestSolved >= 15
         case .catScore: progress.catTotalScore >= 100_000
         case .catFast: progress.catFastest.map { $0 < 60 } ?? false
+        case .taxiFirst: progress.taxiLevelsSolved >= 1
+        case .taxi10: progress.taxiLevelsSolved >= 10
+        case .taxi25: progress.taxiLevelsSolved >= 25
+        case .taxi50: progress.taxiLevelsSolved >= 50
+        case .taxi100: progress.taxiLevelsSolved >= 100
+        case .taxi200: progress.taxiLevelsSolved >= 200
+        case .taxiAll: progress.taxiLevelsTotal > 0 && progress.taxiLevelsSolved >= progress.taxiLevelsTotal
+        case .taxiDistrict: progress.taxiDistrictsDone >= 1
+        case .taxiThreeStars: progress.taxiThreeStarLevels >= 1
+        case .taxiThreeStars25: progress.taxiThreeStarLevels >= 25
+        case .taxiThreeStars100: progress.taxiThreeStarLevels >= 100
+        case .taxiStars300: progress.taxiStars >= 300
+        case .colonyFirst: progress.colonyLevelsSolved >= 1
+        case .colony10: progress.colonyLevelsSolved >= 10
+        case .colony25: progress.colonyLevelsSolved >= 25
+        case .colony50: progress.colonyLevelsSolved >= 50
+        case .colonyBoss: progress.colonyBossesBeaten >= 1
+        case .colonyBoss3: progress.colonyBossesBeaten >= 3
+        case .colonyAll: progress.colonyLevelsTotal > 0 && progress.colonyLevelsSolved >= progress.colonyLevelsTotal
+        case .colonyThreeStars: progress.colonyThreeStarLevels >= 1
+        case .colonyThreeStars25: progress.colonyThreeStarLevels >= 25
+        case .colonyStars150: progress.colonyStars >= 150
         }
     }
 }
@@ -450,6 +576,20 @@ struct BadgeProgress: Equatable {
     var catLargestSolved = 0
     var catTotalScore = 0
     var catFastest: TimeInterval?
+    // Yumak Taksi
+    var taxiLevelsSolved = 0
+    var taxiLevelsTotal = 0
+    /// Tüm bölümleri bitmiş mahalleler.
+    var taxiDistrictsDone = 0
+    var taxiThreeStarLevels = 0
+    var taxiStars = 0
+    // Pati Kolonisi
+    var colonyLevelsSolved = 0
+    var colonyLevelsTotal = 0
+    /// Yenilen fare liderleri (bölgelerin son bölümleri).
+    var colonyBossesBeaten = 0
+    var colonyThreeStarLevels = 0
+    var colonyStars = 0
 }
 
 /// Kazanılan rozetler (kazanma tarihiyle) ve art arda hatasız çözüm sayısı. Rozetler bir kez

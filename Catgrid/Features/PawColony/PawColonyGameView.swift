@@ -17,6 +17,7 @@ struct PawColonyGameScreen: View {
     @State private var isShowingRules = false
     @State private var ticker = PawTicker()
     @State private var result: PawColonyGame.Status?
+    @State private var newBadges: [Badge] = []
 
     init(levelNumber: Int, saved: PawColonySavedGame? = nil) {
         self.levelNumber = levelNumber
@@ -219,6 +220,7 @@ struct PawColonyGameScreen: View {
             .transition(.opacity)
         } else if let result {
             PawResultOverlay(level: levelNumber, won: result == .won, stars: viewModel.stars, time: viewModel.game.time,
+                             newBadges: newBadges,
                              hasNext: levelNumber < PawColonyCatalog.levelCount,
                              onNext: { leave(to: .colonyGame(level: levelNumber + 1)) },
                              onRetry: {
@@ -266,7 +268,7 @@ struct PawColonyGameScreen: View {
                 audio.play(.fanfare)
                 Haptics.play(.solved)
                 colony.recordWin(level: levelNumber, stars: viewModel.stars)
-                model.reportToGameCenter()
+                newBadges = model.refreshBadges()
                 ads.puzzleCompleted(isTutorial: levelNumber <= 3)
             } else {
                 audio.play(.failed)
@@ -379,6 +381,7 @@ struct PawResultOverlay: View {
     let won: Bool
     let stars: Int
     let time: Double
+    var newBadges: [Badge] = []
     let hasNext: Bool
     let onNext: () -> Void
     let onRetry: () -> Void
@@ -405,6 +408,15 @@ struct PawResultOverlay: View {
                     Text(Duration.seconds(time), format: .time(pattern: .minuteSecond))
                         .font(.subheadline.weight(.semibold).monospacedDigit())
                         .foregroundStyle(theme.textSecondary)
+                    ForEach(newBadges) { badge in
+                        Label {
+                            Text("New badge: \(Text(badge.title))")
+                        } icon: {
+                            Image(systemName: badge.icon)
+                        }
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Gold.deep)
+                    }
                 } else {
                     MouseFace().frame(width: 90, height: 76)
                 }

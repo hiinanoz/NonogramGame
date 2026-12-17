@@ -21,6 +21,10 @@ final class GameCenterService: NSObject {
         case sortLevels = "catgrid.sort.levels"
         /// Kedi Kutusu en yüksek skoru
         case blockBest = "catgrid.block.best"
+        /// Bitirilen Yumak Taksi bölümü sayısı
+        case taxiLevels = "catgrid.taxi.levels"
+        /// Kazanılan Pati Kolonisi bölümü sayısı
+        case colonyLevels = "catgrid.colony.levels"
     }
 
     private var lastSubmitted: [Leaderboard: Int] = [:]

@@ -21,6 +21,7 @@ struct YarnTaxiGameScreen: View {
     @State private var viewModel: YarnTaxiGameViewModel
     @State private var isPaused = false
     @State private var reward: YarnTaxiReward?
+    @State private var newBadges: [Badge] = []
     @State private var isShowingPaywall = false
     @State private var adOffer: Booster?
 
@@ -209,7 +210,7 @@ struct YarnTaxiGameScreen: View {
             )
             .transition(.opacity)
         } else if viewModel.isWon {
-            YarnTaxiWinOverlay(level: levelNumber, stars: viewModel.stars, reward: reward,
+            YarnTaxiWinOverlay(level: levelNumber, stars: viewModel.stars, reward: reward, newBadges: newBadges,
                                hasNext: levelNumber < YarnTaxiCatalog.levelCount,
                                onNext: { leave(to: .taxiGame(level: levelNumber + 1)) },
                                onMap: { leave(to: nil) })
@@ -343,9 +344,9 @@ struct YarnTaxiGameScreen: View {
 
     private func wireEvents() {
         viewModel.onMove = { audio.play(.tap) }
-        viewModel.onBoard = { _ in audio.play(.fill) }
+        viewModel.onBoard = { _ in audio.play(.taxiBoard) }
         viewModel.onDepart = {
-            audio.play(.combo)
+            audio.play(.taxiHorn)
             Haptics.play(.lineCompleted)
         }
         viewModel.onBlocked = {
@@ -358,7 +359,7 @@ struct YarnTaxiGameScreen: View {
             Haptics.play(.solved)
             taxi.clearSavedGame()
             reward = taxi.recordWin(level: levelNumber, stars: viewModel.stars)
-            model.reportToGameCenter()
+            newBadges = model.refreshBadges()
             ads.puzzleCompleted(isTutorial: levelNumber <= 2)
         }
     }
@@ -447,6 +448,7 @@ struct YarnTaxiWinOverlay: View {
     let level: Int
     let stars: Int
     let reward: YarnTaxiReward?
+    var newBadges: [Badge] = []
     let hasNext: Bool
     let onNext: () -> Void
     let onMap: () -> Void
@@ -481,6 +483,15 @@ struct YarnTaxiWinOverlay: View {
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
                     .background(Capsule().fill(Color(hex: "#FFE7C7")))
+                }
+                ForEach(newBadges) { badge in
+                    Label {
+                        Text("New badge: \(Text(badge.title))")
+                    } icon: {
+                        Image(systemName: badge.icon)
+                    }
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(Gold.deep)
                 }
                 VStack(spacing: 10) {
                     if hasNext {

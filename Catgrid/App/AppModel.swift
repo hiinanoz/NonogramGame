@@ -196,6 +196,8 @@ final class AppModel {
             .crushLevels: crush.completedCount,
             .sortLevels: birds.completedCount,
             .blockBest: blocks.bestScore,
+            .taxiLevels: taxi.completedCount,
+            .colonyLevels: colony.completedCount,
         ])
     }
 
@@ -227,6 +229,11 @@ final class AppModel {
         }
         let catLevels = cats.levels
         let solvedCatLevels = catLevels.filter { cats.isSolved($0) }
+        let taxiDistrictsDone = YarnTaxiDistrict.all.filter { district in
+            taxi.districtRange(district.index).allSatisfy { taxi.stars(for: $0) > 0 }
+        }.count
+        // Bölgenin son bölümü fare lideri
+        let colonyBosses = colony.progress.stars.keys.filter { $0 % PawColonyCatalog.levelsPerRegion == 0 }.count
         return BadgeProgress(
             isTutorialDone: tutorial.map { !$0.puzzles.isEmpty && $0.puzzles.allSatisfy { completed.contains($0.id) } } ?? false,
             collectedBreeds: collectedBreeds.count,
@@ -259,7 +266,17 @@ final class AppModel {
             catPerfectlyMarked: cats.stats.perfectlyMarked,
             catLargestSolved: solvedCatLevels.map(\.size).max() ?? 0,
             catTotalScore: cats.stats.totalScore,
-            catFastest: cats.stats.fastestSolve
+            catFastest: cats.stats.fastestSolve,
+            taxiLevelsSolved: taxi.completedCount,
+            taxiLevelsTotal: taxi.levelCount,
+            taxiDistrictsDone: taxiDistrictsDone,
+            taxiThreeStarLevels: taxi.progress.stars.values.filter { $0 >= 3 }.count,
+            taxiStars: taxi.totalStars,
+            colonyLevelsSolved: colony.completedCount,
+            colonyLevelsTotal: colony.levelCount,
+            colonyBossesBeaten: colonyBosses,
+            colonyThreeStarLevels: colony.progress.stars.values.filter { $0 >= 3 }.count,
+            colonyStars: colony.totalStars
         )
     }
 
