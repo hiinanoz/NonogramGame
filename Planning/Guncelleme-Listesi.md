@@ -1,6 +1,7 @@
 # Sıradaki güncelleme (1.3.0) listesi
 
-1.2.0: derleme 136, 29 Ekim 2026'da incelemeye gönderildi. İki yeni mod (Yumak Taksi, Pati Kolonisi)
+1.2.0: derleme 136, 29 Ekim 2026'da incelemeye gönderildi ve yayında. 1.2.1 hiç yayınlanmadı;
+onun değişiklikleri de 1.3.0'ın "Yenilikler" metnine eklendi. İki yeni mod (Yumak Taksi, Pati Kolonisi)
 1–4. aşamalarla 140. derlemede TestFlight'ta; 5. aşama (aşağıda) ile sürüm 1.3.0 olur.
 
 Güncelleme hazırlanmadan önce bu liste gözden geçirilir. Açık maddeler `Tools/release_check.py`

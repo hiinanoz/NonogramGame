@@ -4,3 +4,5 @@ Two new cat games join the collection!
 • Paw Colony: link houses with yarn paths, win Muffin's town back from the mice and beat five mouse bosses. 100 levels
 • 22 new badges and two new Game Center leaderboards for the new games
 • A new home screen: continue where you left off and see all eight modes at a glance
+• Easier starts: a Cross / Cat / Eraser picker in Cat Puzzle, 6 short lessons in Muffin's School, gentler first levels in Meow Crush and Cat Block
+• Fewer ads: the first 12 levels each day have no interstitial ads

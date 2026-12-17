@@ -1,7 +1,7 @@
 Thank you for reviewing Catgrid Collection: Nonogram.
 
 WHAT'S NEW IN 1.3.0
-Two new game modes, Yarn Taxi and Paw Colony (steps 7 and 8 below), with their own badges and Game Center leaderboards, a boarding and horn sound in Yarn Taxi, and a new home screen with a Continue card and all eight modes in two columns.
+Two new game modes, Yarn Taxi and Paw Colony (steps 7 and 8 below), with their own badges and Game Center leaderboards, a boarding and horn sound in Yarn Taxi, and a new home screen with a Continue card and all eight modes in two columns. It also includes the changes prepared for 1.2.1, which was never released: easier, more visual tutorials (Cat Puzzle tool picker, 6-lesson Muffin's School), an easier start in Meow Crush and Cat Block, and fewer interstitial ads.
 
 The app has no hidden, remote-controlled or review-only features. No server, remote configuration or feature flags: all content is bundled and works offline, identically for everyone. The steps below reach every feature in a few minutes, without purchasing.
 
