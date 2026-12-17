@@ -94,16 +94,24 @@ enum DemoContent {
         for level in 1...8 {
             colony.recordWin(level: level, stars: level % 4 == 2 ? 2 : 3)
         }
-        var battle = PawColonyCatalog.game(for: PawColonyCatalog.level(9))
-        // Her kedi evi en yakın boş eve yol açar; birkaç saniye ilerletilir (yollar ve akış görünsün)
-        for house in battle.nodes where house.owner == .cats {
-            let target = battle.nodes.filter { $0.owner == .neutral }
-                .min { $0.position.distance(to: house.position) < $1.position.distance(to: house.position) }
-            if let target { battle.link(from: house.id, to: target.id) }
-        }
-        battle.advance(4)
-        if battle.status == .playing {
-            colony.saveGame(PawColonySavedGame(level: 9, game: battle))
+        // Kediler tur tur en yakın kazanılabilir eve yol açar, oyun ilerletilir: ekranda birkaç yol,
+        // kazanılmış evler ve hâlâ fare evi olan bir orta oyun. Oyun biterse daha kısa denenir.
+        let start = PawColonyCatalog.game(for: PawColonyCatalog.level(9))
+        for rounds in [7, 5, 3, 1] {
+            var battle = start
+            for _ in 0..<rounds where battle.status == .playing {
+                for house in battle.nodes where house.owner == .cats {
+                    let target = battle.nodes.filter { $0.owner != .cats }
+                        .sorted { $0.position.distance(to: house.position) < $1.position.distance(to: house.position) }
+                        .first { battle.outlook(from: house.id, to: $0.id) != .cannot }
+                    if let target { battle.link(from: house.id, to: target.id) }
+                }
+                battle.advance(1.5)
+            }
+            if battle.status == .playing {
+                colony.saveGame(PawColonySavedGame(level: 9, game: battle))
+                break
+            }
         }
         model.refreshBadges()
     }
