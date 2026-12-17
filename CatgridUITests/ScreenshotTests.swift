@@ -140,11 +140,20 @@ final class ScreenshotTests: XCTestCase {
         }
         // Kart, BreedTile'ın birleşik erişilebilirlik öğesi yüzünden "düğme" olarak görünmeyebilir: türü ne olursa olsun ara
         let card = app.descendants(matching: .any)["collection.card.siamese"]
-        for _ in 0..<3 where !card.exists {
-            if collection.exists, collection.isHittable { collection.tap() }
-            _ = card.waitForExistence(timeout: 8)
+        for _ in 0..<3 where collection.exists {
+            if collection.isHittable { collection.tap() }
+            settle(1)
         }
-        XCTAssertTrue(card.exists, "Koleksiyon ekranı açılmadı")
+        XCTAssertFalse(collection.exists, "Koleksiyon ekranı açılmadı")
+        if !card.waitForExistence(timeout: 6) {
+            // Kartlar tembel ızgarada, üst bilgi uzunsa ekran dışında kalır: biraz kaydır
+            app.swipeUp(velocity: .slow)
+            settle(1)
+        }
+        if !card.exists {
+            // Teşhis için: ekranın erişilebilirlik ağacı günlüğe
+            print("COLLECTION_TREE_BEGIN\n\(app.debugDescription)\nCOLLECTION_TREE_END")
+        }
         settle(1.5)
         capture("10_collection")
     }

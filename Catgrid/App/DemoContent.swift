@@ -95,7 +95,7 @@ enum DemoContent {
             colony.recordWin(level: level, stars: level % 4 == 2 ? 2 : 3)
         }
         // Kediler tur tur en yakın kazanılabilir eve yol açar, oyun ilerletilir. Hâlâ süren turlar
-        // içinden kedilerin en güçlü göründüğü an seçilir (en çok ev, sonra en çok kedi): ekranda
+        // içinden kedilerin en güçlü göründüğü an seçilir (kedi sayısı ve ev sayısı birlikte): ekranda
         // birkaç yol, kazanılmış evler ve hâlâ fare evi olan bir orta oyun.
         var battle = PawColonyCatalog.game(for: PawColonyCatalog.level(9))
         var best: (score: Double, game: PawColonyGame)?
@@ -109,7 +109,7 @@ enum DemoContent {
             battle.advance(1.5)
             guard battle.status == .playing else { break }
             let ours = battle.nodes.filter { $0.owner == .cats }
-            let score = Double(ours.count) * 100 + ours.reduce(0) { $0 + $1.count }
+            let score = Double(ours.count) * 15 + ours.reduce(0) { $0 + $1.count }
             if score > (best?.score ?? -1) { best = (score, battle) }
         }
         if let best {
