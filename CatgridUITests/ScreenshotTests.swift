@@ -138,9 +138,10 @@ final class ScreenshotTests: XCTestCase {
             app.swipeUp()
             settle(0.6)
         }
-        let card = app.buttons["collection.card.siamese"]
+        // Kart, BreedTile'ın birleşik erişilebilirlik öğesi yüzünden "düğme" olarak görünmeyebilir: türü ne olursa olsun ara
+        let card = app.descendants(matching: .any)["collection.card.siamese"]
         for _ in 0..<3 where !card.exists {
-            if collection.isHittable { collection.tap() }
+            if collection.exists, collection.isHittable { collection.tap() }
             _ = card.waitForExistence(timeout: 8)
         }
         XCTAssertTrue(card.exists, "Koleksiyon ekranı açılmadı")
