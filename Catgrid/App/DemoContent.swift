@@ -94,24 +94,26 @@ enum DemoContent {
         for level in 1...8 {
             colony.recordWin(level: level, stars: level % 4 == 2 ? 2 : 3)
         }
-        // Kediler tur tur en yakın kazanılabilir eve yol açar, oyun ilerletilir: ekranda birkaç yol,
-        // kazanılmış evler ve hâlâ fare evi olan bir orta oyun. Oyun biterse daha kısa denenir.
-        let start = PawColonyCatalog.game(for: PawColonyCatalog.level(9))
-        for rounds in [7, 5, 3, 1] {
-            var battle = start
-            for _ in 0..<rounds where battle.status == .playing {
-                for house in battle.nodes where house.owner == .cats {
-                    let target = battle.nodes.filter { $0.owner != .cats }
-                        .sorted { $0.position.distance(to: house.position) < $1.position.distance(to: house.position) }
-                        .first { battle.outlook(from: house.id, to: $0.id) != .cannot }
-                    if let target { battle.link(from: house.id, to: target.id) }
-                }
-                battle.advance(1.5)
+        // Kediler tur tur en yakın kazanılabilir eve yol açar, oyun ilerletilir. Hâlâ süren turlar
+        // içinden kedilerin en güçlü göründüğü an seçilir (en çok ev, sonra en çok kedi): ekranda
+        // birkaç yol, kazanılmış evler ve hâlâ fare evi olan bir orta oyun.
+        var battle = PawColonyCatalog.game(for: PawColonyCatalog.level(9))
+        var best: (score: Double, game: PawColonyGame)?
+        for _ in 0..<8 where battle.status == .playing {
+            for house in battle.nodes where house.owner == .cats {
+                let target = battle.nodes.filter { $0.owner != .cats }
+                    .sorted { $0.position.distance(to: house.position) < $1.position.distance(to: house.position) }
+                    .first { battle.outlook(from: house.id, to: $0.id) != .cannot }
+                if let target { battle.link(from: house.id, to: target.id) }
             }
-            if battle.status == .playing {
-                colony.saveGame(PawColonySavedGame(level: 9, game: battle))
-                break
-            }
+            battle.advance(1.5)
+            guard battle.status == .playing else { break }
+            let ours = battle.nodes.filter { $0.owner == .cats }
+            let score = Double(ours.count) * 100 + ours.reduce(0) { $0 + $1.count }
+            if score > (best?.score ?? -1) { best = (score, battle) }
+        }
+        if let best {
+            colony.saveGame(PawColonySavedGame(level: 9, game: best.game))
         }
         model.refreshBadges()
     }
