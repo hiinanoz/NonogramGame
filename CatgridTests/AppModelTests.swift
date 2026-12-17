@@ -224,7 +224,7 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(Set(model.refreshBadges()), [.taxiFirst, .taxiThreeStars])
 
         for level in 1...19 { model.colony.recordWin(level: level, stars: 2) }
-        XCTAssertEqual(Set(model.refreshBadges()), [.colonyFirst, .colony10])
+        XCTAssertEqual(Set(model.refreshBadges()), [.colonyFirst, .colony5, .colony10])
         model.colony.recordWin(level: 20, stars: 1)
         XCTAssertEqual(model.refreshBadges(), [.colonyBoss])
         XCTAssertEqual(model.badgeProgress.colonyBossesBeaten, 1)
@@ -235,6 +235,12 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(progress.taxiLevelsSolved, 75)
         XCTAssertTrue(model.refreshBadges().contains(.taxiDistrict))
         XCTAssertFalse(model.badges.isEarned(.taxiAll))
+        XCTAssertFalse(model.badges.isEarned(.taxiPerfectDistrict), "1 yıldızlı bölümler var")
+
+        // Lideri 3 yıldızla yenmek ayrı rozet
+        model.colony.recordWin(level: 40, stars: 3)
+        XCTAssertEqual(model.badgeProgress.colonyBossesBeaten, 2)
+        XCTAssertTrue(model.refreshBadges().contains(.colonyBossThreeStars))
     }
 
     func testNewModeBadgeRules() {

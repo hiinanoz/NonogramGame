@@ -11,7 +11,7 @@ Güncelleme hazırlanmadan önce bu liste gözden geçirilir. Açık maddeler `T
 
 - [x] **Game Center:** Yumak Taksi (`catgrid.taxi.levels`) ve Pati Kolonisi (`catgrid.colony.levels`)
   sıralamaları, 8 dilde adlarıyla (`Tools/asc_gamecenter.py`, uygulamada `GameCenterService`).
-- [x] **Rozetler:** Yumak Taksi 12, Pati Kolonisi 10 rozet; Rozetler sekmesinde kendi sekmeleri, mod
+- [x] **Rozetler:** Yumak Taksi ve Pati Kolonisi için 20şer rozet; Rozetler sekmesinde kendi sekmeleri, mod
   haritalarında rozet düğmesi, bölüm sonunda "Yeni rozet".
 - [x] **Sesler:** Yumak Taksi'de yumak binince yaylı "pop" (`taxi_board.wav`), dolan araba yola
   çıkarken korna (`taxi_horn.wav`); `Tools/generate_taxi_sounds.py`.
