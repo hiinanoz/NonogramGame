@@ -102,5 +102,39 @@ def main():
         print(f"- durum: {a.get('appStoreState') or a.get('state')}  yaş sınırı: {a.get('appStoreAgeRating')}")
 
 
+def probe(app_id):
+    """Game Center sıralamalarının incelemeye nasıl gönderildiğini anlamak için ham ilişkiler."""
+    import json
+    print("\n== Ham: onaylı 4 öğeli gönderim ==")
+    items = call("GET", "/reviewSubmissions/9ab50797-c23b-49c0-a1cb-5f0bef4f8c3e/items?limit=5", tolerant=True)
+    for item in items.get("data", [])[:4]:
+        print(json.dumps(item.get("relationships", {}))[:1500])
+    detail = call("GET", f"/apps/{app_id}/gameCenterDetail", tolerant=True).get("data")
+    if not detail:
+        return
+    did = detail["id"]
+    for path in (f"/gameCenterDetails/{did}/leaderboardReleases?limit=50",
+                 f"/gameCenterDetails/{did}/gameCenterAppVersions?limit=5"):
+        res = call("GET", path, tolerant=True)
+        print(f"\n{path}: {res.get('error') or len(res.get('data', []))}")
+        for d in res.get("data", [])[:20]:
+            print("  ", d.get("type"), d.get("id"), json.dumps(d.get("attributes")), list(d.get("relationships", {}).keys()))
+    res = call("GET", f"https://api.appstoreconnect.apple.com/v2/gameCenterDetails/{did}/gameCenterLeaderboards?limit=50", tolerant=True)
+    print(f"\nv2 detail boards: {res.get('error')}")
+    res = call("GET", f"/gameCenterDetails/{did}/gameCenterLeaderboardsV2?limit=50", tolerant=True)
+    print(f"v1 detail gameCenterLeaderboardsV2: {res.get('error')}")
+    for d in res.get("data", [])[:20]:
+        print("  ", d.get("type"), d.get("id"), json.dumps(d.get("attributes"))[:200], list(d.get("relationships", {}).keys()))
+    rel = detail.get("relationships", {}).get("gameCenterLeaderboardsV2", {})
+    print("V2 link:", json.dumps(rel)[:400])
+    link = (rel.get("links") or {}).get("related")
+    if link:
+        res = call("GET", link, tolerant=True)
+        print(f"V2 related: {res.get('error') or len(res.get('data', []))}")
+        for d in res.get("data", [])[:20]:
+            print("  ", d.get("type"), d.get("id"), json.dumps(d.get("attributes"))[:200], json.dumps(d.get("relationships", {}))[:600])
+
+
 if __name__ == "__main__":
     main()
+    probe(call("GET", f"/apps?filter[bundleId]={BUNDLE_ID}")["data"][0]["id"])
