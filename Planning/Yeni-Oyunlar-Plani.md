@@ -215,3 +215,24 @@ Her mod için sırayla:
 
 Ana sayfa 8 karttan 11 karta çıkıyor. Kartlar iki sütunda kalır, sayfa kaydırılır. Yeni modlar
 "Yeni" etiketiyle gösterilir.
+
+---
+
+## Uygulama notları (yapılanlar ve plandan farklar)
+
+- **Yavru Birleştir:** plandaki gibi. Basamaklar 14 türe kadar çıkar (Maine Coon hedef basamak).
+  Yardımcılar: geri al ve fırça (oyun başına 1, Premium'da 3). Oyun bitince "son hamleyi geri al"
+  kurtarması (reklam ya da Premium).
+- **Yumak Patlat:**
+  - Yavrular yalnızca en üst iki sırada durur; en az iki yumağa dolanmış olurlar.
+  - Bir yavru, tavana bağlantısı kopunca ya da yanında hiç yumak kalmayınca kurtulur.
+  - Renk sayısı en fazla 6, sıra sayısı en fazla 8. Bomba 24 yumaktan sonra dolar.
+  - Atış sayıları botla ölçülür (`YarnPopperBalanceTests`, `POPPER_BALANCE=1`).
+  - Hedef ortanca: ilk bölümlerde ~10 atış, sonlarda ~38 atış. Hedefi aşan bölümde başka üretim
+    tuzu denenir. Pay ilk bölümlerde ×1,5, sonlarda ×1,2'dir.
+- **Kedi Şifresi:**
+  - İki ipucu var: "Kutu Aç" (bölüm başına 1 ücretsiz, sonrası reklam) ve "Öneri" (minimax, arka
+    planda hesaplanır; reklam ya da Premium).
+  - Öneri kullanılan çözüm "ipucusuz" sayılmaz.
+  - Kaybedince +3 tahmin (bir kez).
+  - Günlük şifre bölüm sayısına eklenmez; seri ve rozetler ayrı tutulur.

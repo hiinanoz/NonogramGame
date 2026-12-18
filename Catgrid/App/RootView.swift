@@ -58,7 +58,7 @@ struct RootView: View {
                         CatCodeGameScreen(levelNumber: level, day: nil, saved: model.code.savedGame(level: level, day: nil)).id(level)
                     case .codeDaily:
                         let day = model.code.todayNumber
-                        CatCodeGameScreen(levelNumber: nil, day: day, saved: model.code.savedGame(level: CatCodeCatalog.daily(dayNumber: day).levelNumber, day: day))
+                        CatCodeGameScreen(levelNumber: nil, day: day, saved: model.code.savedDailyGame(day: day))
                             .id("daily-\(day)")
                     }
                 }

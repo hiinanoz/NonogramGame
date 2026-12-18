@@ -134,6 +134,11 @@ final class CatCodeModel {
         return savedGame.game
     }
 
+    /// Günlük şifrenin yarım kalan oyunu.
+    func savedDailyGame(day: Int) -> CatCodeGame? {
+        savedGame(level: CatCodeCatalog.daily(dayNumber: day).levelNumber, day: day)
+    }
+
     func saveGame(_ game: CatCodeGame, day: Int?) {
         let saved = CatCodeSavedGame(level: game.levelNumber, day: day, game: game)
         savedGame = saved

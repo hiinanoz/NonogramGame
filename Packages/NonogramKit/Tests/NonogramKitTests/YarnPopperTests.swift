@@ -177,4 +177,18 @@ final class YarnPopperTests: XCTestCase {
             XCTAssertNotNil(used, "bölüm \(number)")
         }
     }
+
+    /// Ölçülmüş tablo: her bölümün girdisi var ve örnek bölümler tablodaki atışla botla kazanılır.
+    func testTunedLevelsAreWinnableWithTheirShots() {
+        XCTAssertEqual(YarnPopperTuning.table.count, YarnPopperCatalog.levelCount)
+        for number in [1, 15, 45, 90, 120, 150] {
+            let level = YarnPopperCatalog.level(number)
+            let seeds: [UInt64] = [UInt64(number) &* 7919 &+ 17, 11, 23]
+            let wins = seeds.filter { seed in
+                guard let used = YarnPopperBot.play(YarnPopperCatalog.level(number, salt: YarnPopperTuning.entry(number).salt, shots: 400), seed: seed) else { return false }
+                return used <= level.shots
+            }.count
+            XCTAssertGreaterThanOrEqual(wins, 2, "bölüm \(number)")
+        }
+    }
 }
