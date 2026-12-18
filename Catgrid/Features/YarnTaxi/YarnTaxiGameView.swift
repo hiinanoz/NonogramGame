@@ -84,7 +84,7 @@ struct YarnTaxiGameScreen: View {
                     .padding(.vertical, 6)
                     .background(Capsule().fill(Color(hex: "#7A5A8C").opacity(0.85)))
                 YarnStationView(game: viewModel.game, travelingCars: Set(viewModel.traveling.map(\.id)),
-                                flyingSlot: viewModel.flyingYarn?.slot, bouncingSlot: viewModel.bouncingSlot,
+                                flyingCar: viewModel.flyingYarn?.carID, bouncingCar: viewModel.bouncingCar, fullCar: viewModel.fullCar,
                                 bounceID: viewModel.bounceID, confetti: viewModel.confetti)
                     .frame(height: 74)
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: { stationFrame = $0 }
@@ -186,7 +186,7 @@ struct YarnTaxiGameScreen: View {
                 }
                 if let yarn = viewModel.flyingYarn {
                     YarnHoppingBall(from: CGPoint(x: queueFrame.minX + YarnQueueView.headSize / 2, y: queueFrame.midY),
-                                    to: slotCenter(yarn.slot), color: yarn.color, duration: YarnTaxiGameViewModel.hopTime)
+                                    to: slotCenter(viewModel.slot(of: yarn.carID)), color: yarn.color, duration: YarnTaxiGameViewModel.hopTime)
                         .id(yarn.index)
                 }
             }

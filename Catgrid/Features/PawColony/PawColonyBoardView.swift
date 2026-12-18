@@ -51,6 +51,7 @@ struct PawColonyBoardView: View {
                                  isSelected: viewModel.dragFrom == node.id,
                                  isUnderAttack: game.isUnderAttack(node.id),
                                  isAlert: viewModel.alertNodes.contains(node.id))
+                        .equatable()
                         .position(point(node.position, size))
                         .accessibilityElement()
                         .accessibilityLabel(label(for: node))
@@ -133,6 +134,15 @@ struct PawColonyBoardView: View {
     }
 
     private func drawLinks(in context: inout GraphicsContext, size: CGSize, game: PawColonyGame, phase: Double) {
+        // Simgeler kare başına bir kez hazırlanır (yol başına değil)
+        var paws: [Int: GraphicsContext.ResolvedText] = [:]
+        func pawSymbol(_ points: Int) -> GraphicsContext.ResolvedText {
+            if let cached = paws[points] { return cached }
+            let resolved = context.resolve(Text(Image(systemName: "pawprint.fill")).font(.system(size: CGFloat(points), weight: .bold)).foregroundColor(.white))
+            paws[points] = resolved
+            return resolved
+        }
+        let spark = context.resolve(Text(Image(systemName: "burst.fill")).font(.system(size: 13, weight: .heavy)).foregroundColor(Color(hex: "#E5484D")))
         for link in game.links {
             guard let a = game.node(link.from), let b = game.node(link.to) else { continue }
             let start = point(a.position, size)
@@ -153,7 +163,7 @@ struct PawColonyBoardView: View {
                 let distance = hypot(tip.x - start.x, tip.y - start.y)
                 let gap: CGFloat = 22
                 let shift = CGFloat(phase * Double(18 + flow * 22)).truncatingRemainder(dividingBy: gap)
-                let paw = context.resolve(Text(Image(systemName: "pawprint.fill")).font(.system(size: 8 + flow, weight: .bold)).foregroundColor(.white))
+                let paw = pawSymbol(Int((8 + flow).rounded()))
                 var travelled = shift
                 while travelled < distance - 4 {
                     let t = travelled / max(distance, 1)
@@ -169,7 +179,6 @@ struct PawColonyBoardView: View {
                              with: .color(.white.opacity(0.85)))
                 context.fill(Path(ellipseIn: CGRect(x: tip.x - r, y: tip.y - r, width: r * 2, height: r * 2)),
                              with: .color(Color(hex: "#FFC93C")))
-                let spark = context.resolve(Text(Image(systemName: "burst.fill")).font(.system(size: 13, weight: .heavy)).foregroundColor(Color(hex: "#E5484D")))
                 context.draw(spark, at: tip)
             } else {
                 // Yolun ucu: küçük yumak
@@ -198,7 +207,10 @@ struct PawColonyBoardView: View {
 
 /// Kodla çizilmiş ev: kedi evi turuncu ve çatısında kedi kulakları, fare evi gri ve yuvarlak
 /// fare kulakları, sahipsiz ev bej. Ortada sayı, altında açık yol hakları (noktalar).
-struct PawHouseView: View {
+///
+/// Başarım: ev yalnızca gösterdiği tam sayı, sahibi ya da durumu değişince yeniden çizilir
+/// (`Equatable`); titreme ve kırmızı yanıp sönme yalnızca gerektiğinde zamanlayıcıyla çalışır.
+struct PawHouseView: View, Equatable {
     let node: PawNode
     let links: Int
     var isSelected = false
@@ -206,16 +218,32 @@ struct PawHouseView: View {
     var isUnderAttack = false
     /// Fareler bu evden yol açmak üzere: ev titrer.
     var isAlert = false
-    @State private var flash = false
+
+    nonisolated static func == (a: PawHouseView, b: PawHouseView) -> Bool {
+        a.node.id == b.node.id && a.node.owner == b.node.owner && Int(a.node.count) == Int(b.node.count)
+            && a.links == b.links && a.isSelected == b.isSelected && a.isUnderAttack == b.isUnderAttack && a.isAlert == b.isAlert
+    }
 
     var body: some View {
+        if isUnderAttack || isAlert {
+            // Yalnızca gerektiğinde: saniyede 30 kare yanıp sönme / titreme
+            TimelineView(.animation(minimumInterval: 1 / 30)) { context in
+                let t = context.date.timeIntervalSinceReferenceDate
+                house(flash: isUnderAttack && Int(t * 4.5) % 2 == 0, wiggle: isAlert ? sin(t * 28) * 5 : 0)
+            }
+        } else {
+            house(flash: false, wiggle: 0)
+        }
+    }
+
+    private func house(flash: Bool, wiggle: Double) -> some View {
         let size: CGFloat = node.count >= 40 ? 70 : (node.count >= 15 ? 60 : 52)
-        VStack(spacing: 2) {
+        return VStack(spacing: 2) {
             ZStack(alignment: .top) {
                 // Doluluk halkası: evin gücü (100 üzerinden)
                 Circle()
                     .trim(from: 0, to: min(node.count / node.capacity, 1))
-                    .stroke(isUnderAttack && flash ? Color(hex: "#E5484D") : PawColors.deep(node.owner).opacity(0.75),
+                    .stroke(flash ? Color(hex: "#E5484D") : PawColors.deep(node.owner).opacity(0.75),
                             style: StrokeStyle(lineWidth: 4, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .frame(width: size * 1.32, height: size * 1.32)
@@ -238,7 +266,7 @@ struct PawHouseView: View {
             .frame(width: size, height: size)
             .shadow(color: isSelected ? Gold.bright : .black.opacity(0.2), radius: isSelected ? 10 : 3, y: 2)
             .scaleEffect(isSelected ? 1.08 : 1)
-            .rotationEffect(.degrees(isAlert ? (flash ? 5 : -5) : 0))
+            .rotationEffect(.degrees(wiggle))
             if node.owner != .neutral {
                 HStack(spacing: 3) {
                     ForEach(0..<node.maxLinks, id: \.self) { index in
@@ -252,9 +280,6 @@ struct PawHouseView: View {
         }
         .animation(.spring(response: 0.35), value: node.owner)
         .animation(.spring(response: 0.25), value: isSelected)
-        .onAppear {
-            withAnimation(.easeInOut(duration: 0.22).repeatForever(autoreverses: true)) { flash = true }
-        }
     }
 
     @ViewBuilder

@@ -21,8 +21,9 @@ final class YarnTaxiGameViewModel {
     /// Araba durağa gidiyor ya da yumaklar biniyor. Bu sırada durakta yer varsa yeni araba
     /// yine gönderilebilir; geri alma, ipucu ve ek yer biniş bitince açılır.
     private(set) var isAnimating = false
-    /// Sıradan durağa uçan yumak (sıra içindeki yeri, rengi, hedef durak yeri).
-    private(set) var flyingYarn: (index: Int, color: Int, slot: Int)?
+    /// Sıradan durağa uçan yumak (sıra içindeki yeri, rengi ve bindiği araba). Efektler durak
+    /// yerine değil arabaya bağlıdır: ayrılan araba yerinden kayınca efekt yanlış arabaya geçmez.
+    private(set) var flyingYarn: (index: Int, color: Int, carID: Int)?
     /// Otoparktan durağa yoldan giden arabalar (ekranda ayrı çizilir; durakta varınca belirir).
     private(set) var traveling: [YarnCar] = []
     /// Yoldaki arabaların durağa varış anları: yumak, arabası varmadan ona binmez.
@@ -33,8 +34,10 @@ final class YarnTaxiGameViewModel {
     private(set) var confetti: [YarnConfettiBurst] = []
     /// 1. bölümde elin gösterdiği araba (her hamleden sonra bir kez hesaplanır).
     private(set) var guideCar: Int?
-    /// Yumak binince zıplayan durak yeri.
-    private(set) var bouncingSlot: Int?
+    /// Yumak binince zıplayan araba.
+    private(set) var bouncingCar: Int?
+    /// Dolup ayrılmak üzere olan araba: kısa süre parlar, üstünde onay işareti çıkar.
+    private(set) var fullCar: Int?
     private(set) var bounceID = 0
 
     var onMove: (() -> Void)?
@@ -144,22 +147,26 @@ final class YarnTaxiGameViewModel {
             }
             boardedAny = true
             // Yumak sıradan çıkar ve yay çizerek arabaya atlar; sayı indiğinde artar
-            flyingYarn = (step.yarnIndex, step.color, step.slot)
+            flyingYarn = (step.yarnIndex, step.color, step.carID)
             withAnimation(.easeOut(duration: 0.2)) { game = next }
             try? await Task.sleep(for: .milliseconds(Int(Self.hopTime * 1000)))
             flyingYarn = nil
             withAnimation(.spring(response: 0.25, dampingFraction: 0.5)) {
-                bouncingSlot = step.slot
+                bouncingCar = step.carID
                 bounceID += 1
             }
             onBoard?(1)
             if step.filled {
                 setMood(.delighted)
-                try? await Task.sleep(for: .milliseconds(200))
+                // Dolan araba parlar ve onay işareti çıkar; korna çalar, yola çıkar
+                withAnimation(.spring(response: 0.25, dampingFraction: 0.55)) { fullCar = step.carID }
+                try? await Task.sleep(for: .milliseconds(260))
                 onDepart?()
-                confetti.append(YarnConfettiBurst(slot: step.slot, color: step.color))
-                withAnimation(.easeIn(duration: 0.5)) { _ = game.departFullCars() }
-                try? await Task.sleep(for: .milliseconds(450))
+                confetti.append(YarnConfettiBurst(slot: slot(of: step.carID), color: step.color))
+                // Yalnızca dolan araba çıkar; arkadakiler boşalan yere kayar
+                withAnimation(.easeIn(duration: 0.45)) { _ = game.departFullCars() }
+                fullCar = nil
+                try? await Task.sleep(for: .milliseconds(420))
                 confetti.removeAll { Date().timeIntervalSince($0.start) > 1 }
             } else {
                 try? await Task.sleep(for: .milliseconds(50))
@@ -217,6 +224,8 @@ final class YarnTaxiGameViewModel {
         boardingTask?.cancel()
         isAnimating = false
         flyingYarn = nil
+        fullCar = nil
+        bouncingCar = nil
         traveling = []
         arrivals = [:]
         confetti = []

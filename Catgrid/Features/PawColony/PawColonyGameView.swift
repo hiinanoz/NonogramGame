@@ -110,7 +110,8 @@ struct PawColonyGameScreen: View {
 
     /// Öğretici eli: 1. bölümde ilk yol, 2. bölümde destek, 3. bölümde kesme (oyuncu yapana kadar).
     private var guide: PawGuide? {
-        guard result == nil, !isShowingStory, !isShowingRules else { return nil }
+        // Yalnızca öğretici bölümlerde oyun durumu okunur (diğerlerinde ekran her karede yenilenmesin)
+        guard levelNumber <= 3, result == nil, !isShowingStory, !isShowingRules else { return nil }
         let game = viewModel.game
         let cats = game.nodes.filter { $0.owner == .cats }
         switch levelNumber {
@@ -160,7 +161,7 @@ struct PawColonyGameScreen: View {
             .background(Capsule().fill(theme.surface.opacity(0.95)))
             Spacer(minLength: 0)
             Label {
-                Text(Duration.seconds(viewModel.game.time), format: .time(pattern: .minuteSecond))
+                Text(Duration.seconds(viewModel.elapsedSeconds), format: .time(pattern: .minuteSecond))
                     .monospacedDigit()
             } icon: {
                 Image(systemName: "clock")
@@ -623,6 +624,8 @@ final class PawTicker {
         stop()
         let proxy = Proxy(onTick)
         let link = CADisplayLink(target: proxy, selector: #selector(Proxy.step(_:)))
+        // 120 Hz ekranlarda gereksiz yük olmasın: oyun saati en fazla 60 karede ilerler
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 30, maximum: 60, preferred: 60)
         link.add(to: .main, forMode: .common)
         self.proxy = proxy
         self.link = link

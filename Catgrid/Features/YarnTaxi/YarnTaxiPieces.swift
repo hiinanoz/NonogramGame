@@ -60,8 +60,11 @@ struct YarnBallView: View {
     }
 }
 
-/// Yukarıdan bakış kedi arabası (yukarı bakacak şekilde çizilir, yönüne döndürülür): yuvarlak
-/// gövde, önde kedi kulakları ve farlar, ön camı ve tavanında koltuk sayısı.
+/// Yukarıdan bakış kedi taksisi (yukarı bakacak şekilde çizilir, yönüne döndürülür).
+///
+/// Renkli gövde, iki yanda dama desenli taksi şeridi, tavanda yanan "TAXI" lambası, ön ve arka
+/// cam, yan aynalar, farlar ve stop lambaları; önde kedi kulakları. Kaputtaki ok gidiş yönünü,
+/// tavandaki koltuk yuvaları kaç yumak alacağını gösterir (durakta binen yumaklarla dolar).
 struct YarnCarView: View {
     let color: Int
     let length: Int
@@ -70,10 +73,12 @@ struct YarnCarView: View {
     let cell: CGFloat
     var direction: YarnDirection = .up
     var riders: Int? = nil
+    /// Dolunca: tavan lambası parlar.
+    var isFull = false
 
     var body: some View {
-        let width = cell * 0.78
-        let height = cell * CGFloat(length) - cell * 0.18
+        let width = cell * 0.8
+        let height = cell * CGFloat(length) - cell * 0.16
         car(width: width, height: height)
             .frame(width: width, height: height)
             .rotationEffect(angle)
@@ -91,83 +96,226 @@ struct YarnCarView: View {
 
     private func car(width: CGFloat, height: CGFloat) -> some View {
         let tint = YarnPalette.color(color)
+        let corner = width * 0.3
         return ZStack(alignment: .top) {
-            // Tekerlekler
+            // Gölge
+            RoundedRectangle(cornerRadius: corner, style: .continuous)
+                .fill(.black.opacity(0.28))
+                .offset(x: width * 0.05, y: width * 0.07)
+                .blur(radius: 1.5)
+            // Tekerlekler (gövdenin iki yanından taşar)
             VStack {
                 wheels(width: width)
                 Spacer()
                 wheels(width: width)
             }
-            .padding(.vertical, height * 0.12)
-            // Gövde
-            RoundedRectangle(cornerRadius: width * 0.32, style: .continuous)
-                .fill(LinearGradient(colors: [tint.opacity(0.85), tint], startPoint: .leading, endPoint: .trailing))
+            .padding(.vertical, height * 0.13)
+            // Gövde: üstten ışık alan boya
+            RoundedRectangle(cornerRadius: corner, style: .continuous)
+                .fill(LinearGradient(colors: [tint.mix(.white, 0.22), tint, tint.mix(.black, 0.12)],
+                                     startPoint: .leading, endPoint: .trailing))
                 .overlay(
-                    RoundedRectangle(cornerRadius: width * 0.32, style: .continuous)
-                        .strokeBorder(.black.opacity(0.18), lineWidth: 1.5)
+                    RoundedRectangle(cornerRadius: corner, style: .continuous)
+                        .strokeBorder(tint.mix(.black, 0.35), lineWidth: max(1, width * 0.035))
                 )
+            // Taksi şeridi: iki yanda dama deseni
+            YarnCheckerStripe()
+                .frame(width: width * 0.86, height: max(height - width * 1.35, width * 0.3))
+                .padding(.top, width * 0.66)
             // Kedi kulakları (önde)
             HStack {
-                ear(width * 0.26, tint: tint)
+                ear(width * 0.27, tint: tint)
                 Spacer()
-                ear(width * 0.26, tint: tint)
+                ear(width * 0.27, tint: tint)
             }
-            .padding(.horizontal, width * 0.04)
-            .offset(y: -width * 0.16)
-            // Ön cam
-            RoundedRectangle(cornerRadius: width * 0.14, style: .continuous)
-                .fill(Color(hex: "#DFF3FF").opacity(0.95))
-                .frame(width: width * 0.68, height: min(height * 0.2, width * 0.42))
-                .overlay {
-                    // Gidiş yönü oku
-                    Image(systemName: "chevron.up")
-                        .font(.system(size: width * 0.26, weight: .black))
-                        .foregroundStyle(Color(hex: "#3A3340"))
-                }
-                .padding(.top, width * 0.2)
+            .padding(.horizontal, width * 0.03)
+            .offset(y: -width * 0.17)
             // Farlar
             HStack {
-                Circle().fill(Color(hex: "#FFE08A")).frame(width: width * 0.14)
+                headlight(width)
                 Spacer()
-                Circle().fill(Color(hex: "#FFE08A")).frame(width: width * 0.14)
+                headlight(width)
             }
             .padding(.horizontal, width * 0.1)
-            .padding(.top, width * 0.04)
-            // Tavanda koltuk sayısı ya da binenler
-            VStack {
+            .padding(.top, width * 0.05)
+            // Kaput oku (gidiş yönü)
+            Image(systemName: "chevron.up")
+                .font(.system(size: width * 0.2, weight: .black))
+                .foregroundStyle(.white.opacity(0.9))
+                .shadow(color: .black.opacity(0.3), radius: 0.5, y: 0.5)
+                .padding(.top, width * 0.17)
+            // Ön cam
+            WindshieldShape()
+                .fill(LinearGradient(colors: [Color(hex: "#E8F7FF"), Color(hex: "#9CC9E6")], startPoint: .top, endPoint: .bottom))
+                .overlay(WindshieldShape().stroke(.black.opacity(0.2), lineWidth: 1))
+                .frame(width: width * 0.7, height: width * 0.26)
+                .padding(.top, width * 0.42)
+            // Yan aynalar
+            HStack {
+                Capsule().fill(tint.mix(.black, 0.25)).frame(width: width * 0.16, height: width * 0.09)
                 Spacer()
-                VStack(spacing: 0) {
-                    Image(systemName: YarnPalette.symbol(color))
-                        .font(.system(size: max(7, width * 0.2), weight: .heavy))
-                    Text(verbatim: riders.map { "\($0)/\(seats)" } ?? "\(seats)")
-                        .font(.system(size: max(8, width * 0.3), weight: .heavy, design: .rounded))
-                        .minimumScaleFactor(0.5)
-                        .lineLimit(1)
-                        .contentTransition(.numericText())
+                Capsule().fill(tint.mix(.black, 0.25)).frame(width: width * 0.16, height: width * 0.09)
+            }
+            .padding(.horizontal, -width * 0.07)
+            .padding(.top, width * 0.5)
+            // Tavan: lamba ve koltuklar
+            VStack(spacing: width * 0.06) {
+                roofSign(width)
+                seatGrid(width: width, height: height)
+            }
+            .rotationEffect(-angle)
+            .frame(maxHeight: .infinity)
+            .padding(.top, width * 0.62)
+            .padding(.bottom, width * 0.42)
+            // Arka cam ve stop lambaları
+            VStack(spacing: width * 0.05) {
+                Spacer()
+                WindshieldShape()
+                    .fill(Color(hex: "#9CC9E6").opacity(0.9))
+                    .frame(width: width * 0.56, height: width * 0.14)
+                    .rotationEffect(.degrees(180))
+                HStack {
+                    Capsule().fill(Color(hex: "#E5484D")).frame(width: width * 0.18, height: width * 0.07)
+                    Spacer()
+                    Capsule().fill(Color(hex: "#E5484D")).frame(width: width * 0.18, height: width * 0.07)
                 }
+                .padding(.horizontal, width * 0.1)
+                .padding(.bottom, width * 0.05)
+            }
+        }
+    }
+
+    /// Tavanda "TAXI" lambası (dolunca parlar) ve rengin simgesi.
+    private func roofSign(_ width: CGFloat) -> some View {
+        HStack(spacing: 1) {
+            Image(systemName: YarnPalette.symbol(color))
+                .font(.system(size: max(5, width * 0.15), weight: .heavy))
+                .foregroundStyle(YarnPalette.color(color))
+            Text(verbatim: "TAXI")
+                .font(.system(size: max(5, width * 0.15), weight: .black, design: .rounded))
+                .foregroundStyle(Color(hex: "#3A3340"))
+                .lineLimit(1)
+                .fixedSize()
+        }
+        .padding(.horizontal, width * 0.05)
+        .padding(.vertical, width * 0.02)
+        .background(
+            RoundedRectangle(cornerRadius: width * 0.06, style: .continuous)
+                .fill(isFull ? Color(hex: "#FFF3B0") : Color(hex: "#FFD84A"))
+                .shadow(color: isFull ? Color(hex: "#FFE36B") : .clear, radius: isFull ? 6 : 0)
+        )
+        .overlay(RoundedRectangle(cornerRadius: width * 0.06, style: .continuous).strokeBorder(.black.opacity(0.25), lineWidth: 0.8))
+    }
+
+    /// Koltuk yuvaları: iki sıra; binen yumaklar dolu görünür. Yer azsa sayı yazılır.
+    @ViewBuilder
+    private func seatGrid(width: CGFloat, height: CGFloat) -> some View {
+        let filled = riders ?? 0
+        let columns = 2
+        let rows = Int((Double(seats) / Double(columns)).rounded(.up))
+        let dot = min(width * 0.22, (height - width * 1.4) / CGFloat(max(rows, 1)) * 0.78)
+        if dot >= 5, !direction.isHorizontal || rows <= 2 {
+            VStack(spacing: dot * 0.2) {
+                ForEach(0..<rows, id: \.self) { row in
+                    HStack(spacing: dot * 0.25) {
+                        ForEach(0..<columns, id: \.self) { column in
+                            let index = row * columns + column
+                            if index < seats {
+                                Circle()
+                                    .fill(index < filled ? YarnPalette.color(color).mix(.white, 0.15) : .black.opacity(0.22))
+                                    .overlay(Circle().strokeBorder(.white.opacity(index < filled ? 0.9 : 0.35), lineWidth: 1))
+                                    .frame(width: dot, height: dot)
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            Text(verbatim: riders.map { "\($0)/\(seats)" } ?? "\(seats)")
+                .font(.system(size: max(8, width * 0.28), weight: .heavy, design: .rounded))
                 .foregroundStyle(.white)
                 .shadow(color: .black.opacity(0.35), radius: 1, y: 1)
-                .rotationEffect(-angle)
-                Spacer()
-            }
-            .padding(.top, height * 0.25)
+                .minimumScaleFactor(0.5)
+                .lineLimit(1)
+                .contentTransition(.numericText())
         }
+    }
+
+    private func headlight(_ width: CGFloat) -> some View {
+        Capsule()
+            .fill(Color(hex: "#FFF4C2"))
+            .overlay(Capsule().strokeBorder(Color(hex: "#E0B84A"), lineWidth: 0.8))
+            .frame(width: width * 0.2, height: width * 0.09)
     }
 
     private func wheels(width: CGFloat) -> some View {
         HStack {
-            Capsule().fill(Color(hex: "#3A3340")).frame(width: width * 0.16, height: width * 0.3)
+            Capsule().fill(Color(hex: "#2E2933")).frame(width: width * 0.15, height: width * 0.32)
             Spacer()
-            Capsule().fill(Color(hex: "#3A3340")).frame(width: width * 0.16, height: width * 0.3)
+            Capsule().fill(Color(hex: "#2E2933")).frame(width: width * 0.15, height: width * 0.32)
         }
-        .padding(.horizontal, -width * 0.06)
+        .padding(.horizontal, -width * 0.05)
     }
 
     private func ear(_ size: CGFloat, tint: Color) -> some View {
         Triangle()
             .fill(tint)
+            .overlay(Triangle().stroke(tint.mix(.black, 0.35), lineWidth: 1))
             .overlay(Triangle().fill(Color(hex: "#FFC7D6")).scaleEffect(0.5, anchor: .bottom))
             .frame(width: size, height: size * 0.9)
+    }
+}
+
+/// Taksi şeridi: gövdenin iki yanında siyah-beyaz dama deseni.
+struct YarnCheckerStripe: View {
+    var body: some View {
+        Canvas { context, size in
+            let square = max(2, size.width * 0.075)
+            let rows = Int(size.height / square)
+            for side in 0..<2 {
+                let x0 = side == 0 ? 0 : size.width - square * 2
+                for row in 0..<rows {
+                    for column in 0..<2 where (row + column) % 2 == 0 {
+                        let rect = CGRect(x: x0 + CGFloat(column) * square, y: CGFloat(row) * square, width: square, height: square)
+                        context.fill(Path(rect), with: .color(Color(hex: "#2E2933")))
+                    }
+                    for column in 0..<2 where (row + column) % 2 == 1 {
+                        let rect = CGRect(x: x0 + CGFloat(column) * square, y: CGFloat(row) * square, width: square, height: square)
+                        context.fill(Path(rect), with: .color(.white))
+                    }
+                }
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+/// Ön cam: üstü dar, altı geniş yamuk (yukarı bakan araba için).
+struct WindshieldShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let inset = rect.width * 0.14
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX + inset, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX - inset, y: rect.minY))
+        path.addQuadCurve(to: CGPoint(x: rect.maxX, y: rect.maxY), control: CGPoint(x: rect.maxX, y: rect.minY))
+        path.addQuadCurve(to: CGPoint(x: rect.minX, y: rect.maxY), control: CGPoint(x: rect.midX, y: rect.maxY - rect.height * 0.35))
+        path.addQuadCurve(to: CGPoint(x: rect.minX + inset, y: rect.minY), control: CGPoint(x: rect.minX, y: rect.minY))
+        path.closeSubpath()
+        return path
+    }
+}
+
+extension Color {
+    /// İki rengin karışımı (0: kendisi, 1: diğeri).
+    func mix(_ other: Color, _ amount: Double) -> Color {
+        let a = UIColor(self), b = UIColor(other)
+        var (r1, g1, b1, a1): (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0)
+        var (r2, g2, b2, a2): (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0)
+        a.getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+        b.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        let t = CGFloat(amount)
+        return Color(red: Double(r1 + (r2 - r1) * t), green: Double(g1 + (g2 - g1) * t),
+                     blue: Double(b1 + (b2 - b1) * t), opacity: Double(a1 + (a2 - a1) * t))
     }
 }
 
@@ -298,17 +446,19 @@ struct YarnShake: GeometryEffect {
     }
 }
 
-/// Durak: yan yana yerler; gelen araba ve bindirdiği yumak sayısı. Yoldaki araba varana kadar
-/// gizlidir; atlayan yumak inene kadar sayı artmaz. Yer azalınca çerçeve sararır, dolunca kızarır.
+/// Durak: yan yana yerler ve gelen arabalar. Arabalar durak yerine değil kendi kimliklerine
+/// göre çizilir: dolan araba yola çıkınca yalnızca o gider, arkadakiler boşalan yere kayar.
+/// Yoldaki araba varana kadar gizlidir; atlayan yumak inene kadar koltuğu dolmaz. Yer azalınca
+/// boş yerin çerçevesi sararır, dolunca kızarır.
 struct YarnStationView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let game: YarnTaxiGame
     var travelingCars: Set<Int> = []
-    var flyingSlot: Int?
-    var bouncingSlot: Int?
+    var flyingCar: Int?
+    var bouncingCar: Int?
+    var fullCar: Int?
     var bounceID = 0
     var confetti: [YarnConfettiBurst] = []
-    @State private var pulse = false
 
     /// Durak içinde araba için kare boyu (oyun ekranı yoldaki arabayı buna küçültür).
     static func carCell(in size: CGSize, slots: Int) -> CGFloat {
@@ -327,44 +477,110 @@ struct YarnStationView: View {
     var body: some View {
         GeometryReader { proxy in
             let count = max(game.station.count, 1)
-            let slot = min(proxy.size.width / CGFloat(count), proxy.size.height * 0.7)
-            HStack(spacing: 0) {
-                ForEach(Array(game.station.enumerated()), id: \.offset) { index, entry in
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .strokeBorder((entry == nil ? warning : nil) ?? Color.white.opacity(0.75),
-                                          style: StrokeStyle(lineWidth: entry == nil && warning != nil ? 3 : 2, dash: [5, 4]))
-                            .frame(width: slot * 0.82, height: proxy.size.height * 0.92)
-                            .scaleEffect(entry == nil && warning != nil && pulse ? 1.06 : 1)
-                        if let entry {
-                            YarnCarView(color: entry.car.color, length: min(entry.car.length, 2), seats: entry.car.seats,
-                                        cell: slot * 0.62, riders: entry.riders - (flyingSlot == index ? 1 : 0))
-                                .modifier(YarnBounce(amount: bouncingSlot == index ? CGFloat(bounceID) : 0))
-                                .opacity(travelingCars.contains(entry.car.id) ? 0 : 1)
-                                .id(entry.car.id)
-                                .transition(.asymmetric(
-                                    insertion: .identity,
-                                    removal: .offset(x: proxy.size.width, y: -12).combined(with: .opacity)
-                                ))
+            let width = proxy.size.width / CGFloat(count)
+            let slot = min(width, proxy.size.height * 0.7)
+            let cars = game.station.enumerated().compactMap { index, entry in entry.map { YarnParkedCar(index: index, entry: $0) } }
+            ZStack(alignment: .topLeading) {
+                // Durak yerleri
+                ForEach(0..<game.station.count, id: \.self) { index in
+                    let empty = game.station[index] == nil
+                    YarnSlotFrame(color: (empty ? warning : nil) ?? Color.white.opacity(0.75),
+                                  isWarning: empty && warning != nil && !reduceMotion)
+                        .frame(width: slot * 0.82, height: proxy.size.height * 0.92)
+                        .position(x: (CGFloat(index) + 0.5) * width, y: proxy.size.height / 2)
+                }
+                // Arabalar (kimliğe göre)
+                ForEach(cars) { parked in
+                    let index = parked.index, entry = parked.entry, id = parked.id
+                    YarnCarView(color: entry.car.color, length: min(entry.car.length, 2), seats: entry.car.seats,
+                                cell: slot * 0.62, riders: entry.riders - (flyingCar == id ? 1 : 0), isFull: fullCar == id)
+                        .modifier(YarnBounce(amount: bouncingCar == id ? CGFloat(bounceID) : 0))
+                        .overlay(alignment: .top) {
+                            if fullCar == id {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.system(size: 20, weight: .heavy))
+                                    .foregroundStyle(.white, Color(hex: "#3FA34D"))
+                                    .offset(y: -10)
+                                    .transition(.scale(scale: 0.2).combined(with: .opacity))
+                            }
                         }
-                        ForEach(confetti.filter { $0.slot == index }) { burst in
-                            YarnConfettiView(color: burst.color)
-                        }
-                    }
-                    .frame(width: proxy.size.width / CGFloat(count), height: proxy.size.height)
+                        .scaleEffect(fullCar == id ? 1.12 : 1)
+                        .opacity(travelingCars.contains(id) ? 0 : 1)
+                        .position(x: (CGFloat(index) + 0.5) * width, y: proxy.size.height / 2)
+                        .transition(.asymmetric(
+                            insertion: .identity,
+                            removal: reduceMotion ? .opacity : .modifier(active: YarnDriveOff(progress: 1, distance: proxy.size.width),
+                                                                          identity: YarnDriveOff(progress: 0, distance: proxy.size.width))
+                        ))
+                }
+                ForEach(confetti) { burst in
+                    YarnConfettiView(color: burst.color)
+                        .position(x: (CGFloat(burst.slot) + 0.5) * width, y: proxy.size.height / 2)
                 }
             }
-        }
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 0.55).repeatForever(autoreverses: true)) { pulse = true }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Station: \(game.freeSlots) free places"))
     }
 }
 
-/// Binişte arabanın kısa zıplaması.
+/// Duraktaki araba ve bulunduğu yer.
+struct YarnParkedCar: Identifiable {
+    let index: Int
+    let entry: YarnStationCar
+    var id: Int { entry.car.id }
+}
+
+/// Durak yerinin kesik çizgili çerçevesi; yer azalınca nabız gibi atar (yalnızca uyarıdayken).
+struct YarnSlotFrame: View {
+    let color: Color
+    let isWarning: Bool
+
+    var body: some View {
+        if isWarning {
+            TimelineView(.animation(minimumInterval: 1 / 30)) { context in
+                let t = context.date.timeIntervalSinceReferenceDate
+                frame.scaleEffect(1 + 0.03 * (1 + sin(t * 5.7)))
+            }
+        } else {
+            frame
+        }
+    }
+
+    private var frame: some View {
+        RoundedRectangle(cornerRadius: 10, style: .continuous)
+            .strokeBorder(color, style: StrokeStyle(lineWidth: isWarning ? 3 : 2, dash: [5, 4]))
+    }
+}
+
+/// Dolan taksinin duraktan çıkışı: önce sağa döner, sonra hız çizgileriyle uzaklaşır.
+struct YarnDriveOff: ViewModifier {
+    let progress: CGFloat
+    let distance: CGFloat
+
+    func body(content: Content) -> some View {
+        let turn = min(progress / 0.3, 1)
+        let go = max(0, (progress - 0.2) / 0.8)
+        content
+            .rotationEffect(.degrees(90 * turn))
+            .overlay(alignment: .leading) {
+                // Hız çizgileri
+                VStack(spacing: 4) {
+                    ForEach(0..<3, id: \.self) { index in
+                        Capsule()
+                            .fill(.white.opacity(0.8))
+                            .frame(width: 18 + CGFloat(index % 2) * 10, height: 3)
+                    }
+                }
+                .offset(x: -26)
+                .opacity(go > 0 && go < 0.9 ? 1 : 0)
+            }
+            .offset(x: distance * go * go, y: -6 * sin(go * .pi))
+            .opacity(1 - Double(max(0, go - 0.7) / 0.3))
+    }
+}
+
+/// Binişte arabanın yaylanması: aşağı basılıp (genişleyip) yukarı sekme.
 struct YarnBounce: GeometryEffect {
     var amount: CGFloat
     var animatableData: CGFloat {
@@ -373,8 +589,13 @@ struct YarnBounce: GeometryEffect {
     }
 
     func effectValue(size: CGSize) -> ProjectionTransform {
-        let lift = -6 * abs(sin(amount * .pi))
-        return ProjectionTransform(CGAffineTransform(translationX: 0, y: lift))
+        let phase = sin(amount * .pi)
+        let squash = 1 - 0.1 * abs(phase)
+        let stretch = 1 + 0.08 * abs(phase)
+        let lift = -4 * abs(phase)
+        var transform = CGAffineTransform(translationX: size.width * (1 - stretch) / 2, y: size.height * (1 - squash) + lift)
+        transform = transform.scaledBy(x: stretch, y: squash)
+        return ProjectionTransform(transform)
     }
 }
 
@@ -476,10 +697,17 @@ struct YarnTravelingCar: View {
     @State private var progress: CGFloat = 0
 
     var body: some View {
-        YarnPathFollower(progress: progress, points: points) { progress, angle in
-            YarnCarView(color: car.color, length: car.length, seats: car.seats, cell: cell, riders: 0)
-                .scaleEffect(1 + (endScale - 1) * max(0, (progress - 0.6) / 0.4))
-                .rotationEffect(angle)
+        ZStack(alignment: .topLeading) {
+            Color.clear
+            // Kalkışta egzoz dumanı
+            if !reduceMotion, let start = points.first {
+                YarnExhaustPuff().position(start)
+            }
+            YarnPathFollower(progress: progress, points: points) { progress, angle in
+                YarnCarView(color: car.color, length: car.length, seats: car.seats, cell: cell, riders: 0)
+                    .scaleEffect(1 + (endScale - 1) * max(0, (progress - 0.6) / 0.4))
+                    .rotationEffect(angle)
+            }
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -490,6 +718,27 @@ struct YarnTravelingCar: View {
                 withAnimation(.easeInOut(duration: duration)) { progress = 1 }
             }
         }
+    }
+}
+
+/// Kalkan taksinin arkasında büyüyüp sönen gri duman bulutları.
+struct YarnExhaustPuff: View {
+    @State private var grow = false
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<4, id: \.self) { index in
+                Circle()
+                    .fill(Color(hex: "#E9E6EE"))
+                    .frame(width: 12, height: 12)
+                    .scaleEffect(grow ? 1.8 + CGFloat(index) * 0.2 : 0.4)
+                    .offset(x: grow ? CGFloat(index - 1) * 9 : 0, y: grow ? -CGFloat(index % 2) * 8 : 0)
+            }
+        }
+        .opacity(grow ? 0 : 0.85)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .onAppear { withAnimation(.easeOut(duration: 0.7)) { grow = true } }
     }
 }
 
