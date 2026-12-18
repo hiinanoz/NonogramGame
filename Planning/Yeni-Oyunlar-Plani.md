@@ -236,3 +236,12 @@ Ana sayfa 8 karttan 11 karta çıkıyor. Kartlar iki sütunda kalır, sayfa kayd
   - Öneri kullanılan çözüm "ipucusuz" sayılmaz.
   - Kaybedince +3 tahmin (bir kez).
   - Günlük şifre bölüm sayısına eklenmez; seri ve rozetler ayrı tutulur.
+
+## Kedi Taşları (üçlü taş eşleştirme) — uygulama notları
+
+- **Mekanik:** Katmanlı taşlar (yarım taş birimi, bir taş 2×2 yer kaplar; üst kat kesişiyorsa alttaki kapalı). Açık taşa dokununca 7 yerli tepsiye iner, aynı kedinin yanına yerleşir; üç aynı kedi silinir. Tepsi eşleşmeden dolarsa kayıp.
+- **Güçlendiriciler:** Geri Al, Çıkar (tepsideki ilk 3 taş kenara; tepsi dolunca da oyunu sürdürür), Karıştır, İpucu. Her biri bölümde bir kez ücretsiz, sonrası ödüllü video (premium sınırsız). Yıldız: güçlendiricisiz 3, en fazla iki güçlendiriciyle 2, yoksa 1; ipucu en fazla 2 yıldız.
+- **Üretim (her zaman çözülebilir):** Katmanlar soldan sağa simetrik seyreltilir, üst katlar yarım taş kayar. Rastgele "açık taşı al" sırası çıkarılır, kediler bu sıraya göre 3/6/9/12'lik bloklarda dağıtılır; her blok sırayla oynanınca tepsiyi taşırmaz (`fitsTray`).
+- **Çözücü:** Derinlik öncelikli; tepsi durumu alınan taş kümesinden çıktığı için görülen durum yalnızca bit kümesi. 120 bölümün hepsi en fazla ~400 düğümde çözülür; rastgele dokunan oyuncu 6. bölümden sonra neredeyse hiç kazanamaz.
+- **Görsel:** Fildişi taşlar, kart portreleri, kedi başına renk şeridi; bütün taşlar tek katmanda kimliğe göre çizilir (tahtadan tepsiye uçuş, geri alma), üçlü silinirken parlama ve yıldız patlaması.
+- **Bağlantılar:** 4 bölge × 30 bölüm, 20 rozet, `catgrid.tiles.levels` sıralaması, `tiles_tap/match/shuffle` sesleri.
