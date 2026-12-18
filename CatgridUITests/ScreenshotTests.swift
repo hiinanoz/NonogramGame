@@ -134,9 +134,13 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(collection.waitForExistence(timeout: 20))
         settle(1)
         // Koleksiyon önizlemesi sekiz mod kartının altında: görünene kadar kaydır
-        for _ in 0..<5 where !collection.isHittable {
-            app.swipeUp()
-            settle(0.6)
+        // Alt menü kendi çizimimiz: düğme onun altında kalsa bile "dokunulabilir" sayılır ve dokunuş
+        // Ayarlar sekmesine gider. Düğme menünün üst kenarının belirgin biçimde üstüne çıkana kadar kaydır.
+        let tabBarTop = app.buttons["tab.home"].waitForExistence(timeout: 5)
+            ? app.buttons["tab.home"].frame.minY - 24 : app.frame.maxY - 140
+        for _ in 0..<6 where !collection.isHittable || collection.frame.maxY > tabBarTop {
+            app.swipeUp(velocity: .slow)
+            settle(0.8)
         }
         // Kart, BreedTile'ın birleşik erişilebilirlik öğesi yüzünden "düğme" olarak görünmeyebilir: türü ne olursa olsun ara
         let card = app.descendants(matching: .any)["collection.card.siamese"]
@@ -145,6 +149,8 @@ final class ScreenshotTests: XCTestCase {
             settle(1)
         }
         XCTAssertFalse(collection.exists, "Koleksiyon ekranı açılmadı")
+        XCTAssertFalse(app.navigationBars["Settings"].exists || app.staticTexts["Go Premium"].exists,
+                       "Dokunuş alt menüye gitti, koleksiyon yerine Ayarlar açıldı")
         if !card.waitForExistence(timeout: 6) {
             // Kartlar tembel ızgarada, üst bilgi uzunsa ekran dışında kalır: biraz kaydır
             app.swipeUp(velocity: .slow)
