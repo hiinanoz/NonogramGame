@@ -43,8 +43,15 @@ def main():
         items = call("GET", f"/reviewSubmissions/{s['id']}/items?limit=20", tolerant=True).get("data", [])
         for item in items:
             ia = attrs(item)
-            related = [name for name, rel in item.get("relationships", {}).items()
-                       if isinstance(rel, dict) and rel.get("data")]
+            related = []
+            for name, rel in item.get("relationships", {}).items():
+                link = (rel.get("links") or {}).get("related") if isinstance(rel, dict) else None
+                if not link:
+                    continue
+                target = call("GET", link, tolerant=True).get("data")
+                if target:
+                    label = attrs(target).get("vendorIdentifier") or attrs(target).get("versionString") or ""
+                    related.append(f"{name}:{target.get('type')} {label}".strip())
             print(f"    öğe: {ia.get('state')}  {', '.join(related)}")
 
     print("\n== Abonelikler ==")
@@ -66,6 +73,27 @@ def main():
     print("\n== Game Center ==")
     detail = call("GET", f"/apps/{app_id}/gameCenterDetail", tolerant=True).get("data")
     print("- kayıt var" if detail else "- kayıt yok")
+    if detail:
+        boards = call("GET", f"/gameCenterDetails/{detail['id']}/gameCenterLeaderboards?limit=50",
+                      tolerant=True).get("data", [])
+        for board in boards:
+            a = attrs(board)
+            extra = {k: v for k, v in a.items() if k not in ("referenceName", "vendorIdentifier", "defaultFormatter",
+                                                             "submissionType", "scoreSortType", "scoreRangeStart",
+                                                             "scoreRangeEnd", "recurrenceStartDate",
+                                                             "recurrenceDuration", "recurrenceRule")}
+            print(f"- {a.get('vendorIdentifier')}  {extra}")
+        if boards:
+            print(f"  ilişkiler: {', '.join(boards[-1].get('relationships', {}).keys())}")
+            for name, rel in boards[-1].get("relationships", {}).items():
+                link = (rel.get("links") or {}).get("related") if isinstance(rel, dict) else None
+                if link and "version" in name.lower() or link and "release" in name.lower():
+                    res = call("GET", link, tolerant=True)
+                    data = res.get("data")
+                    items = data if isinstance(data, list) else [data] if data else []
+                    print(f"  {name}: {res.get('error') or [(d.get('type'), attrs(d)) for d in items]}")
+        gc_rel = call("GET", f"/gameCenterDetails/{detail['id']}", tolerant=True).get("data", {})
+        print(f"  gameCenterDetail ilişkileri: {', '.join(gc_rel.get('relationships', {}).keys())}")
 
     print("\n== Uygulama bilgisi ==")
     infos = call("GET", f"/apps/{app_id}/appInfos", tolerant=True).get("data", [])
