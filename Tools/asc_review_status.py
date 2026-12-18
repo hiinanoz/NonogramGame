@@ -102,20 +102,5 @@ def main():
         print(f"- durum: {a.get('appStoreState') or a.get('state')}  yaş sınırı: {a.get('appStoreAgeRating')}")
 
 
-def probe(app_id):
-    """Game Center sıralama sürümleri (yeni API): incelemeye hangi öğe ile gönderildikleri."""
-    import json
-    base = "https://api.appstoreconnect.apple.com/v2"
-    for board_id, name in (("0186d4d8-9ba6-4175-8e64-4b9de63bb6d8", "crush (canlı)"),
-                           ("9cf7bd78-eeb6-4677-b492-4a23e6c14f4e", "taxi (yeni)"),
-                           ("23564f7f-37d8-43c5-94ba-a91e014ceebe", "tiles (yeni)")):
-        res = call("GET", f"{base}/gameCenterLeaderboards/{board_id}/versions?limit=5", tolerant=True)
-        print(f"\n{name} versions: {res.get('error') or len(res.get('data', []))}")
-        for d in res.get("data", []):
-            print("  ", d.get("type"), d.get("id"), json.dumps(d.get("attributes")),
-                  list(d.get("relationships", {}).keys()))
-
-
 if __name__ == "__main__":
     main()
-    probe(call("GET", f"/apps?filter[bundleId]={BUNDLE_ID}")["data"][0]["id"])
