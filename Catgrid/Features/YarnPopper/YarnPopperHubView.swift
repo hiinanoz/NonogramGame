@@ -157,7 +157,7 @@ struct YarnPopperCardArt: View {
                 VStack(alignment: .trailing, spacing: -d * 0.14) {
                     HStack(spacing: 0) {
                         YarnBallView(color: 0, size: d)
-                        YarnPopperKittenBall(size: d, tangles: 2)
+                        YarnPopperKittenBall(size: d, tangles: 2, breed: "scottish-fold")
                         YarnBallView(color: 1, size: d)
                         YarnBallView(color: 1, size: d)
                     }

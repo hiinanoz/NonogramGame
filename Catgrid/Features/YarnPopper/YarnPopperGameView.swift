@@ -296,19 +296,27 @@ struct YarnPopperGameScreen: View {
 
     /// Yumak oturdu: tahta güncellenir, efektler başlar.
     private func land(_ outcome: YarnShotResult) {
+        // Uçuş sırasında bölüm yeniden başladıysa bu atış artık geçersiz
+        guard flight != nil else { return }
         let before = shown
         flight = nil
         let now = Date()
         var added: [YarnPopperEffect] = []
         for (order, item) in outcome.popped.enumerated() {
-            added.append(.init(kind: .burst(color(of: item.cell.kind)), at: before.center(of: item.slot),
-                               start: now.addingTimeInterval(Double(order) * 0.025)))
+            // Zincir: en fazla ~0,3 sn içinde hepsi patlar
+            let delay = min(Double(order) * 0.03, 0.3 * Double(order) / Double(max(outcome.popped.count, 1)))
+            added.append(.init(kind: .burst(item.cell.kind), at: before.center(of: item.slot),
+                               start: now.addingTimeInterval(delay)))
         }
-        for item in outcome.dropped {
-            added.append(.init(kind: .fall(item.cell.kind), at: before.center(of: item.slot), start: now.addingTimeInterval(0.08)))
+        // Aynı hücre hem düşüp hem kurtarılmış görünmesin: kurtarılan yavrular yalnızca sepete uçar
+        let rescuedIDs = Set(outcome.rescued.map(\.cell.id))
+        for item in outcome.dropped where !rescuedIDs.contains(item.cell.id) {
+            added.append(.init(kind: .fall(item.cell.kind), at: before.center(of: item.slot), start: now.addingTimeInterval(0.08),
+                               breed: YarnPopperBreed.id(for: item.cell.id)))
         }
         for item in outcome.rescued {
-            added.append(.init(kind: .rescue, at: before.center(of: item.slot), start: now.addingTimeInterval(0.15)))
+            added.append(.init(kind: .rescue, at: before.center(of: item.slot), start: now.addingTimeInterval(0.15),
+                               breed: YarnPopperBreed.id(for: item.cell.id)))
         }
         withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) {
             shown = game
@@ -378,11 +386,6 @@ struct YarnPopperGameScreen: View {
             try? await Task.sleep(for: .seconds(1.3))
             if popup?.id == value.id { withAnimation(.easeOut(duration: 0.3)) { popup = nil } }
         }
-    }
-
-    private func color(of kind: YarnPopperCell.Kind) -> Int {
-        if case .yarn(let value) = kind { return value }
-        return -1
     }
 
     private func shotColor(_ kind: YarnShotKind) -> Color {
@@ -510,9 +513,11 @@ struct YarnPopperBoardView: View, Equatable {
             ForEach(items) { item in
                 let center = YarnPopperGame.center(of: item.slot, drops: drops)
                 YarnPopperCellView(kind: item.cell.kind, size: scale * 0.98,
-                                   tangles: item.cell.kind == .kitten ? tangles(item.slot) : 0)
+                                   tangles: item.cell.kind == .kitten ? tangles(item.slot) : 0,
+                                   breed: YarnPopperBreed.id(for: item.cell.id))
                     .position(x: center.x * scale, y: center.y * scale)
-                    .transition(.scale(scale: 0.4).combined(with: .opacity))
+                    // Patlayan ve düşen yumakları efekt katmanı çizer; tahtada iki kez görünmesinler
+                    .transition(.identity)
             }
         }
         .frame(width: scale * YarnPopperGame.width, alignment: .topLeading)
@@ -531,12 +536,13 @@ struct YarnPopperCellView: View {
     let kind: YarnPopperCell.Kind
     let size: Double
     var tangles = 0
+    var breed = YarnPopperBreed.ids[0]
 
     var body: some View {
         switch kind {
         case .yarn(let color): YarnBallView(color: color, size: size)
         case .stone: YarnPopperStoneBall(size: size)
-        case .kitten: YarnPopperKittenBall(size: size, tangles: tangles)
+        case .kitten: YarnPopperKittenBall(size: size, tangles: tangles, breed: breed)
         case .bomb: YarnPopperShotBall(kind: .bomb, size: size)
         }
     }
@@ -567,19 +573,41 @@ struct YarnPopperStoneBall: View {
     }
 }
 
-/// Yumaklara dolanmış yavru: krem balon içinde kedi yüzü, üstünde dolanan ipler (çevresinde
-/// kalan yumak kadar ip).
+/// Kurtarılan yavruların türleri: kedi kartlarındaki portreler.
+enum YarnPopperBreed {
+    static let ids = ["persian", "siamese", "british-shorthair", "maine-coon", "ragdoll", "scottish-fold",
+                      "bengal", "turkish-angora", "russian-blue", "birman", "exotic-shorthair", "norwegian-forest",
+                      "abyssinian", "himalayan", "sphynx", "turkish-van", "burmese", "siberian", "bombay",
+                      "somali", "devon-rex", "manx", "chartreux", "egyptian-mau", "japanese-bobtail", "oriental-shorthair"]
+
+    /// Hücre kimliğine göre sabit tür: yavru oyun boyunca aynı kedi kalır.
+    static func id(for cellID: Int) -> String {
+        ids[abs(cellID) % ids.count]
+    }
+}
+
+/// Yumaklara dolanmış yavru: krem balon içinde kedi kartındaki portre, üstünde dolanan ipler
+/// (çevresinde kalan yumak kadar ip).
 struct YarnPopperKittenBall: View {
     let size: Double
     let tangles: Int
+    var breed = YarnPopperBreed.ids[0]
 
     var body: some View {
         ZStack {
             Circle()
                 .fill(RadialGradient(colors: [.white, Color(hex: "#FFE6C7")], center: UnitPoint(x: 0.4, y: 0.35),
                                      startRadius: 1, endRadius: size * 0.6))
-            KittenMergeKittenFace()
-                .frame(width: size * 0.84, height: size * 0.84)
+            if let photo = BreedPhoto.portrait(breed) {
+                Image(uiImage: photo)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: size * 0.86, height: size * 0.86)
+                    .clipShape(Circle())
+            } else {
+                KittenMergeKittenFace()
+                    .frame(width: size * 0.84, height: size * 0.84)
+            }
             ForEach(0..<min(tangles, 6), id: \.self) { i in
                 Capsule()
                     .stroke(Color(hex: "#F0506E").opacity(0.75), lineWidth: max(1.2, size * 0.05))
@@ -829,8 +857,8 @@ private enum YarnGame {
 
 struct YarnPopperEffect: Identifiable {
     enum Kind {
-        /// Patlayan yumak: renkli lifler saçılır (renk -1: bomba, ateş renkleri).
-        case burst(Int)
+        /// Patlayan yumak: önce şişer, sonra renkli lifler saçılır (yumak olmayan: ateş renkleri).
+        case burst(YarnPopperCell.Kind)
         /// Düşen yumak, taş ya da yavru.
         case fall(YarnPopperCell.Kind)
         /// Kurtulan yavru: zıplar, sepete uçar, kalpler.
@@ -841,6 +869,8 @@ struct YarnPopperEffect: Identifiable {
     let kind: Kind
     let at: YarnPoint
     let start: Date
+    /// Yavru efektlerinde kedinin türü.
+    var breed: String? = nil
 }
 
 /// Uçan yumak ve bütün efektler tek Canvas'ta (çok sayıda görünüm yerine).
@@ -854,6 +884,8 @@ struct YarnPopperEffectsLayer: View {
         if effects.isEmpty && flight == nil {
             Color.clear
         } else {
+            // Yalnızca ekrandaki yavruların portreleri sembol olarak hazırlanır
+            let breeds = Array(Set(effects.compactMap(\.breed))).sorted()
             TimelineView(.animation) { context in
                 Canvas { canvas, _ in
                     let now = context.date
@@ -869,8 +901,9 @@ struct YarnPopperEffectsLayer: View {
                     }
                     for effect in effects {
                         let t = now.timeIntervalSince(effect.start)
-                        guard t >= 0 else {
-                            if case .fall(let kind) = effect.kind, let symbol = canvas.resolveSymbol(id: cellSymbolID(kind)) {
+                        if t < 0 {
+                            // Sırası gelene kadar yerinde durur (tahtadan anında kalktı)
+                            if let symbol = canvas.resolveSymbol(id: restingSymbolID(effect)) {
                                 canvas.draw(symbol, at: CGPoint(x: effect.at.x * scale, y: effect.at.y * scale))
                             }
                             continue
@@ -882,7 +915,9 @@ struct YarnPopperEffectsLayer: View {
                         YarnBallView(color: color, size: scale * 0.98).tag("yarn-\(color)")
                     }
                     YarnPopperStoneBall(size: scale * 0.98).tag("stone")
-                    YarnPopperKittenBall(size: scale * 0.98, tangles: 0).tag("kitten")
+                    ForEach(breeds, id: \.self) { breed in
+                        YarnPopperKittenBall(size: scale * 0.98, tangles: 0, breed: breed).tag("kitten-\(breed)")
+                    }
                     YarnPopperShotBall(kind: .bomb, size: scale * 0.98).tag("bomb")
                     YarnPopperShotBall(kind: .rainbow, size: scale * 0.98).tag("rainbow")
                     Image(systemName: "heart.fill").font(.system(size: scale * 0.32)).foregroundStyle(Color(hex: "#F27EC0")).tag("heart")
@@ -899,31 +934,55 @@ struct YarnPopperEffectsLayer: View {
         }
     }
 
-    private func cellSymbolID(_ kind: YarnPopperCell.Kind) -> String {
+    private func cellSymbolID(_ kind: YarnPopperCell.Kind, breed: String?) -> String {
         switch kind {
         case .yarn(let color): "yarn-\(color)"
         case .stone: "stone"
-        case .kitten: "kitten"
+        case .kitten: "kitten-\(breed ?? YarnPopperBreed.ids[0])"
         case .bomb: "bomb"
+        }
+    }
+
+    private func restingSymbolID(_ effect: YarnPopperEffect) -> String {
+        switch effect.kind {
+        case .burst(let kind), .fall(let kind): cellSymbolID(kind, breed: effect.breed)
+        case .rescue: cellSymbolID(.kitten, breed: effect.breed)
         }
     }
 
     private func draw(_ effect: YarnPopperEffect, t: Double, in canvas: inout GraphicsContext) {
         let origin = CGPoint(x: effect.at.x * scale, y: effect.at.y * scale)
         switch effect.kind {
-        case .burst(let color):
-            let duration = 0.45
+        case .burst(let kind):
+            let swell = 0.09
+            let duration = swell + 0.42
             guard t < duration else { return }
-            let k = t / duration
+            // 1) Yumak kısa bir an şişip solar: "pop"
+            if t < swell, let symbol = canvas.resolveSymbol(id: cellSymbolID(kind, breed: effect.breed)) {
+                let k = t / swell
+                var ball = canvas
+                ball.opacity = 1 - k * 0.7
+                ball.translateBy(x: origin.x, y: origin.y)
+                ball.scaleBy(x: 1 + 0.3 * k, y: 1 + 0.3 * k)
+                ball.draw(symbol, at: .zero)
+            }
+            // 2) Halka ve lifler
+            let k = min(1, max(0, (t - swell * 0.5) / (duration - swell * 0.5)))
             let ease = 1 - pow(1 - k, 3)
-            let tint = color >= 0 ? YarnPalette.color(color) : Color(hex: "#FF8A3D")
-            // Halka
+            let colorIndex: Int
+            let tint: Color
+            if case .yarn(let value) = kind {
+                colorIndex = value
+                tint = YarnPalette.color(value)
+            } else {
+                colorIndex = 0
+                tint = kind == .stone ? Color(hex: "#9A97A8") : Color(hex: "#FF8A3D")
+            }
             let ring = scale * (0.45 + 0.45 * ease)
             canvas.stroke(Path(ellipseIn: CGRect(x: origin.x - ring, y: origin.y - ring, width: ring * 2, height: ring * 2)),
                           with: .color(tint.opacity(0.6 * (1 - k))), lineWidth: 2)
-            // Lifler: kıvrık kısa iplikler dışa saçılır
             for i in 0..<8 {
-                let angle = Double(i) / 8 * 2 * .pi + Double(color) * 0.4
+                let angle = Double(i) / 8 * 2 * .pi + Double(colorIndex) * 0.4
                 let distance = scale * (0.2 + 0.85 * ease)
                 let x = origin.x + cos(angle) * distance
                 let y = origin.y + sin(angle) * distance + scale * 0.6 * k * k
@@ -935,19 +994,21 @@ struct YarnPopperEffectsLayer: View {
             }
         case .fall(let kind):
             let duration = 1.1
-            guard t < duration, let symbol = canvas.resolveSymbol(id: cellSymbolID(kind)) else { return }
-            let seed = Double(abs(effect.at.x.hashValue % 100)) / 100
-            let vx = (seed - 0.5) * 2.4
+            guard t < duration, let symbol = canvas.resolveSymbol(id: cellSymbolID(kind, breed: effect.breed)) else { return }
+            // Her yumağın kendi yönü: konumdan türeyen kararlı bir sayı
+            let seed = (sin(effect.at.x * 12.9898 + effect.at.y * 78.233) * 43758.5453).truncatingRemainder(dividingBy: 1)
+            let spread = abs(seed)
+            let vx = (spread - 0.5) * 2.4
             let x = origin.x + vx * scale * t
             let y = origin.y - scale * 1.6 * t + scale * 16 * t * t
             var ball = canvas
             ball.opacity = t < 0.8 ? 1 : 1 - (t - 0.8) / 0.3
             ball.translateBy(x: x, y: y)
-            ball.rotate(by: .degrees((seed - 0.5) * 720 * t))
+            ball.rotate(by: .degrees((spread - 0.5) * 720 * t))
             ball.draw(symbol, at: .zero)
         case .rescue:
             let duration = 1.3
-            guard t < duration, let kitten = canvas.resolveSymbol(id: "kitten") else { return }
+            guard t < duration, let kitten = canvas.resolveSymbol(id: cellSymbolID(.kitten, breed: effect.breed)) else { return }
             let k = t / duration
             // Önce yerinde zıplar, sonra yay çizerek sepete
             let hop = k < 0.25 ? sin(k / 0.25 * .pi) * scale * 0.8 : 0
@@ -956,6 +1017,7 @@ struct YarnPopperEffectsLayer: View {
             let x = origin.x + (basket.x - origin.x) * ease
             let y = origin.y + (basket.y - origin.y) * ease - sin(ease * .pi) * scale * 2.5 - hop
             var cat = canvas
+            cat.opacity = k > 0.9 ? (1 - k) / 0.1 : 1
             cat.translateBy(x: x, y: y)
             cat.scaleBy(x: 1 - 0.35 * ease, y: 1 - 0.35 * ease)
             cat.draw(kitten, at: .zero)
@@ -1027,7 +1089,7 @@ struct YarnPopperRulesOverlay: View {
                      Text("Drag to aim, let go to shoot. Yarn bounces off the walls."))
                 rule(AnyView(HStack(spacing: -6) { ForEach(0..<3, id: \.self) { _ in YarnBallView(color: 0, size: 22) } }),
                      Text("Match 3 or more yarns of the same color to pop them."))
-                rule(AnyView(YarnPopperKittenBall(size: 34, tangles: 3)),
+                rule(AnyView(YarnPopperKittenBall(size: 34, tangles: 3, breed: "siamese")),
                      Text("Clear the yarn around the kittens to rescue them!"))
                 rule(AnyView(Image(systemName: "arrow.triangle.2.circlepath").font(.title2).foregroundStyle(ModeStyle.popper.tint(theme))),
                      Text("Tap the next yarn to swap it."))
@@ -1099,7 +1161,7 @@ struct YarnPopperResultOverlay: View {
                 }
                 HStack(spacing: 6) {
                     ForEach(0..<kittens, id: \.self) { index in
-                        YarnPopperKittenBall(size: 40, tangles: index < rescued ? 0 : 3)
+                        YarnPopperKittenBall(size: 40, tangles: index < rescued ? 0 : 3, breed: YarnPopperBreed.ids[index % YarnPopperBreed.ids.count])
                             .saturation(index < rescued ? 1 : 0.2)
                     }
                 }
