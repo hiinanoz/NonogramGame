@@ -10,6 +10,7 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
     case merge
     case popper
     case code
+    case tiles
 
     var id: String { rawValue }
 
@@ -23,6 +24,7 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
         case .merge: "Kitten Merge"
         case .popper: "Yarn Popper"
         case .code: "Cat Code"
+        case .tiles: "Cat Tiles"
         }
     }
 
@@ -37,6 +39,7 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
         case .merge: "Kitten Merge"
         case .popper: "Yarn Popper"
         case .code: "Cat Code"
+        case .tiles: "Cat Tiles"
         }
     }
 }
@@ -222,6 +225,26 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
     case codeDaily50
     case codeTier
     case codeMaster
+    case tilesFirst
+    case tiles10
+    case tiles25
+    case tiles50
+    case tiles75
+    case tiles100
+    case tilesAll
+    case tilesThreeStars
+    case tilesThreeStars10
+    case tilesThreeStars25
+    case tilesThreeStars50
+    case tilesStars100
+    case tilesStars300
+    case tilesTriples100
+    case tilesTriples500
+    case tilesTriples2000
+    case tilesBigBoard
+    case tilesRegion
+    case tilesAllRegions
+    case tilesPerfectRegion
 
     var id: String { rawValue }
 
@@ -255,6 +278,8 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
             .popper
         case .codeFirst, .code10, .code25, .code50, .code75, .code100, .codeAll, .codeThreeStars10, .codeThreeStars50, .codeFirstTry, .codeInThree, .codeInThree10, .codeNoHints10, .codeDailyFirst, .codeStreak3, .codeStreak7, .codeStreak30, .codeDaily50, .codeTier, .codeMaster:
             .code
+        case .tilesFirst, .tiles10, .tiles25, .tiles50, .tiles75, .tiles100, .tilesAll, .tilesThreeStars, .tilesThreeStars10, .tilesThreeStars25, .tilesThreeStars50, .tilesStars100, .tilesStars300, .tilesTriples100, .tilesTriples500, .tilesTriples2000, .tilesBigBoard, .tilesRegion, .tilesAllRegions, .tilesPerfectRegion:
+            .tiles
         default:
             .cats
         }
@@ -434,6 +459,26 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .codeDaily50: "calendar.circle.fill"
         case .codeTier: "checkmark.seal.fill"
         case .codeMaster: "trophy.fill"
+        case .tilesFirst: "square.stack.3d.up.fill"
+        case .tiles10: "square.grid.3x3.fill"
+        case .tiles25: "rectangle.stack.fill"
+        case .tiles50: "square.stack.fill"
+        case .tiles75: "rosette"
+        case .tiles100: "sparkles"
+        case .tilesAll: "crown.fill"
+        case .tilesThreeStars: "star.fill"
+        case .tilesThreeStars10: "star.circle.fill"
+        case .tilesThreeStars25: "eye.fill"
+        case .tilesThreeStars50: "brain.head.profile"
+        case .tilesStars100: "moon.stars.fill"
+        case .tilesStars300: "sun.max.fill"
+        case .tilesTriples100: "3.circle.fill"
+        case .tilesTriples500: "3.square.fill"
+        case .tilesTriples2000: "infinity"
+        case .tilesBigBoard: "building.columns.fill"
+        case .tilesRegion: "map.fill"
+        case .tilesAllRegions: "building.2.fill"
+        case .tilesPerfectRegion: "trophy.fill"
         }
     }
 
@@ -607,6 +652,26 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .codeDaily50: "Code Regular"
         case .codeTier: "Stage Cleared"
         case .codeMaster: "Master of Boxes"
+        case .tilesFirst: "First Triple"
+        case .tiles10: "Tile Tapper"
+        case .tiles25: "Tile Collector"
+        case .tiles50: "Tile Expert"
+        case .tiles75: "Tile Champion"
+        case .tiles100: "Tile Legend"
+        case .tilesAll: "Every Tile Cleared"
+        case .tilesThreeStars: "No Help Needed"
+        case .tilesThreeStars10: "Clear Mind"
+        case .tilesThreeStars25: "Sharp Eyes"
+        case .tilesThreeStars50: "Tile Sage"
+        case .tilesStars100: "Starry Tiles"
+        case .tilesStars300: "Shining Tiles"
+        case .tilesTriples100: "Triple Trouble"
+        case .tilesTriples500: "Triple Master"
+        case .tilesTriples2000: "Triple Legend"
+        case .tilesBigBoard: "Tall Tower"
+        case .tilesRegion: "Parlor Tidied"
+        case .tilesAllRegions: "Palace Keeper"
+        case .tilesPerfectRegion: "Spotless Region"
         }
     }
 
@@ -780,6 +845,26 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .codeDaily50: "Crack 50 Daily Codes."
         case .codeTier: "Finish every level of a Cat Code stage."
         case .codeMaster: "Finish every Master level of Cat Code."
+        case .tilesFirst: "Win your first Cat Tiles level."
+        case .tiles10: "Win 10 Cat Tiles levels."
+        case .tiles25: "Win 25 Cat Tiles levels."
+        case .tiles50: "Win 50 Cat Tiles levels."
+        case .tiles75: "Win 75 Cat Tiles levels."
+        case .tiles100: "Win 100 Cat Tiles levels."
+        case .tilesAll: "Win every Cat Tiles level."
+        case .tilesThreeStars: "Get 3 stars on a Cat Tiles level."
+        case .tilesThreeStars10: "Get 3 stars on 10 Cat Tiles levels."
+        case .tilesThreeStars25: "Get 3 stars on 25 Cat Tiles levels."
+        case .tilesThreeStars50: "Get 3 stars on 50 Cat Tiles levels."
+        case .tilesStars100: "Collect 100 stars in Cat Tiles."
+        case .tilesStars300: "Collect 300 stars in Cat Tiles."
+        case .tilesTriples100: "Match 100 triples in Cat Tiles."
+        case .tilesTriples500: "Match 500 triples in Cat Tiles."
+        case .tilesTriples2000: "Match 2,000 triples in Cat Tiles."
+        case .tilesBigBoard: "Win a Cat Tiles level with 120 or more tiles."
+        case .tilesRegion: "Finish every level of a Cat Tiles region."
+        case .tilesAllRegions: "Finish every Cat Tiles region."
+        case .tilesPerfectRegion: "Get 3 stars on every level of a Cat Tiles region."
         }
     }
 
@@ -953,6 +1038,26 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .codeDaily50: progress.codeDailyDays >= 50
         case .codeTier: progress.codeTiersDone >= 1
         case .codeMaster: progress.codeMasterDone
+        case .tilesFirst: progress.tilesLevelsSolved >= 1
+        case .tiles10: progress.tilesLevelsSolved >= 10
+        case .tiles25: progress.tilesLevelsSolved >= 25
+        case .tiles50: progress.tilesLevelsSolved >= 50
+        case .tiles75: progress.tilesLevelsSolved >= 75
+        case .tiles100: progress.tilesLevelsSolved >= 100
+        case .tilesAll: progress.tilesLevelsTotal > 0 && progress.tilesLevelsSolved >= progress.tilesLevelsTotal
+        case .tilesThreeStars: progress.tilesThreeStarLevels >= 1
+        case .tilesThreeStars10: progress.tilesThreeStarLevels >= 10
+        case .tilesThreeStars25: progress.tilesThreeStarLevels >= 25
+        case .tilesThreeStars50: progress.tilesThreeStarLevels >= 50
+        case .tilesStars100: progress.tilesStars >= 100
+        case .tilesStars300: progress.tilesStars >= 300
+        case .tilesTriples100: progress.tilesTriples >= 100
+        case .tilesTriples500: progress.tilesTriples >= 500
+        case .tilesTriples2000: progress.tilesTriples >= 2000
+        case .tilesBigBoard: progress.tilesBigWins >= 1
+        case .tilesRegion: progress.tilesRegionsDone >= 1
+        case .tilesAllRegions: progress.tilesRegionsDone >= 4
+        case .tilesPerfectRegion: progress.tilesPerfectRegions >= 1
         }
     }
 }
@@ -1043,6 +1148,16 @@ struct BadgeProgress: Equatable {
     /// Tüm bölümleri bitmiş zorluk basamakları.
     var codeTiersDone = 0
     var codeMasterDone = false
+    // Kedi Taşları
+    var tilesLevelsSolved = 0
+    var tilesLevelsTotal = 0
+    var tilesThreeStarLevels = 0
+    var tilesStars = 0
+    var tilesTriples = 0
+    /// 120 ya da daha çok taşlı kazanılan bölümler.
+    var tilesBigWins = 0
+    var tilesRegionsDone = 0
+    var tilesPerfectRegions = 0
 }
 
 /// Kazanılan rozetler (kazanma tarihiyle) ve art arda hatasız çözüm sayısı. Rozetler bir kez

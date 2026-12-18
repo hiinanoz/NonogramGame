@@ -40,9 +40,10 @@ struct WhatsNewView: View {
                     item("plus.square.on.square", "Kitten Merge", "Swipe to merge kittens into bigger breeds, all the way to the Maine Coon!")
                     item("circle.hexagongrid.fill", "Yarn Popper", "Aim, bounce and pop yarn balls to rescue tangled kittens. 150 levels!")
                     item("lock.square.stack.fill", "Cat Code", "Guess which cat hides in each box. Gold and silver paws are your clues. Plus a Daily Code!")
+                    item("square.stack.3d.up.fill", "Cat Tiles", "Find three of the same cat in the stacked tiles and clear them all before the tray fills up. 120 levels!")
                     item("car.fill", "Yarn Taxi", "Tap the cars out of the parking lot and let the yarn balls hop in by color. 300 levels!")
                     item("house.fill", "Paw Colony", "Link houses with yarn paths and win Muffin's town back from the mice.")
-                    item("medal.fill", "More badges", "100 new badges and five new Game Center leaderboards.")
+                    item("medal.fill", "More badges", "120 new badges and six new Game Center leaderboards.")
                 }
                 .padding(.horizontal, 24)
             }

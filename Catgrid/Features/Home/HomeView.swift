@@ -152,6 +152,9 @@ struct HomeView: View {
             ModeEntry(style: .code, title: "Cat Code", caption: Text("Level \(model.code.currentLevel)"),
                       identifier: "home.mode.code", hub: .codeHub, resume: .codeGame(level: model.code.currentLevel),
                       isNew: model.code.progress.gamesWon == 0),
+            ModeEntry(style: .tiles, title: "Cat Tiles", caption: Text("Level \(model.tiles.currentLevel)"),
+                      identifier: "home.mode.tiles", hub: .tilesHub, resume: .tilesGame(level: model.tiles.currentLevel),
+                      isNew: model.tiles.completedCount == 0 && model.tiles.savedGame == nil),
         ]
     }
 
@@ -410,6 +413,8 @@ struct ModeCard<Caption: View>: View {
                         YarnPopperCardArt()
                     } else if style == .code {
                         CatCodeCardArt()
+                    } else if style == .tiles {
+                        CatTilesCardArt()
                     } else if LoopingCatAnimation.isAvailable(style.animation) {
                         LoopingCatView(name: style.animation)
                     } else {

@@ -28,6 +28,8 @@ final class AppModel {
     let popper: YarnPopperModel
     /// Kedi Şifresi.
     let code: CatCodeModel
+    /// Kedi Taşları.
+    let tiles: CatTilesModel
     /// Testlerde "bugün" sabitlenebilsin diye.
     private let now: () -> Date
 
@@ -45,6 +47,7 @@ final class AppModel {
         merge: KittenMergeModel? = nil,
         popper: YarnPopperModel? = nil,
         code: CatCodeModel? = nil,
+        tiles: CatTilesModel? = nil,
         now: @escaping () -> Date = { Date() }
     ) {
         self.catalog = catalog
@@ -61,6 +64,7 @@ final class AppModel {
         self.merge = merge ?? .inMemory()
         self.popper = popper ?? .inMemory()
         self.code = code ?? .inMemory()
+        self.tiles = tiles ?? .inMemory()
         self.now = now
         // 1.0'dan gelen oyuncunun hak ettiği rozetler sessizce verilir
         self.badges.update(with: badgeProgress)
@@ -84,7 +88,8 @@ final class AppModel {
                 cats: cats, crush: CrushModel(defaults: .standard), birds: BirdSortModel(defaults: .standard),
                 blocks: CatBlockModel(defaults: .standard), taxi: YarnTaxiModel(defaults: .standard),
                 colony: PawColonyModel(defaults: .standard), merge: KittenMergeModel(defaults: .standard),
-                popper: YarnPopperModel(defaults: .standard), code: CatCodeModel(defaults: .standard)
+                popper: YarnPopperModel(defaults: .standard), code: CatCodeModel(defaults: .standard),
+                tiles: CatTilesModel(defaults: .standard)
             )
         } catch {
             // Paketlenmiş içerik hatalıysa: testler (ContentValidationTests) bunu yayından önce yakalar
@@ -214,6 +219,7 @@ final class AppModel {
             .mergeBest: merge.bestScore,
             .popperLevels: popper.completedCount,
             .codeLevels: code.completedCount,
+            .tilesLevels: tiles.completedCount,
         ])
     }
 
@@ -327,7 +333,15 @@ final class AppModel {
             codeDailyDays: code.progress.dailyDays.count,
             codeBestStreak: code.bestDailyStreak,
             codeTiersDone: (0..<4).filter { code.isTierDone($0) }.count,
-            codeMasterDone: code.isTierDone(3)
+            codeMasterDone: code.isTierDone(3),
+            tilesLevelsSolved: tiles.completedCount,
+            tilesLevelsTotal: tiles.levelCount,
+            tilesThreeStarLevels: tiles.progress.stars.values.filter { $0 >= 3 }.count,
+            tilesStars: tiles.totalStars,
+            tilesTriples: tiles.progress.triples,
+            tilesBigWins: tiles.progress.bigWins,
+            tilesRegionsDone: tiles.regionsDone,
+            tilesPerfectRegions: tiles.perfectRegions
         )
     }
 
@@ -451,6 +465,7 @@ final class AppModel {
         merge.reset()
         popper.reset()
         code.reset()
+        tiles.reset()
         isTutorialSkipped = false
         UserDefaults.standard.removeObject(forKey: Self.tutorialSkippedKey)
     }

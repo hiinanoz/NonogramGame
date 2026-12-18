@@ -15,6 +15,7 @@ enum ModeStyle: CaseIterable {
     case merge
     case popper
     case code
+    case tiles
 
     /// Kayıt için sabit ad.
     var key: String { String(describing: self) }
@@ -44,6 +45,8 @@ enum ModeStyle: CaseIterable {
         case (.popper, true): Color(hex: "#93C2F5")
         case (.code, false): Color(hex: "#7E57C9")
         case (.code, true): Color(hex: "#C3A6F2")
+        case (.tiles, false): Color(hex: "#23917F")
+        case (.tiles, true): Color(hex: "#7FD8C6")
         }
     }
 
@@ -76,6 +79,8 @@ enum ModeStyle: CaseIterable {
         case (.popper, true): [Color(hex: "#263447"), Color(hex: "#1D2838")]
         case (.code, false): [Color(hex: "#F3ECFF"), Color(hex: "#E0D3F7")]
         case (.code, true): [Color(hex: "#30293F"), Color(hex: "#251F33")]
+        case (.tiles, false): [Color(hex: "#E2F5EF"), Color(hex: "#C3E8DD")]
+        case (.tiles, true): [Color(hex: "#1F3833"), Color(hex: "#172B27")]
         }
     }
 
@@ -93,6 +98,7 @@ enum ModeStyle: CaseIterable {
         case (.merge, false): Color(hex: "#9A2F55")
         case (.popper, false): Color(hex: "#1F4E8C")
         case (.code, false): Color(hex: "#4E2F8A")
+        case (.tiles, false): Color(hex: "#145C50")
         case (_, true): theme.textPrimary
         }
     }
@@ -110,6 +116,7 @@ enum ModeStyle: CaseIterable {
         case .merge: "plus.square.on.square"
         case .popper: "circle.hexagongrid.fill"
         case .code: "lock.square.stack.fill"
+        case .tiles: "square.stack.3d.up.fill"
         }
     }
 
@@ -128,6 +135,7 @@ enum ModeStyle: CaseIterable {
         case .merge: ""
         case .popper: ""
         case .code: ""
+        case .tiles: ""
         }
     }
 
@@ -145,6 +153,7 @@ enum ModeStyle: CaseIterable {
         case .merge: "mode-merge"
         case .popper: "mode-popper"
         case .code: "mode-code"
+        case .tiles: "mode-tiles"
         }
     }
 }

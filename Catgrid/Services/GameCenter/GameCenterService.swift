@@ -31,6 +31,8 @@ final class GameCenterService: NSObject {
         case popperLevels = "catgrid.popper.levels"
         /// Çözülen Kedi Şifresi bölümü sayısı
         case codeLevels = "catgrid.code.levels"
+        /// Kazanılan Kedi Taşları bölümü sayısı
+        case tilesLevels = "catgrid.tiles.levels"
     }
 
     private var lastSubmitted: [Leaderboard: Int] = [:]

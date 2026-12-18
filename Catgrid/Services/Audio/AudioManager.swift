@@ -47,6 +47,10 @@ enum SoundEffect: String, CaseIterable {
     case codePlace = "code_place"
     case codePaw = "code_paw"
     case codeOpen = "code_open"
+    // Kedi Taşları: taşın tepsiye konuşu, üçlü eşleşme, karıştırma
+    case tilesTap = "tiles_tap"
+    case tilesMatch = "tiles_match"
+    case tilesShuffle = "tiles_shuffle"
 }
 
 /// Bir müzik parçası. `gain`: parçalar arası ses farkını dengeler (ses ayarıyla çarpılır).

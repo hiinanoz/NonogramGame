@@ -44,6 +44,9 @@ enum Route: Hashable {
     case codeHub
     case codeGame(level: Int)
     case codeDaily
+    /// Kedi Taşları (üçlü taş eşleştirme) modu.
+    case tilesHub
+    case tilesGame(level: Int)
 }
 
 /// Uygulama içi gezinme yığını. Ekranlar doğrudan `NavigationLink` yerine bunu kullanır

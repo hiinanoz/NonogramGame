@@ -150,6 +150,20 @@ enum DemoContent {
         }
         if shots.status == .playing { popper.saveGame(shots) }
 
+        // Kedi Taşları: 16 bölüm kazanılmış, 17. bölüm yarıda (birkaç üçlü eşleşmiş, tepside taş var)
+        let tiles = model.tiles
+        tiles.markRulesSeen()
+        for level in 1...16 {
+            let game = CatTilesCatalog.game(for: CatTilesCatalog.level(level))
+            for _ in 0..<(game.totalTiles / 3) { tiles.recordTriple() }
+            tiles.recordWin(level: level, stars: level % 4 == 2 ? 2 : 3, tiles: game.totalTiles)
+        }
+        var tileBoard = CatTilesCatalog.game(for: CatTilesCatalog.level(17))
+        if let solution = CatTilesSolver.solve(tileBoard) {
+            for id in solution.tiles.prefix(14) { tileBoard.tap(id) }
+        }
+        if tileBoard.status == .playing { tiles.saveGame(tileBoard) }
+
         let code = model.code
         code.markRulesSeen()
         for level in 1...21 {

@@ -60,6 +60,9 @@ struct RootView: View {
                         let day = model.code.todayNumber
                         CatCodeGameScreen(levelNumber: nil, day: day, saved: model.code.savedDailyGame(day: day))
                             .id("daily-\(day)")
+                    case .tilesHub: CatTilesHubView()
+                    case .tilesGame(let level):
+                        CatTilesGameScreen(levelNumber: level, saved: model.tiles.savedGame(for: level)).id(level)
                     }
                 }
         }

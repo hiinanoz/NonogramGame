@@ -122,6 +122,16 @@ LEADERBOARDS = {
         "pt-BR": ("Fases do Código Felino", " fases", " fase"),
         "ko": ("고양이 암호 레벨", "레벨", "레벨"),
     }),
+    "catgrid.tiles.levels": ("Cat Tiles levels", "DESC", "MOST_RECENT_SCORE", {
+        "en-US": ("Cat Tiles Levels", " levels", " level"),
+        "tr": ("Kedi Taşları Bölümleri", " bölüm", " bölüm"),
+        "ja": ("ネコタイル クリア数", "ステージ", "ステージ"),
+        "de-DE": ("Katzensteine-Level", " Level", " Level"),
+        "fr-FR": ("Niveaux Tuiles Chats", " niveaux", " niveau"),
+        "es-ES": ("Niveles de Fichas Gatunas", " niveles", " nivel"),
+        "pt-BR": ("Fases das Peças de Gato", " fases", " fase"),
+        "ko": ("고양이 타일 레벨", "레벨", "레벨"),
+    }),
 }
 
 
