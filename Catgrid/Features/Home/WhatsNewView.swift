@@ -44,6 +44,7 @@ struct WhatsNewView: View {
                     item("car.fill", "Yarn Taxi", "Tap the cars out of the parking lot and let the yarn balls hop in by color. 300 levels!")
                     item("house.fill", "Paw Colony", "Link houses with yarn paths and win Muffin's town back from the mice.")
                     item("medal.fill", "More badges", "120 new badges and six new Game Center leaderboards.")
+                    item("play.slash.fill", "No Ads Between Levels", "Videos are now only optional, when you want an extra helper.")
                 }
                 .padding(.horizontal, 24)
             }

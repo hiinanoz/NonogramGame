@@ -46419,6 +46419,98 @@
         }
       }
     },
+    "No Ads Between Levels": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölüm Aralarında Reklam Yok"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ間の広告なし"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Werbung zwischen Leveln"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus de pubs entre les niveaux"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin anuncios entre niveles"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem anúncios entre as fases"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "레벨 사이 광고 없음"
+          }
+        }
+      }
+    },
+    "Videos are now only optional, when you want an extra helper.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videolar artık yalnızca isteğe bağlı, ek yardım istediğinde."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "動画はお助けアイテムが欲しいときだけ見る任意視聴になりました。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videos sind jetzt nur optional, wenn du einen Extra-Helfer willst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les vidéos sont désormais facultatives, seulement pour une aide en plus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora los vídeos son opcionales, solo si quieres una ayuda extra."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora os vídeos são opcionais, só quando você quiser uma ajuda extra."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이제 동영상은 추가 도우미가 필요할 때만 보는 선택 사항이에요."
+          }
+        }
+      }
+    },
     "Cat Tiles": {
       "localizations": {
         "tr": {
