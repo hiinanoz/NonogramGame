@@ -171,7 +171,10 @@ final class ScreenshotTests: XCTestCase {
     private func tapHomeMode(_ app: XCUIApplication, _ identifier: String) {
         let button = app.buttons[identifier]
         XCTAssertTrue(button.waitForExistence(timeout: 20), "\(identifier) yok")
-        for _ in 0..<3 where !button.isHittable {
+        // Alttaki kartlar sekme çubuğunun arkasında "dokunulabilir" görünebilir: kart ekranın
+        // alt beşte birinden yukarı çıkana kadar kaydırılır
+        let limit = app.windows.firstMatch.frame.height * 0.8
+        for _ in 0..<5 where !button.isHittable || button.frame.maxY > limit {
             app.swipeUp()
             settle(0.6)
         }
