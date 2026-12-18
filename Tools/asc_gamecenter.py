@@ -92,6 +92,16 @@ LEADERBOARDS = {
         "pt-BR": ("Fases da Colônia das Patinhas", " fases", " fase"),
         "ko": ("발바닥 마을 레벨", "레벨", "레벨"),
     }),
+    "catgrid.merge.best": ("Kitten Merge best score", "DESC", "BEST_SCORE", {
+        "en-US": ("Kitten Merge Best Score", " points", " point"),
+        "tr": ("Yavru Birleştir Rekoru", " puan", " puan"),
+        "ja": ("子猫マージ ベストスコア", "点", "点"),
+        "de-DE": ("Kätzchen-Fusion Rekord", " Punkte", " Punkt"),
+        "fr-FR": ("Record Fusion de chatons", " points", " point"),
+        "es-ES": ("Récord de Fusión de gatitos", " puntos", " punto"),
+        "pt-BR": ("Recorde da Fusão de Gatinhos", " pontos", " ponto"),
+        "ko": ("아기 고양이 합치기 최고 점수", "점", "점"),
+    }),
 }
 
 

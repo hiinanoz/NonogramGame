@@ -143,6 +143,9 @@ struct HomeView: View {
             ModeEntry(style: .colony, title: "Paw Colony", caption: Text("Level \(model.colony.currentLevel)"),
                       identifier: "home.mode.colony", hub: .colonyHub, resume: .colonyGame(level: model.colony.currentLevel),
                       isNew: model.colony.completedCount == 0),
+            ModeEntry(style: .merge, title: "Kitten Merge", caption: Text("Best \(model.merge.bestScore)"),
+                      identifier: "home.mode.merge", hub: .mergeHub, resume: .mergeGame(UUID().uuidString),
+                      isNew: model.merge.gamesPlayed == 0 && model.merge.savedGame == nil),
         ]
     }
 
@@ -174,6 +177,10 @@ struct HomeView: View {
                             open(entry)
                         }
                         .accessibilityIdentifier(entry.identifier)
+                    }
+                    // Tek kalan kart yarım genişlikte kalsın
+                    if row + 1 >= entries.count {
+                        Color.clear.frame(maxWidth: .infinity)
                     }
                 }
                 .frame(height: 132)
@@ -391,6 +398,8 @@ struct ModeCard<Caption: View>: View {
                         YarnTaxiCardArt()
                     } else if style == .colony {
                         PawColonyCardArt()
+                    } else if style == .merge {
+                        KittenMergeCardArt()
                     } else if LoopingCatAnimation.isAvailable(style.animation) {
                         LoopingCatView(name: style.animation)
                     } else {

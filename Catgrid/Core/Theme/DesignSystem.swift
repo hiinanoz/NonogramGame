@@ -12,6 +12,7 @@ enum ModeStyle: CaseIterable {
     case block
     case taxi
     case colony
+    case merge
 
     /// Kayıt için sabit ad.
     var key: String { String(describing: self) }
@@ -35,6 +36,8 @@ enum ModeStyle: CaseIterable {
         case (.taxi, true): Color(hex: "#F5BD7C")
         case (.colony, false): Color(hex: "#4E9A4A")
         case (.colony, true): Color(hex: "#9ED69A")
+        case (.merge, false): Color(hex: "#D9577F")
+        case (.merge, true): Color(hex: "#F59BB8")
         }
     }
 
@@ -61,6 +64,8 @@ enum ModeStyle: CaseIterable {
         case (.taxi, true): [Color(hex: "#40342A"), Color(hex: "#332920")]
         case (.colony, false): [Color(hex: "#E8F6DF"), Color(hex: "#CDEABF")]
         case (.colony, true): [Color(hex: "#2B3D28"), Color(hex: "#21301F")]
+        case (.merge, false): [Color(hex: "#FFF0E6"), Color(hex: "#FAD9CF")]
+        case (.merge, true): [Color(hex: "#40303A"), Color(hex: "#33252E")]
         }
     }
 
@@ -75,6 +80,7 @@ enum ModeStyle: CaseIterable {
         case (.block, false): Color(hex: "#3F3394")
         case (.taxi, false): Color(hex: "#8A4A12")
         case (.colony, false): Color(hex: "#2F6B2B")
+        case (.merge, false): Color(hex: "#9A2F55")
         case (_, true): theme.textPrimary
         }
     }
@@ -89,6 +95,7 @@ enum ModeStyle: CaseIterable {
         case .block: "square.grid.3x3.square"
         case .taxi: "car.fill"
         case .colony: "house.fill"
+        case .merge: "plus.square.on.square"
         }
     }
 
@@ -104,6 +111,7 @@ enum ModeStyle: CaseIterable {
         // Kodla çizilen araba ve yumaklar (bkz. ModeCard)
         case .taxi: ""
         case .colony: ""
+        case .merge: ""
         }
     }
 
@@ -118,6 +126,7 @@ enum ModeStyle: CaseIterable {
         case .block: "mode-block"
         case .taxi: "mode-taxi"
         case .colony: "mode-colony"
+        case .merge: "mode-merge"
         }
     }
 }

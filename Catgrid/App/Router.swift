@@ -34,6 +34,9 @@ enum Route: Hashable {
     /// Pati Kolonisi (yün yollarıyla evleri kazanma) modu.
     case colonyHub
     case colonyGame(level: Int)
+    /// Yavru Birleştir (2048 tarzı birleştirme) modu; her açılışta yeni kimlik.
+    case mergeHub
+    case mergeGame(String)
 }
 
 /// Uygulama içi gezinme yığını. Ekranlar doğrudan `NavigationLink` yerine bunu kullanır

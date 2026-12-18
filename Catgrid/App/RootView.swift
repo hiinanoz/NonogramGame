@@ -47,6 +47,9 @@ struct RootView: View {
                     case .taxiGame(let level): YarnTaxiGameScreen(levelNumber: level, saved: model.taxi.savedGame(for: level)).id(level)
                     case .colonyHub: PawColonyHubView()
                     case .colonyGame(let level): PawColonyGameScreen(levelNumber: level, saved: model.colony.savedGame(for: level)).id(level)
+                    case .mergeHub: KittenMergeHubView()
+                    case .mergeGame(let token):
+                        KittenMergeGameScreen(saved: model.merge.savedGame, best: model.merge.bestScore).id(token)
                     }
                 }
         }

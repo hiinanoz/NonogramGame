@@ -35,6 +35,10 @@ enum SoundEffect: String, CaseIterable {
     // Yumak Taksi: yumak arabaya binince yaylı "pop", dolan araba yola çıkarken korna
     case taxiBoard = "taxi_board"
     case taxiHorn = "taxi_horn"
+    // Yavru Birleştir: birleşme "pop"u (basamakla tizleşir), kayma, yeni kedi
+    case mergePop = "merge_pop"
+    case mergeSlide = "merge_slide"
+    case mergeNewCat = "merge_newcat"
 }
 
 /// Bir müzik parçası. `gain`: parçalar arası ses farkını dengeler (ses ayarıyla çarpılır).
@@ -211,13 +215,15 @@ final class AudioManager {
 
     // MARK: - Efektler
 
-    func play(_ effect: SoundEffect) {
+    /// `rate`: çalma hızı (1 normal; 2'ye kadar daha tiz ve kısa).
+    func play(_ effect: SoundEffect, rate: Float = 1) {
         guard effectsEnabled, effectsVolume > 0 else { return }
         let now = Date()
         if let last = lastPlayed[effect], now.timeIntervalSince(last) < Self.minimumEffectInterval { return }
         lastPlayed[effect] = now
         guard let player = effectPlayers[effect]?.first(where: { !$0.isPlaying }) ?? effectPlayers[effect]?.first else { return }
         player.volume = Float(effectsVolume)
+        player.rate = min(max(rate, 0.5), 2)
         player.currentTime = 0
         player.play()
     }
@@ -225,6 +231,8 @@ final class AudioManager {
     private func makePlayer(_ name: String, extension ext: String) -> AVAudioPlayer? {
         guard let url = bundle.url(forResource: name, withExtension: ext) else { return nil }
         let player = try? AVAudioPlayer(contentsOf: url)
+        // Hız (perde) değişebilsin; hazırlıktan önce açılmalı
+        player?.enableRate = true
         player?.prepareToPlay()
         return player
     }

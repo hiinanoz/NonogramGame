@@ -22,6 +22,8 @@ final class AppModel {
     let taxi: YarnTaxiModel
     /// Pati Kolonisi.
     let colony: PawColonyModel
+    /// Yavru Birleştir.
+    let merge: KittenMergeModel
     /// Testlerde "bugün" sabitlenebilsin diye.
     private let now: () -> Date
 
@@ -36,6 +38,7 @@ final class AppModel {
         blocks: CatBlockModel? = nil,
         taxi: YarnTaxiModel? = nil,
         colony: PawColonyModel? = nil,
+        merge: KittenMergeModel? = nil,
         now: @escaping () -> Date = { Date() }
     ) {
         self.catalog = catalog
@@ -49,6 +52,7 @@ final class AppModel {
         self.blocks = blocks ?? .inMemory()
         self.taxi = taxi ?? .inMemory()
         self.colony = colony ?? .inMemory()
+        self.merge = merge ?? .inMemory()
         self.now = now
         // 1.0'dan gelen oyuncunun hak ettiği rozetler sessizce verilir
         self.badges.update(with: badgeProgress)
@@ -71,7 +75,7 @@ final class AppModel {
                 catalog: catalog, progress: ProgressStore.live(), daily: loadDaily(), badges: BadgeStore(defaults: .standard),
                 cats: cats, crush: CrushModel(defaults: .standard), birds: BirdSortModel(defaults: .standard),
                 blocks: CatBlockModel(defaults: .standard), taxi: YarnTaxiModel(defaults: .standard),
-                colony: PawColonyModel(defaults: .standard)
+                colony: PawColonyModel(defaults: .standard), merge: KittenMergeModel(defaults: .standard)
             )
         } catch {
             // Paketlenmiş içerik hatalıysa: testler (ContentValidationTests) bunu yayından önce yakalar
@@ -198,6 +202,7 @@ final class AppModel {
             .blockBest: blocks.bestScore,
             .taxiLevels: taxi.completedCount,
             .colonyLevels: colony.completedCount,
+            .mergeBest: merge.bestScore,
         ])
     }
 
@@ -285,7 +290,11 @@ final class AppModel {
             colonyThreeStarLevels: colony.progress.stars.values.filter { $0 >= 3 }.count,
             colonyStars: colony.totalStars,
             colonyPerfectRegions: colonyPerfectRegions,
-            colonyBossThreeStars: colonyBossStars.values.filter { $0 >= 3 }.count
+            colonyBossThreeStars: colonyBossStars.values.filter { $0 >= 3 }.count,
+            mergeBestScore: merge.bestScore,
+            mergeHighestLevel: merge.highestLevel,
+            mergeGames: merge.gamesPlayed,
+            mergeBestCombo: merge.bestCombo
         )
     }
 
@@ -406,6 +415,7 @@ final class AppModel {
         blocks.reset()
         taxi.reset()
         colony.reset()
+        merge.reset()
         isTutorialSkipped = false
         UserDefaults.standard.removeObject(forKey: Self.tutorialSkippedKey)
     }

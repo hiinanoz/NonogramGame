@@ -7,6 +7,7 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
     case cats
     case taxi
     case colony
+    case merge
 
     var id: String { rawValue }
 
@@ -17,6 +18,7 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
         case .cats: "Cat Puzzle"
         case .taxi: "Yarn Taxi"
         case .colony: "Paw Colony"
+        case .merge: "Kitten Merge"
         }
     }
 
@@ -28,6 +30,7 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
         case .cats: "Cat Puzzle"
         case .taxi: "Yarn Taxi"
         case .colony: "Paw Colony"
+        case .merge: "Kitten Merge"
         }
     }
 }
@@ -151,6 +154,27 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
     case colonyStars50
     case colonyStars150
     case colonyStars250
+    // MARK: Yavru Birleştir
+    case mergeSiamese
+    case mergeBritish
+    case mergeScottish
+    case mergeRussian
+    case mergePersian
+    case mergeRagdoll
+    case mergeBengal
+    case mergeNorwegian
+    case mergeMaineCoon
+    case mergeAngora
+    case mergeVan
+    case mergeScore1k
+    case mergeScore5k
+    case mergeScore10k
+    case mergeScore25k
+    case mergeScore50k
+    case mergeGames10
+    case mergeGames50
+    case mergeGames100
+    case mergeTriple
 
     var id: String { rawValue }
 
@@ -173,6 +197,10 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
              .colonyThreeStars50, .colonyBossThreeStars, .colonyPerfectRegion, .colonyStars50, .colonyStars150,
              .colonyStars250:
             .colony
+        case .mergeSiamese, .mergeBritish, .mergeScottish, .mergeRussian, .mergePersian, .mergeRagdoll, .mergeBengal,
+             .mergeNorwegian, .mergeMaineCoon, .mergeAngora, .mergeVan, .mergeScore1k, .mergeScore5k, .mergeScore10k,
+             .mergeScore25k, .mergeScore50k, .mergeGames10, .mergeGames50, .mergeGames100, .mergeTriple:
+            .merge
         default:
             .cats
         }
@@ -292,6 +320,26 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .colonyStars250: "moon.stars.fill"
         case .colonyPerfectRegion: "trophy.fill"
         case .colonyBossThreeStars: "hare.fill"
+        case .mergeSiamese: "sparkles"
+        case .mergeBritish: "cup.and.saucer.fill"
+        case .mergeScottish: "ear.fill"
+        case .mergeRussian: "moon.fill"
+        case .mergePersian: "cloud.fill"
+        case .mergeRagdoll: "bed.double.fill"
+        case .mergeBengal: "leaf.fill"
+        case .mergeNorwegian: "tree.fill"
+        case .mergeMaineCoon: "crown.fill"
+        case .mergeAngora: "star.circle.fill"
+        case .mergeVan: "drop.fill"
+        case .mergeScore1k: "pawprint.fill"
+        case .mergeScore5k: "flame.fill"
+        case .mergeScore10k: "bolt.fill"
+        case .mergeScore25k: "trophy.fill"
+        case .mergeScore50k: "medal.fill"
+        case .mergeGames10: "gamecontroller.fill"
+        case .mergeGames50: "heart.fill"
+        case .mergeGames100: "house.fill"
+        case .mergeTriple: "square.stack.3d.up.fill"
         }
     }
 
@@ -405,6 +453,26 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .colonyStars250: "Shining Colony"
         case .colonyPerfectRegion: "Golden Region"
         case .colonyBossThreeStars: "Boss in a Flash"
+        case .mergeSiamese: "First Breed"
+        case .mergeBritish: "Tea Party"
+        case .mergeScottish: "Folded Ears"
+        case .mergeRussian: "Silver Coat"
+        case .mergePersian: "Fluff Royalty"
+        case .mergeRagdoll: "Floppy Friend"
+        case .mergeBengal: "Little Leopard"
+        case .mergeNorwegian: "Forest Walker"
+        case .mergeMaineCoon: "Gentle Giant"
+        case .mergeAngora: "Silky Star"
+        case .mergeVan: "Odd Eyes"
+        case .mergeScore1k: "Purring Start"
+        case .mergeScore5k: "Busy Paws"
+        case .mergeScore10k: "Merge Master"
+        case .mergeScore25k: "High Scorer"
+        case .mergeScore50k: "Legendary Litter"
+        case .mergeGames10: "Regular Visitor"
+        case .mergeGames50: "Devoted Friend"
+        case .mergeGames100: "Kitten Keeper"
+        case .mergeTriple: "Triple Merge"
         }
     }
 
@@ -518,6 +586,26 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .colonyStars250: "Collect 250 stars in Paw Colony."
         case .colonyPerfectRegion: "Get 3 stars on every level of a Paw Colony region."
         case .colonyBossThreeStars: "Get 3 stars against a mouse boss."
+        case .mergeSiamese: "Merge your way to a Siamese in Kitten Merge."
+        case .mergeBritish: "Merge your way to a British Shorthair in Kitten Merge."
+        case .mergeScottish: "Merge your way to a Scottish Fold in Kitten Merge."
+        case .mergeRussian: "Merge your way to a Russian Blue in Kitten Merge."
+        case .mergePersian: "Merge your way to a Persian in Kitten Merge."
+        case .mergeRagdoll: "Merge your way to a Ragdoll in Kitten Merge."
+        case .mergeBengal: "Merge your way to a Bengal in Kitten Merge."
+        case .mergeNorwegian: "Merge your way to a Norwegian Forest cat in Kitten Merge."
+        case .mergeMaineCoon: "Reach the Maine Coon (2048) in Kitten Merge."
+        case .mergeAngora: "Merge your way to a Turkish Angora in Kitten Merge."
+        case .mergeVan: "Merge your way to a Turkish Van in Kitten Merge."
+        case .mergeScore1k: "Score 1,000 points in one Kitten Merge game."
+        case .mergeScore5k: "Score 5,000 points in one Kitten Merge game."
+        case .mergeScore10k: "Score 10,000 points in one Kitten Merge game."
+        case .mergeScore25k: "Score 25,000 points in one Kitten Merge game."
+        case .mergeScore50k: "Score 50,000 points in one Kitten Merge game."
+        case .mergeGames10: "Play 10 Kitten Merge games."
+        case .mergeGames50: "Play 50 Kitten Merge games."
+        case .mergeGames100: "Play 100 Kitten Merge games."
+        case .mergeTriple: "Make 3 merges with a single swipe."
         }
     }
 
@@ -631,6 +719,26 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .colonyStars250: progress.colonyStars >= 250
         case .colonyPerfectRegion: progress.colonyPerfectRegions >= 1
         case .colonyBossThreeStars: progress.colonyBossThreeStars >= 1
+        case .mergeSiamese: progress.mergeHighestLevel >= 2
+        case .mergeBritish: progress.mergeHighestLevel >= 3
+        case .mergeScottish: progress.mergeHighestLevel >= 4
+        case .mergeRussian: progress.mergeHighestLevel >= 5
+        case .mergePersian: progress.mergeHighestLevel >= 6
+        case .mergeRagdoll: progress.mergeHighestLevel >= 7
+        case .mergeBengal: progress.mergeHighestLevel >= 8
+        case .mergeNorwegian: progress.mergeHighestLevel >= 9
+        case .mergeMaineCoon: progress.mergeHighestLevel >= 10
+        case .mergeAngora: progress.mergeHighestLevel >= 11
+        case .mergeVan: progress.mergeHighestLevel >= 12
+        case .mergeScore1k: progress.mergeBestScore >= 1_000
+        case .mergeScore5k: progress.mergeBestScore >= 5_000
+        case .mergeScore10k: progress.mergeBestScore >= 10_000
+        case .mergeScore25k: progress.mergeBestScore >= 25_000
+        case .mergeScore50k: progress.mergeBestScore >= 50_000
+        case .mergeGames10: progress.mergeGames >= 10
+        case .mergeGames50: progress.mergeGames >= 50
+        case .mergeGames100: progress.mergeGames >= 100
+        case .mergeTriple: progress.mergeBestCombo >= 3
         }
     }
 }
@@ -689,6 +797,13 @@ struct BadgeProgress: Equatable {
     var colonyPerfectRegions = 0
     /// 3 yıldızla yenilen fare liderleri.
     var colonyBossThreeStars = 0
+    // Yavru Birleştir
+    var mergeBestScore = 0
+    /// Ulaşılan en yüksek basamak (2: Siyam … 10: Maine Coon).
+    var mergeHighestLevel = 0
+    var mergeGames = 0
+    /// Tek kaydırmadaki en çok birleşme.
+    var mergeBestCombo = 0
 }
 
 /// Kazanılan rozetler (kazanma tarihiyle) ve art arda hatasız çözüm sayısı. Rozetler bir kez
