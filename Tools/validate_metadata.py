@@ -29,6 +29,10 @@ for locale in LOCALES:
     for field in URLS:
         if not (folder / f"{field}.txt").read_text().strip().startswith("https://"):
             errors.append(f"{locale}/{field}.txt geçersiz")
+# İnceleme notu (App Review'a; tek dil)
+notes = (ROOT / "review_information/notes.txt").read_text().strip()
+if len(notes) > 4000:
+    errors.append(f"review_information/notes.txt {len(notes)} karakter (sınır 4000)")
 for error in errors:
     print(f"✗ {error}")
 print(f"{len(LOCALES)} dil, {len(errors)} hata")
