@@ -32481,48 +32481,48 @@
         }
       }
     },
-    "Bigger houses can open more paths (the dots under a house).": {
+    "Bigger houses open more paths (the dots under a house) and send cats faster.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Büyük evler daha çok yol açabilir (evin altındaki noktalar)."
+            "value": "Büyük evler daha çok yol açar (evin altındaki noktalar) ve kedileri daha hızlı gönderir."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "大きな家ほど道をたくさん出せるよ（家の下の点）。"
+            "value": "大きな家ほど道をたくさん出せて（家の下の点）、ネコを速く送れるよ。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Größere Häuser können mehr Wege öffnen (Punkte unter dem Haus)."
+            "value": "Größere Häuser öffnen mehr Wege (Punkte unter dem Haus) und schicken Katzen schneller."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les grandes maisons ouvrent plus de chemins (les points sous la maison)."
+            "value": "Les grandes maisons ouvrent plus de chemins (les points sous la maison) et envoient les chats plus vite."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las casas grandes abren más caminos (los puntos bajo la casa)."
+            "value": "Las casas grandes abren más caminos (los puntos bajo la casa) y envían gatos más rápido."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Casas maiores abrem mais caminhos (os pontos sob a casa)."
+            "value": "Casas maiores abrem mais caminhos (os pontos sob a casa) e mandam gatos mais rápido."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "큰 집은 길을 더 많이 낼 수 있어요(집 아래의 점)."
+            "value": "큰 집은 길을 더 많이 내고(집 아래의 점) 고양이를 더 빨리 보내요."
           }
         }
       }
@@ -33079,94 +33079,140 @@
         }
       }
     },
-    "Drag from your house to another house: a yarn path grows.": {
+    "Drag from your house to another house. Building the path costs a few cats.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Evinden başka bir eve sürükle: bir yün yolu uzar."
+            "value": "Evinden başka bir eve sürükle. Yolu kurmak birkaç kediye mal olur."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "自分の家から別の家へなぞると、毛糸の道がのびるよ。"
+            "value": "自分の家から別の家へなぞろう。道をつくるとネコが少し減るよ。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zieh von deinem Haus zu einem anderen: Ein Wollweg wächst."
+            "value": "Zieh von deinem Haus zu einem anderen. Der Weg kostet ein paar Katzen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Glisse de ta maison vers une autre : un chemin de laine pousse."
+            "value": "Glisse de ta maison vers une autre. Construire le chemin coûte quelques chats."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arrastra desde tu casa a otra: crece un camino de lana."
+            "value": "Arrastra desde tu casa a otra. Construir el camino cuesta algunos gatos."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arraste da sua casa até outra: um caminho de lã cresce."
+            "value": "Arraste da sua casa até outra. Construir o caminho custa alguns gatos."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "내 집에서 다른 집으로 끌면 털실 길이 자라요."
+            "value": "내 집에서 다른 집으로 끌어요. 길을 만들 때 고양이가 조금 들어요."
           }
         }
       }
     },
-    "Cats flow along the path. When the number drops below zero, the house is yours!": {
+    "Your house stops growing and sends its new cats down the path. When the target drops below zero, it's yours!": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kediler yol boyunca akar. Sayı sıfırın altına inince ev senin olur!"
+            "value": "Evin büyümeyi bırakır, yeni kedilerini yola gönderir. Hedefin sayısı sıfırın altına inince ev senin!"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "猫たちが道を流れていくよ。数が0より下がったら、その家はあなたのもの！"
+            "value": "家は増えるのをやめて、新しいネコを道へ送り出すよ。相手の数が0を下回ったら、その家はキミのもの！"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katzen laufen über den Weg. Fällt die Zahl unter null, gehört dir das Haus!"
+            "value": "Dein Haus hört auf zu wachsen und schickt seine neuen Katzen über den Weg. Fällt das Ziel unter null, gehört es dir!"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les chats suivent le chemin. Quand le nombre passe sous zéro, la maison est à toi !"
+            "value": "Ta maison cesse de grandir et envoie ses nouveaux chats sur le chemin. Quand la cible passe sous zéro, elle est à toi !"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los gatos fluyen por el camino. ¡Cuando el número baja de cero, la casa es tuya!"
+            "value": "Tu casa deja de crecer y envía sus gatos nuevos por el camino. ¡Cuando el objetivo baja de cero, es tuyo!"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os gatos seguem pelo caminho. Quando o número fica abaixo de zero, a casa é sua!"
+            "value": "Sua casa para de crescer e manda os gatos novos pelo caminho. Quando o alvo fica abaixo de zero, é seu!"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "고양이들이 길을 따라 가요. 숫자가 0보다 작아지면 그 집은 내 거예요!"
+            "value": "집은 더 자라지 않고 새 고양이를 길로 보내요. 상대 숫자가 0 아래로 내려가면 그 집은 내 거예요!"
+          }
+        }
+      }
+    },
+    "When two paths meet, the bigger house pushes harder.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki yol karşılaşınca büyük ev daha güçlü iter."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2本の道がぶつかると、大きい家のほうが強く押すよ。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treffen sich zwei Wege, drückt das größere Haus stärker."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand deux chemins se rencontrent, la plus grande maison pousse plus fort."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando dos caminos se encuentran, la casa más grande empuja más fuerte."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando dois caminhos se encontram, a casa maior empurra mais forte."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 길이 만나면 더 큰 집이 더 세게 밀어요."
           }
         }
       }

@@ -303,7 +303,7 @@ struct YarnShake: GeometryEffect {
 struct YarnStationView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let game: YarnTaxiGame
-    var travelingCar: Int?
+    var travelingCars: Set<Int> = []
     var flyingSlot: Int?
     var bouncingSlot: Int?
     var bounceID = 0
@@ -340,7 +340,7 @@ struct YarnStationView: View {
                             YarnCarView(color: entry.car.color, length: min(entry.car.length, 2), seats: entry.car.seats,
                                         cell: slot * 0.62, riders: entry.riders - (flyingSlot == index ? 1 : 0))
                                 .modifier(YarnBounce(amount: bouncingSlot == index ? CGFloat(bounceID) : 0))
-                                .opacity(entry.car.id == travelingCar ? 0 : 1)
+                                .opacity(travelingCars.contains(entry.car.id) ? 0 : 1)
                                 .id(entry.car.id)
                                 .transition(.asymmetric(
                                     insertion: .identity,

@@ -83,7 +83,7 @@ struct YarnTaxiGameScreen: View {
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
                     .background(Capsule().fill(Color(hex: "#7A5A8C").opacity(0.85)))
-                YarnStationView(game: viewModel.game, travelingCar: viewModel.traveling?.car.id,
+                YarnStationView(game: viewModel.game, travelingCars: Set(viewModel.traveling.map(\.id)),
                                 flyingSlot: viewModel.flyingYarn?.slot, bouncingSlot: viewModel.bouncingSlot,
                                 bounceID: viewModel.bounceID, confetti: viewModel.confetti)
                     .frame(height: 74)
@@ -177,12 +177,12 @@ struct YarnTaxiGameScreen: View {
         if !lotFrame.isEmpty, !stationFrame.isEmpty {
             ZStack(alignment: .topLeading) {
                 Color.clear
-                if let travel = viewModel.traveling {
+                // Biniş sürerken de araba gönderilebilir: aynı anda birden fazla araba yolda olabilir
+                ForEach(viewModel.traveling) { car in
                     let cell = grid.width / CGFloat(viewModel.game.columns)
                     let stationCell = YarnStationView.carCell(in: stationFrame.size, slots: viewModel.game.station.count)
-                    YarnTravelingCar(car: travel.car, points: route(for: travel.car, to: travel.slot), cell: cell,
+                    YarnTravelingCar(car: car, points: route(for: car, to: viewModel.slot(of: car.id)), cell: cell,
                                      endScale: stationCell / max(cell, 1), duration: YarnTaxiGameViewModel.travelTime)
-                        .id(travel.car.id)
                 }
                 if let yarn = viewModel.flyingYarn {
                     YarnHoppingBall(from: CGPoint(x: queueFrame.minX + YarnQueueView.headSize / 2, y: queueFrame.midY),

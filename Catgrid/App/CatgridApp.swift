@@ -32,6 +32,9 @@ struct CatgridApp: App {
                     .zIndex(1)
                 }
             }
+            // Yazı boyutu sabit: telefonda büyük yazı açıkken oyun alanları ezilmesin
+            .dynamicTypeSize(FixedTextSize.size)
+            .background(FixedTextSize.WindowHook())
         }
     }
 }

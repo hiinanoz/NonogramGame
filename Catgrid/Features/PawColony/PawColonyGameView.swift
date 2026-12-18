@@ -100,7 +100,7 @@ struct PawColonyGameScreen: View {
         switch levelNumber {
         case 1: return viewModel.game.links.isEmpty ? "Drag from your cat house to the empty house." : "Cats walk along the yarn. Win the house!"
         case 2: return viewModel.didReinforce
-            ? "Bigger houses can open more paths (the dots under a house)."
+            ? "Bigger houses open more paths (the dots under a house) and send cats faster."
             : "Win a house, then drag from your big house to the small one to send help."
         case 3: return viewModel.didCut ? "Well done! Cutting sends the cats on the path straight ahead." : "Swipe across your path to cut it: the cats rush forward."
         case 4: return "Mice! Win their houses too. A mouse house wiggles before it attacks."
@@ -474,6 +474,7 @@ struct PawRulesOverlay: View {
                     .foregroundStyle(theme.textPrimary)
                 PawRuleScene(kind: .drag)
                 PawRuleScene(kind: .flow)
+                PawRuleScene(kind: .clash)
                 PawRuleScene(kind: .cut)
                 Button(action: onClose) {
                     Text("Got it!")
@@ -497,9 +498,10 @@ struct PawRulesOverlay: View {
 /// Kural sahnesi: solda kedi evi, sağda hedef ev.
 /// - drag: el soldan sağa sürükler, yol uzar.
 /// - flow: yolda patiler akar, hedefin sayısı azalır, ev turuncuya döner.
+/// - clash: iki karşıt yol ortada buluşur; büyük ev buluşma noktasını küçük eve doğru iter.
 /// - cut: yolun ortasından el aşağı kaydırır, yol kesilir, kalan patiler hedefe koşar.
 struct PawRuleScene: View {
-    enum Kind { case drag, flow, cut }
+    enum Kind { case drag, flow, clash, cut }
     @Environment(\.appTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let kind: Kind
@@ -510,7 +512,7 @@ struct PawRuleScene: View {
                 let t = reduceMotion ? 1.5 : context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3)
                 scene(t: t)
             }
-            .frame(height: 74)
+            .frame(height: 62)
             Text(caption)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(theme.textPrimary)
@@ -525,8 +527,9 @@ struct PawRuleScene: View {
 
     private var caption: LocalizedStringResource {
         switch kind {
-        case .drag: "Drag from your house to another house: a yarn path grows."
-        case .flow: "Cats flow along the path. When the number drops below zero, the house is yours!"
+        case .drag: "Drag from your house to another house. Building the path costs a few cats."
+        case .flow: "Your house stops growing and sends its new cats down the path. When the target drops below zero, it's yours!"
+        case .clash: "When two paths meet, the bigger house pushes harder."
         case .cut: "Swipe across your path to cut it: the cats on it rush ahead."
         }
     }
@@ -537,10 +540,12 @@ struct PawRuleScene: View {
             let right = CGPoint(x: proxy.size.width - 40, y: proxy.size.height / 2)
             let progress: Double = switch kind {
             case .drag: min(max((t - 0.3) / 1.6, 0), 1)
+            // İtişme: buluşma noktası ortadan fare evine doğru kayar
+            case .clash: 0.5 + 0.3 * min(t / 3, 1)
             case .flow, .cut: 1
             }
             let targetCount: Int = switch kind {
-            case .drag: 8
+            case .drag, .clash: 8
             case .flow: max(-3, 8 - Int(max(t - 0.4, 0) * 5))
             case .cut: t > 1.4 ? max(-2, 8 - Int((t - 1.4) * 12)) : 8
             }
@@ -553,10 +558,24 @@ struct PawRuleScene: View {
                 }
                 .stroke(PawColors.cats, style: StrokeStyle(lineWidth: 6, lineCap: .round, dash: cutDone ? [4, 6] : []))
                 .opacity(cutDone ? 0.35 : 1)
+                if kind == .clash {
+                    // Fare evinden gelen karşı yol ve buluşma noktası
+                    let meet = CGPoint(x: left.x + (right.x - left.x) * progress, y: left.y)
+                    Path { path in
+                        path.move(to: right)
+                        path.addLine(to: meet)
+                    }
+                    .stroke(PawColors.mice, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                    Image(systemName: "burst.fill")
+                        .font(.system(size: 15, weight: .heavy))
+                        .foregroundStyle(Color(hex: "#E5484D"))
+                        .background(Circle().fill(Color(hex: "#FFC93C")).frame(width: 22, height: 22))
+                        .position(meet)
+                }
                 if kind != .drag {
                     // Akan patiler
                     ForEach(0..<3, id: \.self) { i in
-                        let phase = ((t * 0.6) + Double(i) / 3).truncatingRemainder(dividingBy: 1)
+                        let phase = ((t * 0.6) + Double(i) / 3).truncatingRemainder(dividingBy: 1) * (kind == .clash ? progress : 1)
                         Image(systemName: "pawprint.fill")
                             .font(.system(size: 11))
                             .foregroundStyle(.white)
@@ -564,11 +583,13 @@ struct PawRuleScene: View {
                             .opacity(cutDone && kind == .cut ? 0 : 1)
                     }
                 }
-                PawHouseView(node: PawNode(id: 1, position: PawPoint(x: 0, y: 0), owner: .cats, count: 20), links: progress >= 1 ? 1 : 0)
+                PawHouseView(node: PawNode(id: 1, position: PawPoint(x: 0, y: 0), owner: .cats, count: kind == .clash ? 45 : 20),
+                             links: progress >= 1 || kind == .clash ? 1 : 0)
                     .scaleEffect(0.62)
                     .position(left)
-                PawHouseView(node: PawNode(id: 2, position: PawPoint(x: 0, y: 0), owner: targetCount < 0 ? .cats : .neutral,
-                                           count: Double(abs(targetCount))), links: 0)
+                PawHouseView(node: PawNode(id: 2, position: PawPoint(x: 0, y: 0),
+                                           owner: kind == .clash ? .mice : (targetCount < 0 ? .cats : .neutral),
+                                           count: Double(abs(targetCount))), links: kind == .clash ? 1 : 0)
                     .scaleEffect(0.62)
                     .position(right)
                 // El
@@ -584,7 +605,7 @@ struct PawRuleScene: View {
                         .font(.system(size: 24))
                         .foregroundStyle(Color.accentColor)
                         .position(x: (left.x + right.x) / 2 + 10, y: y + 10)
-                case .flow:
+                case .flow, .clash:
                     EmptyView()
                 }
             }

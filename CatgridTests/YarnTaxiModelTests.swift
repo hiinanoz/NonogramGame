@@ -49,4 +49,42 @@ final class YarnTaxiModelTests: XCTestCase {
         XCTAssertTrue(hinted)
         XCTAssertEqual(viewModel.stars, 2)
     }
+
+    /// Biniş sürerken durakta yer varsa ikinci araba da gönderilebilir; sonuç, iki hamlenin
+    /// sırayla oynanmasıyla aynıdır. Geri alma ilk hamlenin bitmiş hâline döner.
+    func testTapWhileBoardingMatchesSequentialPlay() async {
+        var pair: (YarnTaxiLevel, YarnCar, YarnCar)?
+        search: for number in 1...60 {
+            let level = YarnTaxiCatalog.level(number)
+            let start = YarnTaxiCatalog.game(for: level)
+            guard start.freeSlots >= 2 else { continue }
+            for first in start.exitableCars {
+                var afterFirst = start
+                afterFirst.tap(carID: first.id)
+                guard afterFirst.status == .playing, afterFirst.freeSlots >= 1 else { continue }
+                if let second = afterFirst.exitableCars.first {
+                    pair = (level, first, second)
+                    break search
+                }
+            }
+        }
+        guard let (level, first, second) = pair else { return XCTFail("Uygun bölüm bulunamadı") }
+
+        var expectedFirst = YarnTaxiCatalog.game(for: level)
+        expectedFirst.tap(carID: first.id)
+        var expected = expectedFirst
+        expected.tap(carID: second.id)
+
+        let viewModel = YarnTaxiGameViewModel(level: level)
+        viewModel.tap(first)
+        XCTAssertTrue(viewModel.isAnimating)
+        // İlk araba henüz yoldayken ikincisi gönderilir
+        viewModel.tap(second)
+        XCTAssertEqual(viewModel.traveling.count, 2)
+        while viewModel.isAnimating { try? await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertEqual(viewModel.game, expected)
+
+        viewModel.undo()
+        XCTAssertEqual(viewModel.game, expectedFirst)
+    }
 }

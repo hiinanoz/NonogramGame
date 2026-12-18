@@ -4,10 +4,15 @@ import Foundation
 ///
 /// - Kendi evinden başka bir eve yün yolu uzatılır. Yol uzarken uzunluğu kadar kedi harcanır
 ///   (yolda yürürler); yol karşı eve ulaşınca kediler akmaya başlar.
+/// - Akış evi boşaltmaz: bağlı yolu olan ev büyümeyi bırakır, yeni doğan kedileri yola gönderir
+///   (Tentacle Wars gibi). Sayısı sabit kalır; akış hızı evin büyüklüğüne göre (15 kediden az
+///   saniyede 1, 40'tan az 1,5, fazlası 2) ve yollar arasında paylaşılır.
 /// - Kendi evine giden akış onu güçlendirir; sahipsiz ya da fare evine giden akış sayısını
 ///   azaltır, sıfırın altına inen ev akışı gönderenin olur.
-/// - İki karşıt yol aynı iki ev arasında karşılaşırsa ortada çarpışır: akışlar birbirini yer.
-/// - Yolu kesmek: kesilen noktadan sonrası karşı eve (saldırı ya da destek), öncesi geri döner.
+/// - İki karşıt yol aynı iki ev arasında karşılaşırsa ortada itişir: güçlü akış buluşma noktasını
+///   zayıf tarafın evine doğru iter; noktayı eve dayayan yol karşı yolu yutar ve evi vurur.
+/// - Yolu kesmek: kesilen noktadan sonrası karşı eve (saldırı ya da destek; itişmedeyse önce
+///   karşı yolu geri iter), öncesi geri döner.
 /// - Evler zamanla kendiliğinden büyür (sahipsizler büyümez). Büyük ev aynı anda daha çok yol
 ///   açabilir: 15 kediden az 1, 40'tan az 2, fazlası 3 yol.
 /// - Bütün fare evleri kazanılınca (rakipsiz bölümde bütün evler bizim olunca) bölüm biter;
@@ -54,6 +59,9 @@ public struct PawNode: Hashable, Codable, Sendable, Identifiable {
 
     /// Aynı anda açılabilecek yol sayısı.
     public var maxLinks: Int { count >= 40 ? 3 : (count >= 15 ? 2 : 1) }
+
+    /// Bağlı yollara saniyede gönderilen kedi (bütün yolların toplamı; büyüklüğe göre).
+    public var pump: Double { PawColonyGame.pump(count) }
 }
 
 public struct PawLink: Hashable, Codable, Sendable, Identifiable {
@@ -86,8 +94,10 @@ public struct PawColonyGame: Codable, Sendable, Equatable {
     public static let costPerLength = 9.0
     public static let extendSpeed = 0.45
     public static let retractSpeed = 0.9
-    /// Bağlı yol başına saniyede akan kedi.
-    public static let flowRate = 2.5
+    /// Evin bağlı yollarına saniyede gönderdiği toplam kedi (büyüklüğe göre üç kademe).
+    public static func pump(_ count: Double) -> Double { count >= 40 ? 2 : (count >= 15 ? 1.5 : 1) }
+    /// İtişmede akış farkının (kedi/sn) buluşma noktasını itme hızı (harita genişliği/sn).
+    public static let pushSpeed = 0.06
     /// Saniyede büyüme (evin büyüklüğüne göre artar).
     public static func growth(_ count: Double) -> Double { 0.35 + min(count, 60) / 100 }
 
@@ -165,7 +175,9 @@ public struct PawColonyGame: Codable, Sendable, Equatable {
         let cost = a.position.distance(to: b.position) * Self.costPerLength
         guard a.count > cost + 1 else { return .cannot }
         if b.owner == a.owner { return .reinforce }
-        return a.count - cost > b.count ? .easily : .slowly
+        // Ev yaklaşık 8 saniyede düşüyorsa kolay (akış evin bütün gücüyle bu yola giderse)
+        let rate = Self.pump(a.count - cost) / Double(outgoing(from: from).count + 1)
+        return b.count <= rate * 8 ? .easily : .slowly
     }
 
     public func canLink(from: Int, to: Int, owner: PawOwner = .cats) -> Bool {
@@ -179,6 +191,10 @@ public struct PawColonyGame: Codable, Sendable, Equatable {
         guard canLink(from: from, to: to, owner: owner), let a = node(from), let b = node(to) else { return false }
         // Aynı yolda geri çekilen eski yol varsa kaldırılır (yeniden uzatılır)
         links.removeAll { $0.from == from && $0.to == to }
+        // İki kendi evi birbirini besleyemez: ters yöndeki kendi yolumuz geri çekilir
+        for i in links.indices where links[i].from == to && links[i].to == from && links[i].owner == owner {
+            links[i].state = .retracting
+        }
         links.append(PawLink(id: nextLinkID, from: from, to: to, owner: owner, state: .extending, reach: 0,
                              length: a.position.distance(to: b.position)))
         nextLinkID += 1
@@ -191,7 +207,14 @@ public struct PawColonyGame: Codable, Sendable, Equatable {
         let link = links[index]
         let units = link.reach * Self.costPerLength
         if link.state == .connected {
-            let forward = units * (1 - min(max(fraction, 0), 1))
+            var forward = units * (1 - min(max(fraction, 0), 1))
+            // İtişmedeyse kesilen parça önce karşı yolu geri iter, artanı eve ulaşır
+            if let opposing = links.firstIndex(where: { $0.from == link.to && $0.to == link.from && $0.owner != link.owner && $0.state != .retracting }) {
+                let push = min(forward / Self.costPerLength, links[opposing].reach)
+                links[opposing].reach -= push
+                forward -= push * Self.costPerLength
+                if links[opposing].reach <= 1e-9 { links[opposing].state = .retracting }
+            }
             deliver(forward, from: link.owner, to: link.to)
             links[index].reach = link.reach * fraction
         }
@@ -229,24 +252,48 @@ public struct PawColonyGame: Codable, Sendable, Equatable {
         }
     }
 
+    /// Bağlı bir yolun saniyedeki akışı (ekranda patilerin hızı için de kullanılır).
+    public func flow(of link: PawLink) -> Double {
+        guard link.state == .connected, let source = node(link.from), source.owner == link.owner else { return 0 }
+        let connected = links.filter { $0.from == link.from && $0.state == .connected && $0.owner == source.owner }.count
+        return source.pump * ownerFactor(source.owner) / Double(max(connected, 1))
+    }
+
+    /// İki karşıt yol itişiyor mu (buluşma noktası iki ev arasında)?
+    public func isClashing(_ link: PawLink) -> Bool {
+        link.state != .retracting && opposingIndex(of: link) != nil
+    }
+
+    /// Fareler kolay bölümlerde daha yavaş büyür ve daha yavaş akar.
+    private func ownerFactor(_ owner: PawOwner) -> Double {
+        owner == .mice ? 0.5 + 0.55 * miceLevel : 1
+    }
+
+    private func opposingIndex(of link: PawLink) -> Int? {
+        links.firstIndex { $0.from == link.to && $0.to == link.from && $0.owner != link.owner && $0.state != .retracting }
+    }
+
     private mutating func step(_ dt: Double) {
         time += dt
+        // Akışlar bu adımın başındaki duruma göre: bağlı yolu olan ev büyümez, büyümesini yollara verir
+        var flows: [Int: Double] = [:]
+        for link in links where link.state == .connected { flows[link.id] = flow(of: link) }
+        let sending = Set(links.filter { $0.state == .connected }.map(\.from))
         // Büyüme
-        for i in nodes.indices where nodes[i].owner != .neutral {
-            // Fareler kolay bölümlerde daha yavaş büyür
-            let factor = nodes[i].owner == .mice ? 0.5 + 0.55 * miceLevel : 1
-            nodes[i].count = min(nodes[i].capacity, nodes[i].count + Self.growth(nodes[i].count) * factor * dt)
+        for i in nodes.indices where nodes[i].owner != .neutral && !sending.contains(nodes[i].id) {
+            nodes[i].count = min(nodes[i].capacity, nodes[i].count + Self.growth(nodes[i].count) * ownerFactor(nodes[i].owner) * dt)
         }
         // Yollar
         var removed: Set<Int> = []
+        var pushed: Set<Int> = []
         for i in links.indices {
             let link = links[i]
             guard let sourceIndex = nodes.firstIndex(where: { $0.id == link.from }) else { removed.insert(link.id); continue }
             switch link.state {
             case .extending:
-                let opposing = links.contains { $0.from == link.to && $0.to == link.from && $0.owner != link.owner && $0.state != .retracting }
-                let limit = opposing ? link.length / 2 : link.length
-                let wanted = min(Self.extendSpeed * dt, limit - link.reach)
+                // Karşıt yol varsa onun ucunda durulur (buluşma noktası)
+                let limit = opposingIndex(of: link).map { link.length - links[$0].reach } ?? link.length
+                let wanted = max(0, min(Self.extendSpeed * dt, limit - link.reach))
                 let cost = wanted * Self.costPerLength
                 if nodes[sourceIndex].count >= cost {
                     nodes[sourceIndex].count -= cost
@@ -257,13 +304,29 @@ public struct PawColonyGame: Codable, Sendable, Equatable {
                     links[i].state = .retracting
                 }
             case .connected:
-                let opposing = links.firstIndex { $0.from == link.to && $0.to == link.from && $0.owner != link.owner && $0.state == .connected }
-                let amount = min(Self.flowRate * dt, nodes[sourceIndex].count)
-                nodes[sourceIndex].count -= amount
-                if opposing == nil {
-                    deliver(amount, from: link.owner, to: link.to)
+                let rate = flows[link.id] ?? 0
+                if let opposing = opposingIndex(of: link) {
+                    // İtişme: her çift bir kez; güçlü akış buluşma noktasını iter
+                    guard !pushed.contains(link.id), links[opposing].state == .connected else { continue }
+                    pushed.insert(link.id)
+                    pushed.insert(links[opposing].id)
+                    let shift = (rate - (flows[links[opposing].id] ?? 0)) * Self.pushSpeed * dt
+                    let moved = min(max(shift, -links[i].reach), links[opposing].reach)
+                    links[i].reach += moved
+                    links[opposing].reach -= moved
+                    if links[opposing].reach <= 1e-9 {
+                        // Karşı yol yutuldu: bu yol eve ulaştı
+                        links[opposing].reach = 0
+                        links[opposing].state = .retracting
+                        links[i].reach = link.length
+                    } else if links[i].reach <= 1e-9 {
+                        links[i].reach = 0
+                        links[i].state = .retracting
+                        links[opposing].reach = links[opposing].length
+                    }
+                } else {
+                    deliver(rate * dt, from: link.owner, to: link.to)
                 }
-                // Karşıt yolla çarpışmada iki akış ortada birbirini yer (kimse kazanmaz)
             case .retracting:
                 let back = min(Self.retractSpeed * dt, link.reach)
                 links[i].reach -= back
@@ -274,10 +337,9 @@ public struct PawColonyGame: Codable, Sendable, Equatable {
             }
         }
         links.removeAll { removed.contains($0.id) }
-        // Yarıya kadar uzamış ama karşıtı geri çekilmiş yollar tekrar uzasın
+        // Buluşma noktasında duran ama karşıtı geri çekilmiş yollar tekrar uzasın
         for i in links.indices where links[i].state == .connected && links[i].reach < links[i].length - 1e-9 {
-            let opposing = links.contains { $0.from == links[i].to && $0.to == links[i].from && $0.owner != links[i].owner && $0.state != .retracting }
-            if !opposing { links[i].state = .extending }
+            if opposingIndex(of: links[i]) == nil { links[i].state = .extending }
         }
         if miceLevel > 0 {
             // Uyarı süresi dolan fare yolları açılır

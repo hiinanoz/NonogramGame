@@ -88,16 +88,63 @@ final class PawColonyTests: XCTestCase {
         XCTAssertEqual(PawNode(id: 1, position: PawPoint(x: 0, y: 0), owner: .cats, count: 45).maxLinks, 3)
     }
 
-    func testOpposingLinksClashInTheMiddle() {
+    func testStrongerFlowPushesTheMeetingPoint() {
+        // Fareler rakipsiz ayarda yarı hızla akar: kediler buluşma noktasını fare evine doğru iter
         let cat = PawNode(id: 1, position: PawPoint(x: 0.5, y: 0.9), owner: .cats, count: 50)
-        let mouse = PawNode(id: 2, position: PawPoint(x: 0.5, y: 0.1), owner: .mice, count: 50)
+        let mouse = PawNode(id: 2, position: PawPoint(x: 0.5, y: 0.1), owner: .mice, count: 30)
         var game = PawColonyGame(nodes: [cat, mouse], miceLevel: 0)
         game.link(from: 1, to: 2)
         game.link(from: 2, to: 1, owner: .mice)
+        game.advance(3)
+        let catLink = game.links.first { $0.owner == .cats }!
+        let mouseLink = game.links.first { $0.owner == .mice }!
+        XCTAssertEqual(catLink.state, .connected)
+        XCTAssertTrue(game.isClashing(catLink))
+        XCTAssertEqual(catLink.reach + mouseLink.reach, catLink.length, accuracy: 0.01, "uçlar buluşur")
+        game.advance(6)
+        let pushed = game.links.first { $0.owner == .cats }!
+        XCTAssertGreaterThan(pushed.reach, catLink.reach, "güçlü akış iter")
+        game.advance(40)
+        XCTAssertEqual(game.node(2)?.owner, .cats, "itilen yol yutulur, ev düşer")
+    }
+
+    func testSendingDoesNotDrainTheHouse() {
+        let cat = PawNode(id: 1, position: PawPoint(x: 0.5, y: 0.9), owner: .cats, count: 30)
+        let house = PawNode(id: 2, position: PawPoint(x: 0.5, y: 0.6), owner: .neutral, count: 60, capacity: 100)
+        var game = PawColonyGame(nodes: [cat, house], miceLevel: 0)
+        game.link(from: 1, to: 2)
+        game.advance(2)
+        XCTAssertEqual(game.links.first?.state, .connected)
+        let sender = game.node(1)!.count
+        let target = game.node(2)!.count
         game.advance(4)
-        XCTAssertTrue(game.links.allSatisfy { abs($0.reach - $0.length / 2) < 0.01 })
-        XCTAssertEqual(game.node(1)?.owner, .cats)
-        XCTAssertEqual(game.node(2)?.owner, .mice)
+        XCTAssertEqual(game.node(1)!.count, sender, accuracy: 0.001, "gönderen ev sabit kalır")
+        XCTAssertEqual(game.node(2)!.count, target - 4 * 1.5, accuracy: 0.05, "hedef evin büyüklüğüne göre düşer")
+        XCTAssertEqual(game.flow(of: game.links[0]), 1.5, accuracy: 0.001)
+    }
+
+    func testOwnHousesCannotFeedEachOther() {
+        let a = PawNode(id: 1, position: PawPoint(x: 0.3, y: 0.8), owner: .cats, count: 40)
+        let b = PawNode(id: 2, position: PawPoint(x: 0.7, y: 0.8), owner: .cats, count: 40)
+        let mouse = PawNode(id: 3, position: PawPoint(x: 0.5, y: 0.1), owner: .mice, count: 10)
+        var game = PawColonyGame(nodes: [a, b, mouse], miceLevel: 0)
+        XCTAssertEqual(game.outlook(from: 1, to: 2), .reinforce)
+        game.link(from: 1, to: 2)
+        game.advance(2)
+        game.link(from: 2, to: 1)
+        XCTAssertEqual(game.links.first { $0.from == 1 }?.state, .retracting)
+    }
+
+    func testCutDuringClashPushesTheOtherPathBack() {
+        let cat = PawNode(id: 1, position: PawPoint(x: 0.5, y: 0.9), owner: .cats, count: 60)
+        let mouse = PawNode(id: 2, position: PawPoint(x: 0.5, y: 0.1), owner: .mice, count: 60)
+        var game = PawColonyGame(nodes: [cat, mouse], miceLevel: 0)
+        game.link(from: 1, to: 2)
+        game.link(from: 2, to: 1, owner: .mice)
+        game.advance(2.5)
+        let before = game.links.first { $0.owner == .mice }!.reach
+        game.cut(linkID: game.links.first { $0.owner == .cats }!.id, at: 0)
+        XCTAssertLessThan(game.links.first { $0.owner == .mice }!.reach, before)
     }
 
     func testLevelsAreWellFormedAndDeterministic() throws {

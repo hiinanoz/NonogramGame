@@ -18,12 +18,15 @@ final class YarnTaxiGameViewModel {
     /// Önü kapalı olduğu için sallanan araba.
     private(set) var shakingCar: Int?
     private(set) var shakeID = 0
-    /// Araba durağa gidiyor ya da yumaklar biniyor: bu sırada yeni dokunuş beklenir.
+    /// Araba durağa gidiyor ya da yumaklar biniyor. Bu sırada durakta yer varsa yeni araba
+    /// yine gönderilebilir; geri alma, ipucu ve ek yer biniş bitince açılır.
     private(set) var isAnimating = false
     /// Sıradan durağa uçan yumak (sıra içindeki yeri, rengi, hedef durak yeri).
     private(set) var flyingYarn: (index: Int, color: Int, slot: Int)?
-    /// Otoparktan durağa yoldan giden araba (ekranda ayrı çizilir; durakta varınca belirir).
-    private(set) var traveling: (car: YarnCar, slot: Int)?
+    /// Otoparktan durağa yoldan giden arabalar (ekranda ayrı çizilir; durakta varınca belirir).
+    private(set) var traveling: [YarnCar] = []
+    /// Yoldaki arabaların durağa varış anları: yumak, arabası varmadan ona binmez.
+    private var arrivals: [Int: Date] = [:]
     /// Önü kapalı arabayı engelleyen araba (kısa süre kırmızı yanar).
     private(set) var blockerCar: Int?
     /// Dolan arabanın ayrıldığı yerde konfeti.
@@ -65,8 +68,13 @@ final class YarnTaxiGameViewModel {
         guideCar = level.number == 1 && game.status == .playing ? YarnTaxiSolver.hint(game) : nil
     }
 
+    /// Durak yerinin güncel sırası (ayrılan arabalarla yerler kayar).
+    func slot(of carID: Int) -> Int {
+        game.station.firstIndex { $0?.car.id == carID } ?? 0
+    }
+
     func tap(_ car: YarnCar) {
-        guard game.status == .playing, !isAnimating else { return }
+        guard game.status == .playing, !traveling.contains(where: { $0.id == car.id }) else { return }
         var next = game
         switch next.park(carID: car.id) {
         case .blocked:
@@ -87,27 +95,53 @@ final class YarnTaxiGameViewModel {
         case .ignored:
             break
         case .moved:
-            history.append(game)
+            // Geri alma için biniş tamamlanmış hâl saklanır: biniş sürerken gelen arabada da
+            // geri alınca oyun yarım kalmış bir binişte durmaz
+            history.append(Self.settled(game))
             hintCar = nil
-            isAnimating = true
             guideCar = nil
             onMove?()
             // 1. Araba baktığı yöne çıkar, yoldan dolaşıp durağa girer (ekranda ayrı çizilir)
-            let slot = next.station.firstIndex { $0?.car.id == car.id } ?? 0
-            traveling = (car, slot)
+            traveling.append(car)
+            arrivals[car.id] = Date().addingTimeInterval(Self.travelTime)
             withAnimation(.easeOut(duration: 0.25)) { game = next }
-            boardingTask = Task { await boardYarns() }
+            Task {
+                try? await Task.sleep(for: .milliseconds(Int(Self.travelTime * 1000)))
+                traveling.removeAll { $0.id == car.id }
+                arrivals[car.id] = nil
+            }
+            if !isAnimating {
+                isAnimating = true
+                boardingTask = Task { await boardYarns() }
+            }
         }
+    }
+
+    /// Bekleyen bütün binişler ve ayrılışlar bitince oyunun alacağı hâl.
+    static func settled(_ game: YarnTaxiGame) -> YarnTaxiGame {
+        var game = game
+        while game.boardNext() != nil { game.departFullCars() }
+        game.departFullCars()
+        game.finishTurn()
+        return game
     }
 
     /// 2. Yumaklar sıradan tek tek uçup biner; dolan araba yola çıkar. 3. Durum güncellenir.
     private func boardYarns() async {
-        try? await Task.sleep(for: .milliseconds(Int(Self.travelTime * 1000)))
-        traveling = nil
         var boardedAny = false
         while !Task.isCancelled {
             var next = game
-            guard let step = next.boardNext() else { break }
+            guard let step = next.boardNext() else {
+                // Sıranın önü binemiyor; yolda araba varsa onun varışı beklenir
+                guard let wait = arrivals.values.max() else { break }
+                try? await Task.sleep(for: .milliseconds(max(30, Int(wait.timeIntervalSinceNow * 1000) + 20)))
+                continue
+            }
+            // Yumağın arabası henüz yoldaysa varması beklenir
+            if let arrival = arrivals[step.carID], arrival > Date() {
+                try? await Task.sleep(for: .milliseconds(max(20, Int(arrival.timeIntervalSinceNow * 1000) + 20)))
+                continue
+            }
             boardedAny = true
             // Yumak sıradan çıkar ve yay çizerek arabaya atlar; sayı indiğinde artar
             flyingYarn = (step.yarnIndex, step.color, step.slot)
@@ -183,7 +217,8 @@ final class YarnTaxiGameViewModel {
         boardingTask?.cancel()
         isAnimating = false
         flyingYarn = nil
-        traveling = nil
+        traveling = []
+        arrivals = [:]
         confetti = []
         history = []
         boostersUsed = 0

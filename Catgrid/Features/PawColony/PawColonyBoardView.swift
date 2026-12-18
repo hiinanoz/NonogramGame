@@ -143,15 +143,17 @@ struct PawColonyBoardView: View {
             path.move(to: start)
             path.addLine(to: tip)
             let color = PawColors.fill(link.owner)
-            context.stroke(path, with: .color(PawColors.deep(link.owner).opacity(0.6)), style: StrokeStyle(lineWidth: 9, lineCap: .round))
-            context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: 6, lineCap: .round))
-            // Akan kediler: yol boyunca kayan beyaz patiler (kesik çizgi)
+            // Akış güçlendikçe yol kalınlaşır, patiler hızlanır (saniyede 1-2 kedi)
+            let flow = CGFloat(game.flow(of: link))
+            let width = 6 + flow * 1.5
+            context.stroke(path, with: .color(PawColors.deep(link.owner).opacity(0.6)), style: StrokeStyle(lineWidth: width + 3, lineCap: .round))
+            context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: width, lineCap: .round))
             if link.state == .connected {
-                // Yolda yürüyen patiler
+                // Yolda yürüyen patiler: kaynaktan uca doğru
                 let distance = hypot(tip.x - start.x, tip.y - start.y)
                 let gap: CGFloat = 22
-                let shift = CGFloat(phase * 34).truncatingRemainder(dividingBy: gap)
-                let paw = context.resolve(Text(Image(systemName: "pawprint.fill")).font(.system(size: 9, weight: .bold)).foregroundColor(.white))
+                let shift = CGFloat(phase * Double(18 + flow * 22)).truncatingRemainder(dividingBy: gap)
+                let paw = context.resolve(Text(Image(systemName: "pawprint.fill")).font(.system(size: 8 + flow, weight: .bold)).foregroundColor(.white))
                 var travelled = shift
                 while travelled < distance - 4 {
                     let t = travelled / max(distance, 1)
@@ -159,8 +161,20 @@ struct PawColonyBoardView: View {
                     travelled += gap
                 }
             }
-            // Yolun ucu: küçük yumak
-            context.fill(Path(ellipseIn: CGRect(x: tip.x - 6, y: tip.y - 6, width: 12, height: 12)), with: .color(color))
+            if game.isClashing(link), link.owner == .cats {
+                // Buluşma noktası: iki yolun itiştiği yerde atan çarpışma işareti
+                let pulse = 1 + 0.25 * CGFloat(sin(phase * 10))
+                let r = 11 * pulse
+                context.fill(Path(ellipseIn: CGRect(x: tip.x - r - 3, y: tip.y - r - 3, width: (r + 3) * 2, height: (r + 3) * 2)),
+                             with: .color(.white.opacity(0.85)))
+                context.fill(Path(ellipseIn: CGRect(x: tip.x - r, y: tip.y - r, width: r * 2, height: r * 2)),
+                             with: .color(Color(hex: "#FFC93C")))
+                let spark = context.resolve(Text(Image(systemName: "burst.fill")).font(.system(size: 13, weight: .heavy)).foregroundColor(Color(hex: "#E5484D")))
+                context.draw(spark, at: tip)
+            } else {
+                // Yolun ucu: küçük yumak
+                context.fill(Path(ellipseIn: CGRect(x: tip.x - 6, y: tip.y - 6, width: 12, height: 12)), with: .color(color))
+            }
         }
     }
 
