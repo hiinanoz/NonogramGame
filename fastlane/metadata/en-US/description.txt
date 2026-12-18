@@ -17,7 +17,8 @@ Tap a car whose way is clear: it drives to the station and the yarn balls hop in
 NEW: PAW COLONY
 The mice have moved into Muffin's town! Drag yarn paths between houses to send your cats, grow your houses and win them back. Five regions, each with a mouse boss, 100 levels in total.
 
-NEW: THREE QUICK GAMES
+NEW: FOUR QUICK GAMES
+• Cat Tiles: match three of the same cat from stacked tiles before the tray fills up. 120 levels.
 • Kitten Merge: swipe to merge kittens into bigger breeds, all the way to the Maine Coon.
 • Yarn Popper: aim, bounce and pop yarn balls to rescue tangled kittens. 150 levels.
 • Cat Code: guess which cat hides in each box, with gold and silver paws as clues. 120 levels and a Daily Code.

@@ -17,7 +17,8 @@ Toca un coche con el camino libre: va a la parada y los ovillos suben por colore
 NUEVO: COLONIA DE PATITAS
 ¡Los ratones se han mudado al pueblo de Muffin! Traza caminos de lana entre las casas para enviar a tus gatos, haz crecer tus casas y recupéralas. Cinco regiones, cada una con su jefe ratón, 100 niveles en total.
 
-NUEVO: TRES JUEGOS RÁPIDOS
+NUEVO: CUATRO JUEGOS RÁPIDOS
+• Fichas Gatunas: junta tres gatos iguales de la pila antes de que se llene la bandeja. 120 niveles.
 • Fusión de gatitos: desliza para fusionar gatitos en razas más grandes, hasta el Maine Coon.
 • Ovillos Explosivos: apunta, rebota y explota ovillos para rescatar gatitos. 150 niveles.
 • Código Gatuno: adivina qué gato se esconde en cada caja con patitas doradas y plateadas como pistas. 120 niveles y un código del día.
@@ -35,9 +36,6 @@ Pausa cuando quieras: cada juego sigue justo donde lo dejaste.
 
 PUZLE DIARIO
 Un nuevo nonograma experto cada día. Mantén tu racha, recupera los días perdidos y gana insignias semanales.
-
-COMPARTE Y COMPITE
-Comparte tus puzles resueltos con tus amigos y sube en las clasificaciones de Game Center.
 
 APRENDE EN MINUTOS
 La Escuela de gatitos te enseña todas las técnicas paso a paso en 6 lecciones cortas.

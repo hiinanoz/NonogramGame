@@ -9,7 +9,7 @@ COLLECTIONNE LES CARTES DE RACE
 Termine toutes les grilles d'une race pour gagner sa carte à collectionner, avec son origine, son espérance de vie, son pelage, ses traits de caractère et une anecdote amusante.
 
 PUZZLE CHAT
-Place un chat dans chaque couleur, chaque ligne et chaque colonne, sans que deux chats se touchent. 335 niveaux sur quatre cartes d'aventure au fil des saisons, du jardin printanier au conte d'hiver. En mode facile, les cases autour de chaque chat trouvé sont barrées pour toi ; en mode difficile, tout est entre tes pattes.
+Place un chat dans chaque couleur, chaque ligne et chaque colonne, sans que deux chats se touchent. 335 niveaux sur quatre cartes d'aventure au fil des saisons, du jardin printanier au conte d'hiver.
 
 NOUVEAU : TAXI PELOTE
 Touche une voiture dont la route est libre : elle file à la station et les pelotes montent par couleur. Les voitures pleines klaxonnent et s'en vont. Anticipe pour que la station ne déborde jamais. 300 niveaux dans quatre quartiers.
@@ -17,7 +17,8 @@ Touche une voiture dont la route est libre : elle file à la station et les pelo
 NOUVEAU : COLONIE DES PATTES
 Les souris ont envahi la ville de Muffin ! Trace des chemins de laine entre les maisons pour envoyer tes chats, fais grandir tes maisons et reprends-les. Cinq régions, chacune avec son chef souris, 100 niveaux en tout.
 
-NOUVEAU : TROIS JEUX RAPIDES
+NOUVEAU : QUATRE JEUX RAPIDES
+• Tuiles Chats : trouve trois chats identiques dans la pile avant que le plateau soit plein. 120 niveaux.
 • Fusion de chatons : glisse pour fusionner les chatons en races plus grandes, jusqu'au Maine Coon.
 • Pelotes Éclatées : vise, fais rebondir et éclate les pelotes pour sauver les chatons. 150 niveaux.
 • Code Chat : devine quel chat se cache dans chaque boîte grâce aux pattes dorées et argentées. 120 niveaux et un code du jour.

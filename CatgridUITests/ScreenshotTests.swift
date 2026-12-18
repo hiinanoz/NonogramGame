@@ -28,6 +28,18 @@ final class ScreenshotTests: XCTestCase {
         settle(3)
         capture("01_home")
 
+        // 2. Kedi Taşları: 17. bölüm yarıda, tepside birkaç taş
+        tapHomeMode(app, "home.mode.tiles")
+        let tilesPlay = app.buttons["tiles.hub.play"]
+        XCTAssertTrue(tilesPlay.waitForExistence(timeout: 20))
+        settle(1.5)
+        tilesPlay.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["tiles.left"].waitForExistence(timeout: 20))
+        settle(2)
+        XCTAssertEqual(app.state, .runningForeground, "Kedi Taşları açılırken uygulama kapandı")
+        capture("02_tiles")
+        goHome(app)
+
         // 2. Yavru Birleştir: Bengal'e ulaşmış, süren oyun
         tapHomeMode(app, "home.mode.merge")
         let mergeContinue = app.buttons["merge.continue"]
@@ -38,7 +50,7 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["merge.board"].waitForExistence(timeout: 20))
         settle(2)
         XCTAssertEqual(app.state, .runningForeground, "Yavru Birleştir açılırken uygulama kapandı")
-        capture("02_merge")
+        capture("03_merge")
         goHome(app)
 
         // 3. Yumak Patlat: 12. bölüm, iki atış yapılmış, yavrular tepede
@@ -50,7 +62,7 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["popper.board"].waitForExistence(timeout: 20))
         settle(2)
         XCTAssertEqual(app.state, .runningForeground, "Yumak Patlat açılırken uygulama kapandı")
-        capture("03_popper")
+        capture("04_popper")
         goHome(app)
 
         // 4. Kedi Şifresi: 22. bölüm, üç tahmin ve patiler
@@ -62,7 +74,7 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["code.secret"].waitForExistence(timeout: 20))
         settle(2)
         XCTAssertEqual(app.state, .runningForeground, "Kedi Şifresi açılırken uygulama kapandı")
-        capture("04_code")
+        capture("05_code")
         goHome(app)
 
         // 5. Yumak Taksi: 18. bölüm, birkaç araba yola çıkmış
@@ -74,7 +86,7 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["taxi.lot"].waitForExistence(timeout: 20))
         settle(2.5)
         XCTAssertEqual(app.state, .runningForeground, "Yumak Taksi açılırken uygulama kapandı")
-        capture("05_taxi")
+        capture("06_taxi")
         goHome(app)
 
         // 6. Pati Kolonisi: 9. bölüm, kediler yün yollarıyla evleri kazanıyor
@@ -86,22 +98,7 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["paw.board"].waitForExistence(timeout: 20))
         settle(2.5)
         XCTAssertEqual(app.state, .runningForeground, "Pati Kolonisi açılırken uygulama kapandı")
-        capture("06_colony")
-        goHome(app)
-
-        // 7. Miyav Crush: Kedi Kulesi'ndeki sıradaki bölüm
-        tapHomeMode(app, "home.mode.crush")
-        let crushPlay = app.buttons["crush.hub.play"]
-        XCTAssertTrue(crushPlay.waitForExistence(timeout: 20))
-        settle(1.5)
-        crushPlay.tap()
-        // Bölüm hedef kartı kapanır, taşlar yerine oturur
-        let crushStart = app.buttons["crush.intro.play"]
-        if crushStart.waitForExistence(timeout: 20) { crushStart.tap() }
-        XCTAssertTrue(app.descendants(matching: .any)["crush.board"].waitForExistence(timeout: 20))
-        settle(3)
-        XCTAssertEqual(app.state, .runningForeground, "Miyav Crush açılırken uygulama kapandı")
-        capture("07_crush")
+        capture("07_colony")
         goHome(app)
 
         // 8. Kedi Bulmaca oyunu (serüven haritasından): kedilerin yarısı bulunmuş

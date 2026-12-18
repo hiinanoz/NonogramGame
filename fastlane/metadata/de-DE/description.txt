@@ -17,7 +17,8 @@ Tippe auf ein Auto mit freier Bahn: Es fährt zur Haltestelle und die Wollknäue
 NEU: PFOTENKOLONIE
 Die Mäuse sind in Muffins Stadt eingezogen! Zieh Wollwege zwischen Häusern, schick deine Katzen los, lass deine Häuser wachsen und hol sie zurück. Fünf Gebiete mit je einem Mäuseboss, insgesamt 100 Level.
 
-NEU: DREI SCHNELLE SPIELE
+NEU: VIER SCHNELLE SPIELE
+• Katzensteine: Finde drei gleiche Katzen im Stapel, bevor das Tablett voll ist. 120 Level.
 • Kätzchen-Fusion: Wische, verschmelze Kätzchen zu größeren Rassen bis zur Maine Coon.
 • Wollknaller: Ziele, prall ab und lass Wollknäuel platzen, um Kätzchen zu retten. 150 Level.
 • Katzencode: Errate, welche Katze in welcher Kiste steckt. Goldene und silberne Pfoten helfen. 120 Level und ein Tagescode.
@@ -35,9 +36,6 @@ Jederzeit pausieren: Jedes Spiel geht dort weiter, wo du aufgehört hast.
 
 TAGESRÄTSEL
 Jeden Tag ein neues Experten-Nonogramm. Halte deine Serie, hole verpasste Tage nach und verdiene Wochenabzeichen.
-
-TEILEN UND WETTEIFERN
-Teile gelöste Rätsel mit Freunden und klettere in den Game Center-Bestenlisten nach oben.
 
 IN MINUTEN GELERNT
 Die Kätzchenschule bringt dir in 6 kurzen Lektionen Schritt für Schritt jede Technik bei.
