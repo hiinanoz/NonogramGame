@@ -27,8 +27,13 @@ enum PawColors {
     }
 }
 
-/// Oyun alanı: yollar (akan yün çizgileri), evler, sürükleme ve kesme izi.
+/// Oyun alanı: yollar (akan yün çizgileri), evler, efektler, sürükleme ve kesme izi.
 /// Kendi evinden başka bir eve sürüklemek yol açar; boş yerden bir yolun üstünden kaydırmak keser.
+///
+/// Başarım: bütün harita tek bir Canvas'ta, Metal ile (`drawingGroup`) her karede çizilir.
+/// Canvas motorun güncel durumunu (`viewModel.live`) doğrudan okur; SwiftUI görünüm ağacı
+/// karede bir kez yeniden kurulmaz, ev başına zamanlayıcı ya da gölge yoktur. Pati ve kıvılcım
+/// simgeleri Canvas sembolü olarak bir kez hazırlanıp resim gibi basılır.
 struct PawColonyBoardView: View {
     let viewModel: PawColonyGameViewModel
     /// Öğreticide elin gösterdiği hareket.
@@ -37,45 +42,53 @@ struct PawColonyBoardView: View {
     var body: some View {
         GeometryReader { proxy in
             let size = proxy.size
+            // Gözlenen, seyrek güncellenen kopya: yalnızca erişilebilirlik ve öğretici için
             let game = viewModel.game
             ZStack {
-                TimelineView(.animation(minimumInterval: 1 / 30)) { context in
-                    Canvas { context2, _ in
-                        drawLinks(in: &context2, size: size, game: game, phase: context.date.timeIntervalSinceReferenceDate)
-                        drawDrag(in: &context2, size: size, game: game)
+                TimelineView(.animation(minimumInterval: 1 / 60, paused: viewModel.isPaused || game.status != .playing)) { timeline in
+                    let now = timeline.date
+                    Canvas { context, canvasSize in
+                        PawBoardRenderer(viewModel: viewModel, size: canvasSize, now: now).draw(in: &context)
+                    } symbols: {
+                        ForEach(PawBoardRenderer.pawSizes, id: \.self) { points in
+                            Image(systemName: "pawprint.fill")
+                                .font(.system(size: CGFloat(points), weight: .bold))
+                                .foregroundStyle(.white)
+                                .tag(points)
+                        }
+                        Image(systemName: "burst.fill")
+                            .font(.system(size: 13, weight: .heavy))
+                            .foregroundStyle(Color(hex: "#E5484D"))
+                            .tag(PawBoardRenderer.sparkTag)
+                        Image(systemName: "pawprint.fill")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(PawColors.cats)
+                            .tag(PawBoardRenderer.catBurstTag)
+                        Image(systemName: "star.fill")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(PawColors.mice)
+                            .tag(PawBoardRenderer.miceBurstTag)
+                        Image(systemName: "scissors")
+                            .font(.system(size: 26, weight: .heavy))
+                            .foregroundStyle(.white)
+                            .tag(PawBoardRenderer.scissorsTag)
                     }
                 }
+                .drawingGroup()
                 .allowsHitTesting(false)
+                // Erişilebilirlik: evler görünmez öğeler (saniyede 4 kez güncellenir)
                 ForEach(game.nodes) { node in
-                    PawHouseView(node: node, links: game.outgoing(from: node.id).count,
-                                 isSelected: viewModel.dragFrom == node.id,
-                                 isUnderAttack: game.isUnderAttack(node.id),
-                                 isAlert: viewModel.alertNodes.contains(node.id))
-                        .equatable()
+                    Color.clear
+                        .frame(width: 60, height: 60)
                         .position(point(node.position, size))
                         .accessibilityElement()
                         .accessibilityLabel(label(for: node))
                         .accessibilityIdentifier("paw.house.\(node.id)")
-                }
-                // Ev kazanılınca halka
-                ForEach(viewModel.bursts) { burst in
-                    if let node = game.node(burst.node) {
-                        PawBurstView(owner: burst.owner).position(point(node.position, size))
-                    }
-                }
-                // Uçan "+3" / "−2"
-                ForEach(viewModel.floats) { item in
-                    if let node = game.node(item.node) {
-                        PawFloatView(amount: item.amount)
-                            .position(point(node.position, size))
-                    }
+                        .allowsHitTesting(false)
                 }
                 // Sürüklerken hedef evin üstünde: alabilir mi?
-                ForEach(viewModel.cuts) { cut in
-                    PawCutView().position(point(cut.point, size))
-                }
-                if let hover = viewModel.dragOutlook, let node = game.node(hover.target) {
-                    PawOutlookBadge(outlook: hover.outlook, cost: viewModel.dragCost)
+                if let hover = viewModel.hover, let node = game.node(hover.target) {
+                    PawOutlookBadge(outlook: hover.outlook, cost: hover.cost)
                         .position(x: point(node.position, size).x, y: point(node.position, size).y - 58)
                         .allowsHitTesting(false)
                 }
@@ -132,46 +145,97 @@ struct PawColonyBoardView: View {
     private func normalized(_ p: CGPoint, _ size: CGSize) -> PawPoint {
         PawPoint(x: Double(p.x / max(size.width, 1)), y: Double(p.y / max(size.height, 1)))
     }
+}
 
-    private func drawLinks(in context: inout GraphicsContext, size: CGSize, game: PawColonyGame, phase: Double) {
-        // Simgeler kare başına bir kez hazırlanır (yol başına değil)
-        var paws: [Int: GraphicsContext.ResolvedText] = [:]
-        func pawSymbol(_ points: Int) -> GraphicsContext.ResolvedText {
-            if let cached = paws[points] { return cached }
-            let resolved = context.resolve(Text(Image(systemName: "pawprint.fill")).font(.system(size: CGFloat(points), weight: .bold)).foregroundColor(.white))
-            paws[points] = resolved
-            return resolved
+/// Haritanın bir karesini çizer: yollar, evler (PawHouseView ile aynı ölçüler), efektler.
+@MainActor
+struct PawBoardRenderer {
+    static let pawSizes = [8, 9, 10]
+    static let sparkTag = 100
+    static let catBurstTag = 101
+    static let miceBurstTag = 102
+    static let scissorsTag = 103
+
+    let viewModel: PawColonyGameViewModel
+    let size: CGSize
+    let now: Date
+
+    private var phase: Double { now.timeIntervalSinceReferenceDate }
+
+    func draw(in context: inout GraphicsContext) {
+        let game = viewModel.live
+        var positions: [Int: CGPoint] = [:]
+        for node in game.nodes { positions[node.id] = point(node.position) }
+        drawLinks(&context, game: game, positions: positions)
+        drawDrag(&context, positions: positions)
+        let alert = Set(game.micePlans.map(\.from))
+        // Saldırı altındaki evler: bağlı karşıt yol (tek geçişte)
+        var attacked = Set<Int>()
+        var linkCounts: [Int: Int] = [:]
+        let owners = Dictionary(uniqueKeysWithValues: game.nodes.map { ($0.id, $0.owner) })
+        for link in game.links where link.state != .retracting {
+            linkCounts[link.from, default: 0] += 1
+            if link.state == .connected, let owner = owners[link.to], owner != link.owner { attacked.insert(link.to) }
         }
-        let spark = context.resolve(Text(Image(systemName: "burst.fill")).font(.system(size: 13, weight: .heavy)).foregroundColor(Color(hex: "#E5484D")))
+        var texts: [String: GraphicsContext.ResolvedText] = [:]
+        for node in game.nodes {
+            guard let center = positions[node.id] else { continue }
+            drawHouse(&context, node: node, center: center, links: linkCounts[node.id] ?? 0,
+                      selected: viewModel.dragFrom == node.id, attacked: attacked.contains(node.id),
+                      alert: alert.contains(node.id), texts: &texts)
+        }
+        drawEffects(&context, positions: positions)
+    }
+
+    private func point(_ p: PawPoint) -> CGPoint {
+        CGPoint(x: p.x * size.width, y: p.y * size.height)
+    }
+
+    // MARK: Yollar
+
+    private func drawLinks(_ context: inout GraphicsContext, game: PawColonyGame, positions: [Int: CGPoint]) {
+        // Akış ve itişme bilgisi tek geçişte (yol başına tarama yok)
+        var connectedCount: [Int: Int] = [:]
+        var pairs = Set<String>()
+        for link in game.links where link.state != .retracting {
+            if link.state == .connected { connectedCount[link.from, default: 0] += 1 }
+            pairs.insert("\(link.from)>\(link.to)>\(link.owner.rawValue)")
+        }
+        let nodes = Dictionary(uniqueKeysWithValues: game.nodes.map { ($0.id, $0) })
+        var paws: [Int: GraphicsContext.ResolvedSymbol] = [:]
+        for points in Self.pawSizes { paws[points] = context.resolveSymbol(id: points) }
+        let spark = context.resolveSymbol(id: Self.sparkTag)
         for link in game.links {
-            guard let a = game.node(link.from), let b = game.node(link.to) else { continue }
-            let start = point(a.position, size)
-            let end = point(b.position, size)
+            guard let start = positions[link.from], let end = positions[link.to] else { continue }
             let t = link.length > 0 ? link.reach / link.length : 0
             let tip = CGPoint(x: start.x + (end.x - start.x) * t, y: start.y + (end.y - start.y) * t)
             var path = Path()
             path.move(to: start)
             path.addLine(to: tip)
             let color = PawColors.fill(link.owner)
-            // Akış güçlendikçe yol kalınlaşır, patiler hızlanır (saniyede 1-2 kedi)
-            let flow = CGFloat(game.flow(of: link))
-            let width = 6 + flow * 1.5
+            var flow = 0.0
+            if link.state == .connected, let source = nodes[link.from], source.owner == link.owner {
+                let factor = link.owner == .mice ? 0.5 + 0.55 * game.miceLevel : 1
+                flow = source.pump * factor / Double(max(connectedCount[link.from] ?? 1, 1))
+            }
+            let width = 6 + CGFloat(flow) * 1.5
             context.stroke(path, with: .color(PawColors.deep(link.owner).opacity(0.6)), style: StrokeStyle(lineWidth: width + 3, lineCap: .round))
             context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: width, lineCap: .round))
-            if link.state == .connected {
+            if link.state == .connected, let paw = paws[min(10, max(8, Int((8 + flow).rounded())))] {
                 // Yolda yürüyen patiler: kaynaktan uca doğru
                 let distance = hypot(tip.x - start.x, tip.y - start.y)
                 let gap: CGFloat = 22
-                let shift = CGFloat(phase * Double(18 + flow * 22)).truncatingRemainder(dividingBy: gap)
-                let paw = pawSymbol(Int((8 + flow).rounded()))
+                let shift = CGFloat(phase * (18 + flow * 22)).truncatingRemainder(dividingBy: gap)
                 var travelled = shift
                 while travelled < distance - 4 {
-                    let t = travelled / max(distance, 1)
-                    context.draw(paw, at: CGPoint(x: start.x + (tip.x - start.x) * t, y: start.y + (tip.y - start.y) * t))
+                    let f = travelled / max(distance, 1)
+                    context.draw(paw, at: CGPoint(x: start.x + (tip.x - start.x) * f, y: start.y + (tip.y - start.y) * f))
                     travelled += gap
                 }
             }
-            if game.isClashing(link), link.owner == .cats {
+            let clashing = link.state != .retracting && link.owner == .cats
+                && (pairs.contains("\(link.to)>\(link.from)>\(PawOwner.mice.rawValue)") || pairs.contains("\(link.to)>\(link.from)>\(PawOwner.neutral.rawValue)"))
+            if clashing {
                 // Buluşma noktası: iki yolun itiştiği yerde atan çarpışma işareti
                 let pulse = 1 + 0.25 * CGFloat(sin(phase * 10))
                 let r = 11 * pulse
@@ -179,7 +243,7 @@ struct PawColonyBoardView: View {
                              with: .color(.white.opacity(0.85)))
                 context.fill(Path(ellipseIn: CGRect(x: tip.x - r, y: tip.y - r, width: r * 2, height: r * 2)),
                              with: .color(Color(hex: "#FFC93C")))
-                context.draw(spark, at: tip)
+                if let spark { context.draw(spark, at: tip) }
             } else {
                 // Yolun ucu: küçük yumak
                 context.fill(Path(ellipseIn: CGRect(x: tip.x - 6, y: tip.y - 6, width: 12, height: 12)), with: .color(color))
@@ -187,20 +251,168 @@ struct PawColonyBoardView: View {
         }
     }
 
-    private func drawDrag(in context: inout GraphicsContext, size: CGSize, game: PawColonyGame) {
-        if let from = viewModel.dragFrom, let node = game.node(from), let finger = viewModel.dragPoint {
+    private func drawDrag(_ context: inout GraphicsContext, positions: [Int: CGPoint]) {
+        if let from = viewModel.dragFrom, let start = positions[from], let finger = viewModel.dragPoint {
             var path = Path()
-            path.move(to: point(node.position, size))
-            path.addLine(to: point(finger, size))
+            path.move(to: start)
+            path.addLine(to: point(finger))
             // Açılamayacak yol kırmızı
-            let blocked = viewModel.dragOutlook?.outlook == .cannot
+            let blocked = viewModel.hover?.outlook == .cannot
             context.stroke(path, with: .color((blocked ? Color(hex: "#E5484D") : PawColors.cats).opacity(0.8)),
                            style: StrokeStyle(lineWidth: 5, lineCap: .round, dash: [8, 8]))
         }
-        if viewModel.cutTrail.count > 1 {
+        let trail = viewModel.cutTrail
+        if trail.count > 1 {
             var path = Path()
-            path.addLines(viewModel.cutTrail.map { point($0, size) })
+            path.addLines(trail.map(point))
             context.stroke(path, with: .color(.white.opacity(0.9)), style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+        }
+    }
+
+    // MARK: Evler
+
+    private func drawHouse(_ context: inout GraphicsContext, node: PawNode, center: CGPoint, links: Int,
+                           selected: Bool, attacked: Bool, alert: Bool, texts: inout [String: GraphicsContext.ResolvedText]) {
+        let s: CGFloat = node.count >= 40 ? 70 : (node.count >= 15 ? 60 : 52)
+        var ctx = context
+        // Titreme (fareler yol açmak üzere) ve seçilince büyüme, evin merkezi çevresinde
+        let wiggle = alert ? sin(phase * 28) * 5 : 0
+        let scale: CGFloat = selected ? 1.08 : 1
+        ctx.translateBy(x: center.x, y: center.y)
+        if wiggle != 0 { ctx.rotate(by: .degrees(wiggle)) }
+        if scale != 1 { ctx.scaleBy(x: scale, y: scale) }
+        // Yerel koordinatlar: evin kutusunun sol üstü (-s/2, -s/2)
+        let top = -s / 2
+        let fill = PawColors.fill(node.owner)
+        let deep = PawColors.deep(node.owner)
+        // Doluluk halkası
+        let flash = attacked && Int(phase * 4.5) % 2 == 0
+        let ringRadius = s * 0.66
+        let ringCenter = CGPoint(x: 0, y: top + s * 0.54)
+        let fraction = min(max(node.count / node.capacity, 0), 1)
+        if fraction > 0 {
+            var ring = Path()
+            ring.addArc(center: ringCenter, radius: ringRadius - 2, startAngle: .degrees(-90),
+                        endAngle: .degrees(-90 + 360 * fraction), clockwise: false)
+            ctx.stroke(ring, with: .color(flash ? Color(hex: "#E5484D") : deep.opacity(0.75)), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+        }
+        if selected {
+            ctx.fill(Path(ellipseIn: CGRect(x: -s * 0.72, y: top + s * 0.54 - s * 0.72, width: s * 1.44, height: s * 1.44)),
+                     with: .color(Gold.bright.opacity(0.35)))
+        }
+        // Gövde (altında hafif gölge)
+        let body = CGRect(x: -s / 2, y: top + s * 0.3, width: s, height: s * 0.72)
+        let bodyPath = Path(roundedRect: body, cornerRadius: s * 0.18, style: .continuous)
+        ctx.fill(Path(roundedRect: body.offsetBy(dx: 0, dy: 2.5), cornerRadius: s * 0.18, style: .continuous), with: .color(.black.opacity(0.14)))
+        ctx.fill(bodyPath, with: .color(fill))
+        ctx.stroke(Path(roundedRect: body.insetBy(dx: 1.25, dy: 1.25), cornerRadius: s * 0.17, style: .continuous), with: .color(deep), lineWidth: 2.5)
+        // Çatı
+        var roof = Path()
+        roof.move(to: CGPoint(x: -s * 0.54, y: top + s * 0.4))
+        roof.addLine(to: CGPoint(x: 0, y: top))
+        roof.addLine(to: CGPoint(x: s * 0.54, y: top + s * 0.4))
+        roof.closeSubpath()
+        ctx.fill(roof, with: .color(deep))
+        switch node.owner {
+        case .cats:
+            for side in [-1.0, 1.0] {
+                let cx = CGFloat(side) * s * 0.3
+                var ear = Path()
+                ear.move(to: CGPoint(x: cx - s * 0.11, y: top + s * 0.12))
+                ear.addLine(to: CGPoint(x: cx, y: top - s * 0.12))
+                ear.addLine(to: CGPoint(x: cx + s * 0.11, y: top + s * 0.12))
+                ear.closeSubpath()
+                ctx.fill(ear, with: .color(deep))
+            }
+        case .mice:
+            for side in [-1.0, 1.0] {
+                let cx = CGFloat(side) * s * 0.3, cy = top + s * 0.02
+                ctx.fill(Path(ellipseIn: CGRect(x: cx - s * 0.13, y: cy - s * 0.13, width: s * 0.26, height: s * 0.26)), with: .color(deep))
+                ctx.fill(Path(ellipseIn: CGRect(x: cx - s * 0.06, y: cy - s * 0.06, width: s * 0.12, height: s * 0.12)), with: .color(Color(hex: "#F5B8C8")))
+            }
+        case .neutral:
+            break
+        }
+        // Sayı (ev başına önbellekli yazı)
+        let count = Int(node.count)
+        let key = "\(count)|\(Int(s))|\(node.owner.rawValue)"
+        let text: GraphicsContext.ResolvedText
+        if let cached = texts[key] {
+            text = cached
+        } else {
+            text = ctx.resolve(Text(verbatim: "\(count)")
+                .font(.system(size: s * 0.32, weight: .heavy, design: .rounded))
+                .monospacedDigit()
+                .foregroundColor(node.owner == .neutral ? PawColors.neutralDeep : .white))
+            texts[key] = text
+        }
+        ctx.draw(text, at: CGPoint(x: 0, y: top + s * 0.66))
+        // Açık yol hakları (noktalar)
+        if node.owner != .neutral {
+            let dot: CGFloat = 7, gap: CGFloat = 3
+            let total = CGFloat(node.maxLinks) * dot + CGFloat(node.maxLinks - 1) * gap
+            var x = -total / 2
+            let y = top + s + 2
+            for index in 0..<node.maxLinks {
+                let rect = CGRect(x: x, y: y, width: dot, height: dot)
+                ctx.fill(Path(ellipseIn: rect), with: .color(index < links ? deep : Color.white.opacity(0.8)))
+                ctx.stroke(Path(ellipseIn: rect.insetBy(dx: 0.5, dy: 0.5)), with: .color(deep), lineWidth: 1)
+                x += dot + gap
+            }
+        }
+    }
+
+    // MARK: Efektler
+
+    private func drawEffects(_ context: inout GraphicsContext, positions: [Int: CGPoint]) {
+        // Ev el değiştirince genişleyen halka ve dağılan patiler / yıldızlar
+        for burst in viewModel.bursts {
+            guard let center = positions[burst.node] else { continue }
+            let p = min(max(now.timeIntervalSince(burst.start) / 0.8, 0), 1)
+            let e = 1 - (1 - p) * (1 - p)
+            let r = (20 + 45 * e)
+            var ctx = context
+            ctx.opacity = 1 - e
+            ctx.stroke(Path(ellipseIn: CGRect(x: center.x - r, y: center.y - r, width: r * 2, height: r * 2)),
+                       with: .color(PawColors.fill(burst.owner)), lineWidth: 6)
+            if let symbol = ctx.resolveSymbol(id: burst.owner == .cats ? Self.catBurstTag : Self.miceBurstTag) {
+                let distance = 10 + 50 * e
+                for index in 0..<6 {
+                    let angle = Double(index) * .pi / 3 - .pi / 2
+                    ctx.draw(symbol, at: CGPoint(x: center.x + cos(angle) * distance, y: center.y + sin(angle) * distance))
+                }
+            }
+        }
+        // Uçan "+3" / "−2"
+        for item in viewModel.floats {
+            guard let center = positions[item.node] else { continue }
+            let p = min(max(now.timeIntervalSince(item.start) / 1.1, 0), 1)
+            let e = 1 - (1 - p) * (1 - p)
+            var ctx = context
+            ctx.opacity = 1 - e
+            let text = ctx.resolve(Text(verbatim: item.amount > 0 ? "+\(item.amount)" : "\(item.amount)")
+                .font(.system(size: 17, weight: .heavy, design: .rounded))
+                .foregroundColor(item.amount > 0 ? Color(hex: "#3FA34D") : Color(hex: "#E5484D")))
+            let at = CGPoint(x: center.x + 26, y: center.y - 24 - 28 * e)
+            var halo = ctx
+            halo.opacity = (1 - e) * 0.9
+            halo.draw(ctx.resolve(Text(verbatim: item.amount > 0 ? "+\(item.amount)" : "\(item.amount)")
+                .font(.system(size: 17, weight: .heavy, design: .rounded)).foregroundColor(.white)),
+                      at: CGPoint(x: at.x + 1, y: at.y + 1))
+            ctx.draw(text, at: at)
+        }
+        // Kesilen noktada makas
+        if let scissors = context.resolveSymbol(id: Self.scissorsTag) {
+            for cut in viewModel.cuts {
+                let p = min(max(now.timeIntervalSince(cut.start) / 0.6, 0), 1)
+                var ctx = context
+                ctx.opacity = 1 - p
+                let center = point(cut.point)
+                ctx.translateBy(x: center.x, y: center.y)
+                let scale = 0.8 + 0.7 * p
+                ctx.scaleBy(x: scale, y: scale)
+                ctx.draw(scissors, at: .zero)
+            }
         }
     }
 }
@@ -379,49 +591,6 @@ struct PawColonyCardArt: View {
     }
 }
 
-/// Evin üstünden yükselip kaybolan değişim yazısı.
-struct PawFloatView: View {
-    let amount: Int
-    @State private var rise = false
-
-    var body: some View {
-        Text(verbatim: amount > 0 ? "+\(amount)" : "\(amount)")
-            .font(.system(size: 17, weight: .heavy, design: .rounded))
-            .foregroundStyle(amount > 0 ? Color(hex: "#3FA34D") : Color(hex: "#E5484D"))
-            .shadow(color: .white, radius: 2)
-            .offset(x: 26, y: rise ? -52 : -24)
-            .opacity(rise ? 0 : 1)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-            .onAppear { withAnimation(.easeOut(duration: 1.1)) { rise = true } }
-    }
-}
-
-/// Ev el değiştirince genişleyen renkli halka ve yıldızlar.
-struct PawBurstView: View {
-    let owner: PawOwner
-    @State private var grow = false
-
-    var body: some View {
-        ZStack {
-            Circle()
-                .stroke(PawColors.fill(owner), lineWidth: 6)
-                .frame(width: grow ? 130 : 40, height: grow ? 130 : 40)
-            ForEach(0..<6, id: \.self) { index in
-                Image(systemName: owner == .cats ? "pawprint.fill" : "star.fill")
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(owner == .cats ? PawColors.cats : PawColors.mice)
-                    .offset(y: grow ? -60 : -10)
-                    .rotationEffect(.degrees(Double(index) * 60))
-            }
-        }
-        .opacity(grow ? 0 : 1)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-        .onAppear { withAnimation(.easeOut(duration: 0.8)) { grow = true } }
-    }
-}
-
 /// Sürüklenen yolun hedefi için kısa tahmin.
 struct PawOutlookBadge: View {
     let outlook: PawColonyGame.LinkOutlook
@@ -462,21 +631,4 @@ enum PawGuide: Equatable {
     case drag(from: Int, to: Int)
     /// Yolun üstünden kaydırıp kes.
     case cut(link: Int)
-}
-
-/// Kesilen noktada kısa süre görünen makas.
-struct PawCutView: View {
-    @State private var fade = false
-
-    var body: some View {
-        Image(systemName: "scissors")
-            .font(.system(size: 26, weight: .heavy))
-            .foregroundStyle(.white)
-            .shadow(color: .black.opacity(0.4), radius: 2)
-            .scaleEffect(fade ? 1.5 : 0.8)
-            .opacity(fade ? 0 : 1)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-            .onAppear { withAnimation(.easeOut(duration: 0.6)) { fade = true } }
-    }
 }

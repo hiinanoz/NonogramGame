@@ -163,129 +163,67 @@ final class CatCodeModel {
     }
 }
 
-/// Şifredeki sekiz kedi: hepsi kodla çizilir, renk ve desenleriyle ayrılır.
+/// Şifredeki sekiz kedi: koleksiyon kartlarındaki tür portreleri. Birbirinden kolay ayrılan
+/// türler seçildi (renk, desen, yüz). Her kedinin çevresinde kendi renginde bir halka da var.
 enum CatCodeBreed {
-    static let names: [LocalizedStringResource] = [
-        "Tabby", "Black Cat", "White Cat", "Ginger", "Calico", "Siamese", "Gray Cat", "Cream Cat",
+    static let ids = [
+        "siamese", "bombay", "turkish-angora", "british-shorthair",
+        "bengal", "maine-coon", "persian", "sphynx",
     ]
 
-    struct Look {
-        let fur: Color
-        let mark: Color
-        let eyes: Color
-        let pattern: Pattern
-    }
+    /// Halka renkleri (portreler küçükken de ayırt edilsin diye).
+    static let rings: [Color] = [
+        Color(hex: "#4F9BE0"), Color(hex: "#2E2B33"), Color(hex: "#E9E4DA"), Color(hex: "#7F8DA6"),
+        Color(hex: "#E08A3C"), Color(hex: "#8A5A3A"), Color(hex: "#E9A6C2"), Color(hex: "#C9A27E"),
+    ]
 
-    enum Pattern { case stripes, plain, patches, mask, spots }
+    static func id(_ index: Int) -> String { ids[((index % 8) + 8) % 8] }
 
-    static func look(_ index: Int) -> Look {
-        switch index % 8 {
-        case 0: Look(fur: Color(hex: "#B89268"), mark: Color(hex: "#6B4A2E"), eyes: Color(hex: "#7FB24A"), pattern: .stripes)
-        case 1: Look(fur: Color(hex: "#2E2B33"), mark: Color(hex: "#2E2B33"), eyes: Color(hex: "#F2C84B"), pattern: .plain)
-        case 2: Look(fur: Color(hex: "#FBF8F2"), mark: Color(hex: "#E6DDD0"), eyes: Color(hex: "#5AA7E8"), pattern: .plain)
-        case 3: Look(fur: Color(hex: "#F09A4A"), mark: Color(hex: "#C46A22"), eyes: Color(hex: "#6E9E3A"), pattern: .stripes)
-        case 4: Look(fur: Color(hex: "#FBF6EE"), mark: Color(hex: "#E58A3C"), eyes: Color(hex: "#D9A23A"), pattern: .patches)
-        case 5: Look(fur: Color(hex: "#F3E5CC"), mark: Color(hex: "#5A4334"), eyes: Color(hex: "#4F9BE0"), pattern: .mask)
-        case 6: Look(fur: Color(hex: "#8E95A3"), mark: Color(hex: "#6B7180"), eyes: Color(hex: "#E8B640"), pattern: .plain)
-        default: Look(fur: Color(hex: "#F2D3A6"), mark: Color(hex: "#E2B67F"), eyes: Color(hex: "#B07A3A"), pattern: .spots)
-        }
+    /// Türün adı (bölüm kataloğundan, oyuncunun dilinde).
+    @MainActor
+    static func name(_ index: Int, catalog: LevelCatalog) -> String {
+        catalog.chapters.first { $0.id == id(index) }?.title.resolved ?? ""
     }
 }
 
-/// Kod ile çizilmiş kedi yüzü (kulaklar, desen, gözler, burun). `crossed`: oyuncunun "bu yok"
-/// notu (gri ve çarpılı).
+/// Kedi: türün portresi, renkli halkalı yuvarlak. `crossed`: oyuncunun "bu yok" notu
+/// (gri ve çarpılı).
 struct CatCodeCatFace: View {
     let index: Int
     var crossed = false
 
     var body: some View {
-        let look = CatCodeBreed.look(index)
-        Canvas { context, size in
-            let w = size.width, h = size.height
-            let outline = Color.black.opacity(0.55)
-            let line = max(1, w * 0.035)
-            // Kulaklar
-            for side in [-1.0, 1.0] {
-                var ear = Path()
-                ear.move(to: CGPoint(x: w * (0.5 + side * 0.38), y: h * 0.06))
-                ear.addLine(to: CGPoint(x: w * (0.5 + side * 0.1), y: h * 0.32))
-                ear.addLine(to: CGPoint(x: w * (0.5 + side * 0.44), y: h * 0.46))
-                ear.closeSubpath()
-                let earColor = look.pattern == .mask ? look.mark : (look.pattern == .patches && side < 0 ? look.mark : look.fur)
-                context.fill(ear, with: .color(earColor))
-                context.stroke(ear, with: .color(outline), lineWidth: line)
-            }
-            let headRect = CGRect(x: w * 0.08, y: h * 0.2, width: w * 0.84, height: h * 0.74)
-            let head = Path(ellipseIn: headRect)
-            context.fill(head, with: .color(look.fur))
-            // Desen
-            var pattern = context
-            pattern.clip(to: head)
-            switch look.pattern {
-            case .stripes:
-                for i in 0..<3 {
-                    var stripe = Path()
-                    let x = w * (0.4 + Double(i) * 0.1)
-                    stripe.move(to: CGPoint(x: x, y: h * 0.2))
-                    stripe.addLine(to: CGPoint(x: x + w * 0.02, y: h * 0.38))
-                    pattern.stroke(stripe, with: .color(look.mark), style: StrokeStyle(lineWidth: w * 0.05, lineCap: .round))
+        GeometryReader { proxy in
+            let side = min(proxy.size.width, proxy.size.height)
+            let ring = max(1.5, side * 0.07)
+            ZStack {
+                Circle().fill(CatCodeBreed.rings[((index % 8) + 8) % 8])
+                if let photo = BreedPhoto.portrait(CatCodeBreed.id(index)) {
+                    Image(uiImage: photo)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: side - ring * 2, height: side - ring * 2)
+                        .clipShape(Circle())
+                } else {
+                    Image(systemName: "cat.fill")
+                        .font(.system(size: side * 0.5, weight: .bold))
+                        .foregroundStyle(.white)
                 }
-                for side in [-1.0, 1.0] {
-                    for j in 0..<2 {
-                        var cheek = Path()
-                        cheek.move(to: CGPoint(x: w * (0.5 + side * 0.42), y: h * (0.58 + Double(j) * 0.1)))
-                        cheek.addLine(to: CGPoint(x: w * (0.5 + side * 0.3), y: h * (0.6 + Double(j) * 0.1)))
-                        pattern.stroke(cheek, with: .color(look.mark), style: StrokeStyle(lineWidth: w * 0.04, lineCap: .round))
-                    }
+                if crossed {
+                    Circle().fill(Color.white.opacity(0.45))
+                    Image(systemName: "xmark")
+                        .resizable()
+                        .scaledToFit()
+                        .fontWeight(.heavy)
+                        .foregroundStyle(Color(hex: "#E5484D"))
+                        .padding(side * 0.2)
                 }
-            case .patches:
-                pattern.fill(Path(ellipseIn: CGRect(x: w * 0.02, y: h * 0.18, width: w * 0.45, height: h * 0.4)), with: .color(look.mark))
-                pattern.fill(Path(ellipseIn: CGRect(x: w * 0.6, y: h * 0.2, width: w * 0.36, height: h * 0.3)), with: .color(Color(hex: "#3A3238")))
-            case .mask:
-                pattern.fill(Path(ellipseIn: CGRect(x: w * 0.3, y: h * 0.5, width: w * 0.4, height: h * 0.36)), with: .color(look.mark.opacity(0.85)))
-            case .spots:
-                for (x, y) in [(0.25, 0.32), (0.7, 0.3), (0.5, 0.24)] {
-                    pattern.fill(Path(ellipseIn: CGRect(x: w * x - w * 0.07, y: h * y - h * 0.05, width: w * 0.14, height: h * 0.1)),
-                                 with: .color(look.mark))
-                }
-            case .plain:
-                break
             }
-            context.stroke(head, with: .color(outline), lineWidth: line)
-            // Gözler
-            for side in [-1.0, 1.0] {
-                let eye = CGRect(x: w * (0.5 + side * 0.18) - w * 0.08, y: h * 0.46, width: w * 0.16, height: h * 0.15)
-                context.fill(Path(ellipseIn: eye), with: .color(look.eyes))
-                context.fill(Path(ellipseIn: eye.insetBy(dx: eye.width * 0.34, dy: eye.height * 0.1)), with: .color(.black))
-                context.fill(Path(ellipseIn: CGRect(x: eye.minX + eye.width * 0.2, y: eye.minY + eye.height * 0.15,
-                                                    width: eye.width * 0.25, height: eye.width * 0.25)), with: .color(.white))
-            }
-            // Burun ve ağız
-            var nose = Path()
-            nose.move(to: CGPoint(x: w * 0.45, y: h * 0.66))
-            nose.addLine(to: CGPoint(x: w * 0.55, y: h * 0.66))
-            nose.addLine(to: CGPoint(x: w * 0.5, y: h * 0.72))
-            nose.closeSubpath()
-            context.fill(nose, with: .color(Color(hex: "#F07C95")))
-            var mouth = Path()
-            mouth.move(to: CGPoint(x: w * 0.42, y: h * 0.76))
-            mouth.addQuadCurve(to: CGPoint(x: w * 0.5, y: h * 0.74), control: CGPoint(x: w * 0.46, y: h * 0.8))
-            mouth.addQuadCurve(to: CGPoint(x: w * 0.58, y: h * 0.76), control: CGPoint(x: w * 0.54, y: h * 0.8))
-            context.stroke(mouth, with: .color(outline), lineWidth: line * 0.8)
+            .frame(width: side, height: side)
+            .saturation(crossed ? 0 : 1)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .saturation(crossed ? 0 : 1)
-        .opacity(crossed ? 0.45 : 1)
-        .overlay {
-            if crossed {
-                Image(systemName: "xmark")
-                    .resizable()
-                    .scaledToFit()
-                    .fontWeight(.heavy)
-                    .foregroundStyle(Color(hex: "#E5484D"))
-                    .padding(6)
-            }
-        }
-        .accessibilityElement()
-        .accessibilityLabel(Text(CatCodeBreed.names[index % 8]))
+        .aspectRatio(1, contentMode: .fit)
+        .accessibilityHidden(true)
     }
 }

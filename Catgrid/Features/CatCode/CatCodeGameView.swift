@@ -53,6 +53,7 @@ struct CatCodeGameScreen: View {
     }
 
     private var code: CatCodeModel { model.code }
+    private func catName(_ index: Int) -> String { CatCodeBreed.name(index, catalog: model.catalog) }
     private var rules: CatCodeRules { game.rules }
     private var isDaily: Bool { day != nil }
     private var tint: Color { ModeStyle.code.tint(theme) }
@@ -141,7 +142,7 @@ struct CatCodeGameScreen: View {
                 let shownCat: Int? = open ? game.code[slot] : game.revealed[slot]
                 CatCodeBox(cat: shownCat, size: boxSize * 1.1, lidOpen: shownCat != nil)
                     .animation(.spring(response: 0.4, dampingFraction: 0.55), value: shownCat)
-                    .accessibilityLabel(shownCat.map { Text(CatCodeBreed.names[$0]) } ?? Text("Closed box"))
+                    .accessibilityLabel(shownCat.map { Text(verbatim: catName($0)) } ?? Text("Closed box"))
             }
         }
         .padding(.vertical, 8)
@@ -269,7 +270,7 @@ struct CatCodeGameScreen: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(current[slot].map { Text(CatCodeBreed.names[$0]) } ?? Text("Empty box"))
+                    .accessibilityLabel(current[slot].map { Text(verbatim: catName($0)) } ?? Text("Empty box"))
                     .accessibilityHint(Text("Double-tap to remove"))
                     .accessibilityIdentifier("code.slot.\(slot)")
                 }
@@ -311,7 +312,7 @@ struct CatCodeGameScreen: View {
                     VStack(spacing: 2) {
                         CatCodeCatFace(index: cat, crossed: crossed.contains(cat))
                             .frame(width: 40, height: 40)
-                        Text(CatCodeBreed.names[cat])
+                        Text(verbatim: catName(cat))
                             .font(.caption2.weight(.bold))
                             .foregroundStyle(theme.textPrimary)
                             .lineLimit(1)
@@ -325,7 +326,7 @@ struct CatCodeGameScreen: View {
                 .buttonStyle(PressableButtonStyle())
                 .disabled(used || result != nil)
                 .simultaneousGesture(LongPressGesture(minimumDuration: 0.45).onEnded { _ in toggleNote(cat) })
-                .accessibilityLabel(Text(CatCodeBreed.names[cat]))
+                .accessibilityLabel(Text(verbatim: catName(cat)))
                 .accessibilityValue(crossed.contains(cat) ? Text("Marked as not in the code") : Text(verbatim: ""))
                 .accessibilityAction(named: Text("Mark as not in the code")) { toggleNote(cat) }
                 .accessibilityIdentifier("code.cat.\(cat)")
