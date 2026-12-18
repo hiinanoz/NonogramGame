@@ -1,0 +1,468 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Catgrid.xcodeproj -scheme Catgrid -destination id=6FD57681-7F37-4D5C-A775-3586DD2CBB88 -derivedDataPath build/dd "-only-testing:CatgridUITests/ScreenshotTests" -resultBundlePath results/ko.xcresult
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  NonogramKit: /Users/runner/work/NonogramGame/NonogramGame/Packages/NonogramKit
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 2.7.0
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.11.0
+
+Writing result bundle at path:
+	/Users/runner/work/NonogramGame/NonogramGame/results/ko.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:6FD57681-7F37-4D5C-A775-3586DD2CBB88, OS:26.2, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:x86_64, id:6FD57681-7F37-4D5C-A775-3586DD2CBB88, OS:26.2, name:iPhone 17 Pro Max }
+2026-12-18 17:42:12.292673+0000 CatgridUITests-Runner[21714:315564] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-18 17:42:17.538.
+Test Suite 'CatgridUITests.xctest' started at 2026-12-18 17:42:17.540.
+Test Suite 'ScreenshotTests' started at 2026-12-18 17:42:17.541.
+Test Case '-[CatgridUITests.ScreenshotTests testCaptureStoreScreenshots]' started.
+    t =     0.00s Start Test at 2026-12-18 17:42:17.544
+    t =     0.15s Set Up
+    t =     0.16s Open com.catgridcollection.nonogram
+    t =     0.16s     Launch com.catgridcollection.nonogram
+    t =     7.01s         Setting up automation session
+    t =    14.86s         Wait for com.catgridcollection.nonogram to idle
+    t =    20.90s Waiting 20.0s for "home.mode.cats" Button to exist
+    t =    21.96s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.cats" Button`
+    t =    21.96s         Checking existence of `"home.mode.cats" Button`
+    t =    26.23s Added attachment named 'ko_01_home'
+    t =    26.24s Waiting 20.0s for "home.mode.tiles" Button to exist
+    t =    27.29s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.tiles" Button`
+    t =    27.29s         Checking existence of `"home.mode.tiles" Button`
+    t =    27.54s Find the Window (First Match)
+    t =    27.61s Find the "home.mode.tiles" Button
+    t =    27.95s Swipe up Target Application 'com.catgridcollection.nonogram'
+    t =    27.95s     Wait for com.catgridcollection.nonogram to idle
+    t =    27.96s     Find the Target Application 'com.catgridcollection.nonogram'
+    t =    28.10s     Check for interrupting elements affecting "Catgrid" Application
+    t =    28.30s     Synthesize event
+    t =    28.76s     Wait for com.catgridcollection.nonogram to idle
+    t =    30.65s Find the "home.mode.tiles" Button
+    t =    30.97s Find the "home.mode.tiles" Button
+    t =    31.25s Find the "home.mode.tiles" Button
+    t =    31.58s Find the "home.mode.tiles" Button
+    t =    31.83s Find the "home.mode.tiles" Button
+    t =    32.14s Find the "home.mode.tiles" Button
+    t =    32.41s Find the "home.mode.tiles" Button
+    t =    32.70s Find the "home.mode.tiles" Button
+    t =    32.93s Tap "home.mode.tiles" Button
+    t =    32.93s     Wait for com.catgridcollection.nonogram to idle
+    t =    32.94s     Find the "home.mode.tiles" Button
+    t =    33.26s     Check for interrupting elements affecting "home.mode.tiles" Button
+    t =    33.42s     Synthesize event
+    t =    33.76s     Wait for com.catgridcollection.nonogram to idle
+    t =    34.61s Waiting 20.0s for "tiles.hub.play" Button to exist
+    t =    35.67s     Checking `Expect predicate `existsNoRetry == 1` for object "tiles.hub.play" Button`
+    t =    35.67s         Checking existence of `"tiles.hub.play" Button`
+    t =    37.53s Tap "tiles.hub.play" Button
+    t =    37.53s     Wait for com.catgridcollection.nonogram to idle
+    t =    37.53s     Find the "tiles.hub.play" Button
+    t =    37.63s     Check for interrupting elements affecting "tiles.hub.play" Button
+    t =    37.76s     Synthesize event
+    t =    38.10s     Wait for com.catgridcollection.nonogram to idle
+    t =    38.14s Waiting 20.0s for "tiles.left" Any to exist
+    t =    39.21s     Checking `Expect predicate `existsNoRetry == 1` for object "tiles.left" Any`
+    t =    39.21s         Checking existence of `"tiles.left" Any`
+    t =    41.53s Added attachment named 'ko_02_tiles'
+    t =    41.53s Terminate com.catgridcollection.nonogram:22284
+    t =    42.59s Open com.catgridcollection.nonogram
+    t =    42.59s     Launch com.catgridcollection.nonogram
+    t =    45.14s         Setting up automation session
+    t =    52.31s         Wait for com.catgridcollection.nonogram to idle
+    t =    57.87s Waiting 30.0s for "home.mode.cats" Button to exist
+    t =    58.92s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.cats" Button`
+    t =    58.92s         Checking existence of `"home.mode.cats" Button`
+    t =    61.01s Waiting 20.0s for "home.mode.merge" Button to exist
+    t =    62.05s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.merge" Button`
+    t =    62.06s         Checking existence of `"home.mode.merge" Button`
+    t =    62.34s Find the Window (First Match)
+    t =    62.37s Find the "home.mode.merge" Button
+    t =    62.71s Find the "home.mode.merge" Button
+    t =    62.98s Swipe up Target Application 'com.catgridcollection.nonogram'
+    t =    62.98s     Wait for com.catgridcollection.nonogram to idle
+    t =    62.99s     Find the Target Application 'com.catgridcollection.nonogram'
+    t =    63.15s     Check for interrupting elements affecting "Catgrid" Application
+    t =    63.35s     Synthesize event
+    t =    63.83s     Wait for com.catgridcollection.nonogram to idle
+    t =    65.62s Find the "home.mode.merge" Button
+    t =    65.93s Find the "home.mode.merge" Button
+    t =    66.21s Find the "home.mode.merge" Button
+    t =    66.60s Find the "home.mode.merge" Button
+    t =    66.90s Find the "home.mode.merge" Button
+    t =    67.15s Find the "home.mode.merge" Button
+    t =    67.44s Find the "home.mode.merge" Button
+    t =    67.81s Find the "home.mode.merge" Button
+    t =    67.99s Tap "home.mode.merge" Button
+    t =    67.99s     Wait for com.catgridcollection.nonogram to idle
+    t =    68.00s     Find the "home.mode.merge" Button
+    t =    68.31s     Check for interrupting elements affecting "home.mode.merge" Button
+    t =    68.63s     Synthesize event
+    t =    69.08s     Wait for com.catgridcollection.nonogram to idle
+    t =    69.61s Waiting 20.0s for "merge.continue" Button to exist
+    t =    70.66s     Checking `Expect predicate `existsNoRetry == 1` for object "merge.continue" Button`
+    t =    70.66s         Checking existence of `"merge.continue" Button`
+    t =    72.34s Checking existence of `"merge.continue" Button`
+    t =    72.55s Tap "merge.continue" Button
+    t =    72.55s     Wait for com.catgridcollection.nonogram to idle
+    t =    72.61s     Find the "merge.continue" Button
+    t =    72.78s     Check for interrupting elements affecting "merge.continue" Button
+    t =    73.13s     Synthesize event
+    t =    74.04s     Wait for com.catgridcollection.nonogram to idle
+    t =    74.42s Waiting 20.0s for "merge.board" Any to exist
+    t =    75.45s     Checking `Expect predicate `existsNoRetry == 1` for object "merge.board" Any`
+    t =    75.45s         Checking existence of `"merge.board" Any`
+    t =    78.00s Added attachment named 'ko_03_merge'
+    t =    78.00s Terminate com.catgridcollection.nonogram:23599
+    t =    79.07s Open com.catgridcollection.nonogram
+    t =    79.07s     Launch com.catgridcollection.nonogram
+    t =    79.49s         Setting up automation session
+    t =    86.59s         Wait for com.catgridcollection.nonogram to idle
+    t =    92.74s Waiting 30.0s for "home.mode.cats" Button to exist
+    t =    93.75s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.cats" Button`
+    t =    93.75s         Checking existence of `"home.mode.cats" Button`
+    t =    95.87s Waiting 20.0s for "home.mode.popper" Button to exist
+    t =    96.89s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.popper" Button`
+    t =    96.89s         Checking existence of `"home.mode.popper" Button`
+    t =    97.23s Find the Window (First Match)
+    t =    97.28s Find the "home.mode.popper" Button
+    t =    97.78s Find the "home.mode.popper" Button
+    t =    98.64s Swipe up Target Application 'com.catgridcollection.nonogram'
+    t =    98.64s     Wait for com.catgridcollection.nonogram to idle
+    t =    98.70s     Find the Target Application 'com.catgridcollection.nonogram'
+    t =    98.96s     Check for interrupting elements affecting "Catgrid" Application
+    t =    99.69s     Synthesize event
+    t =   100.32s     Wait for com.catgridcollection.nonogram to idle
+    t =   102.11s Find the "home.mode.popper" Button
+    t =   103.21s Find the "home.mode.popper" Button
+    t =   104.46s Find the "home.mode.popper" Button
+    t =   106.47s Find the "home.mode.popper" Button
+    t =   107.74s Find the "home.mode.popper" Button
+    t =   108.87s Find the "home.mode.popper" Button
+    t =   109.99s Find the "home.mode.popper" Button
+    t =   111.10s Find the "home.mode.popper" Button
+    t =   111.97s Tap "home.mode.popper" Button
+    t =   111.97s     Wait for com.catgridcollection.nonogram to idle
+    t =   112.12s     Find the "home.mode.popper" Button
+    t =   113.58s     Check for interrupting elements affecting "home.mode.popper" Button
+    t =   114.13s     Synthesize event
+    t =   114.63s     Wait for com.catgridcollection.nonogram to idle
+    t =   115.62s Waiting 20.0s for "popper.hub.play" Button to exist
+    t =   116.67s     Checking `Expect predicate `existsNoRetry == 1` for object "popper.hub.play" Button`
+    t =   116.67s         Checking existence of `"popper.hub.play" Button`
+    t =   118.50s Tap "popper.hub.play" Button
+    t =   118.50s     Wait for com.catgridcollection.nonogram to idle
+    t =   118.51s     Find the "popper.hub.play" Button
+    t =   118.76s     Check for interrupting elements affecting "popper.hub.play" Button
+    t =   118.93s     Synthesize event
+    t =   119.34s     Wait for com.catgridcollection.nonogram to idle
+    t =   120.88s Waiting 20.0s for "popper.board" Any to exist
+    t =   121.91s     Checking `Expect predicate `existsNoRetry == 1` for object "popper.board" Any`
+    t =   121.91s         Checking existence of `"popper.board" Any`
+    t =   124.37s Added attachment named 'ko_04_popper'
+    t =   124.38s Terminate com.catgridcollection.nonogram:24683
+    t =   125.39s Open com.catgridcollection.nonogram
+    t =   125.39s     Launch com.catgridcollection.nonogram
+    t =   126.59s         Setting up automation session
+    t =   133.82s         Wait for com.catgridcollection.nonogram to idle
+    t =   138.20s Waiting 30.0s for "home.mode.cats" Button to exist
+    t =   139.23s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.cats" Button`
+    t =   139.23s         Checking existence of `"home.mode.cats" Button`
+    t =   141.49s Waiting 20.0s for "home.mode.code" Button to exist
+    t =   142.54s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.code" Button`
+    t =   142.54s         Checking existence of `"home.mode.code" Button`
+    t =   142.78s Find the Window (First Match)
+    t =   142.83s Find the "home.mode.code" Button
+    t =   143.13s Swipe up Target Application 'com.catgridcollection.nonogram'
+    t =   143.13s     Wait for com.catgridcollection.nonogram to idle
+    t =   143.14s     Find the Target Application 'com.catgridcollection.nonogram'
+    t =   143.28s     Check for interrupting elements affecting "Catgrid" Application
+    t =   143.44s     Synthesize event
+    t =   143.90s     Wait for com.catgridcollection.nonogram to idle
+    t =   145.69s Find the "home.mode.code" Button
+    t =   146.06s Find the "home.mode.code" Button
+    t =   146.35s Find the "home.mode.code" Button
+    t =   146.67s Find the "home.mode.code" Button
+    t =   146.90s Find the "home.mode.code" Button
+    t =   147.21s Find the "home.mode.code" Button
+    t =   147.60s Find the "home.mode.code" Button
+    t =   147.85s Find the "home.mode.code" Button
+    t =   148.11s Tap "home.mode.code" Button
+    t =   148.11s     Wait for com.catgridcollection.nonogram to idle
+    t =   148.12s     Find the "home.mode.code" Button
+    t =   148.36s     Check for interrupting elements affecting "home.mode.code" Button
+    t =   148.58s     Synthesize event
+    t =   148.94s     Wait for com.catgridcollection.nonogram to idle
+    t =   149.79s Waiting 20.0s for "code.hub.play" Button to exist
+    t =   150.85s     Checking `Expect predicate `existsNoRetry == 1` for object "code.hub.play" Button`
+    t =   150.86s         Checking existence of `"code.hub.play" Button`
+    t =   152.64s Tap "code.hub.play" Button
+    t =   152.64s     Wait for com.catgridcollection.nonogram to idle
+    t =   152.64s     Find the "code.hub.play" Button
+    t =   152.78s     Check for interrupting elements affecting "code.hub.play" Button
+    t =   152.87s     Synthesize event
+    t =   153.19s     Wait for com.catgridcollection.nonogram to idle
+    t =   153.30s Waiting 20.0s for "code.secret" Any to exist
+    t =   154.35s     Checking `Expect predicate `existsNoRetry == 1` for object "code.secret" Any`
+    t =   154.35s         Checking existence of `"code.secret" Any`
+    t =   156.66s Added attachment named 'ko_05_code'
+    t =   156.66s Terminate com.catgridcollection.nonogram:25840
+    t =   157.66s Open com.catgridcollection.nonogram
+    t =   157.67s     Launch com.catgridcollection.nonogram
+    t =   158.38s         Setting up automation session
+    t =   165.14s         Wait for com.catgridcollection.nonogram to idle
+    t =   169.31s Waiting 30.0s for "home.mode.cats" Button to exist
+    t =   170.35s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.cats" Button`
+    t =   170.35s         Checking existence of `"home.mode.cats" Button`
+    t =   172.82s Waiting 20.0s for "home.mode.taxi" Button to exist
+    t =   173.85s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.taxi" Button`
+    t =   173.85s         Checking existence of `"home.mode.taxi" Button`
+    t =   174.07s Find the Window (First Match)
+    t =   174.12s Find the "home.mode.taxi" Button
+    t =   174.56s Find the "home.mode.taxi" Button
+    t =   174.82s Swipe up Target Application 'com.catgridcollection.nonogram'
+    t =   174.82s     Wait for com.catgridcollection.nonogram to idle
+    t =   174.83s     Find the Target Application 'com.catgridcollection.nonogram'
+    t =   174.94s     Check for interrupting elements affecting "Catgrid" Application
+    t =   175.14s     Synthesize event
+    t =   175.59s     Wait for com.catgridcollection.nonogram to idle
+    t =   177.28s Find the "home.mode.taxi" Button
+    t =   177.60s Find the "home.mode.taxi" Button
+    t =   177.99s Find the "home.mode.taxi" Button
+    t =   178.30s Find the "home.mode.taxi" Button
+    t =   178.70s Find the "home.mode.taxi" Button
+    t =   179.03s Find the "home.mode.taxi" Button
+    t =   179.33s Find the "home.mode.taxi" Button
+    t =   179.69s Find the "home.mode.taxi" Button
+    t =   180.09s Tap "home.mode.taxi" Button
+    t =   180.09s     Wait for com.catgridcollection.nonogram to idle
+    t =   180.09s     Find the "home.mode.taxi" Button
+    t =   180.60s     Check for interrupting elements affecting "home.mode.taxi" Button
+    t =   180.81s     Synthesize event
+    t =   181.28s     Wait for com.catgridcollection.nonogram to idle
+    t =   181.90s Waiting 20.0s for "taxi.hub.play" Button to exist
+    t =   182.95s     Checking `Expect predicate `existsNoRetry == 1` for object "taxi.hub.play" Button`
+    t =   182.96s         Checking existence of `"taxi.hub.play" Button`
+    t =   184.92s Tap "taxi.hub.play" Button
+    t =   184.92s     Wait for com.catgridcollection.nonogram to idle
+    t =   184.93s     Find the "taxi.hub.play" Button
+    t =   185.14s     Check for interrupting elements affecting "taxi.hub.play" Button
+    t =   185.31s     Synthesize event
+    t =   185.65s     Wait for com.catgridcollection.nonogram to idle
+    t =   185.92s Waiting 20.0s for "taxi.lot" Any to exist
+    t =   186.94s     Checking `Expect predicate `existsNoRetry == 1` for object "taxi.lot" Any`
+    t =   186.94s         Checking existence of `"taxi.lot" Any`
+    t =   190.35s Added attachment named 'ko_06_taxi'
+    t =   190.43s Terminate com.catgridcollection.nonogram:27102
+    t =   191.50s Open com.catgridcollection.nonogram
+    t =   191.50s     Launch com.catgridcollection.nonogram
+    t =   194.17s         Setting up automation session
+    t =   201.23s         Wait for com.catgridcollection.nonogram to idle
+    t =   206.96s Waiting 30.0s for "home.mode.cats" Button to exist
+    t =   208.02s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.cats" Button`
+    t =   208.02s         Checking existence of `"home.mode.cats" Button`
+    t =   210.26s Waiting 20.0s for "home.mode.colony" Button to exist
+    t =   211.29s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.colony" Button`
+    t =   211.29s         Checking existence of `"home.mode.colony" Button`
+    t =   211.53s Find the Window (First Match)
+    t =   211.57s Find the "home.mode.colony" Button
+    t =   211.87s Find the "home.mode.colony" Button
+    t =   212.12s Swipe up Target Application 'com.catgridcollection.nonogram'
+    t =   212.12s     Wait for com.catgridcollection.nonogram to idle
+    t =   212.17s     Find the Target Application 'com.catgridcollection.nonogram'
+    t =   212.34s     Check for interrupting elements affecting "Catgrid" Application
+    t =   212.59s     Synthesize event
+    t =   213.04s     Wait for com.catgridcollection.nonogram to idle
+    t =   214.79s Find the "home.mode.colony" Button
+    t =   215.43s Find the "home.mode.colony" Button
+    t =   215.70s Find the "home.mode.colony" Button
+    t =   216.38s Find the "home.mode.colony" Button
+    t =   217.11s Find the "home.mode.colony" Button
+    t =   217.84s Find the "home.mode.colony" Button
+    t =   219.05s Find the "home.mode.colony" Button
+    t =   219.96s Find the "home.mode.colony" Button
+    t =   221.26s Tap "home.mode.colony" Button
+    t =   221.26s     Wait for com.catgridcollection.nonogram to idle
+    t =   221.44s     Find the "home.mode.colony" Button
+    t =   222.68s     Check for interrupting elements affecting "home.mode.colony" Button
+    t =   223.74s     Synthesize event
+    t =   224.23s     Wait for com.catgridcollection.nonogram to idle
+    t =   225.04s Waiting 20.0s for "paw.hub.play" Button to exist
+    t =   226.10s     Checking `Expect predicate `existsNoRetry == 1` for object "paw.hub.play" Button`
+    t =   226.11s         Checking existence of `"paw.hub.play" Button`
+    t =   228.30s Tap "paw.hub.play" Button
+    t =   228.30s     Wait for com.catgridcollection.nonogram to idle
+    t =   228.31s     Find the "paw.hub.play" Button
+    t =   228.54s     Check for interrupting elements affecting "paw.hub.play" Button
+    t =   228.81s     Synthesize event
+    t =   229.21s     Wait for com.catgridcollection.nonogram to idle
+    t =   229.73s Waiting 20.0s for "paw.board" Any to exist
+    t =   230.74s     Checking `Expect predicate `existsNoRetry == 1` for object "paw.board" Any`
+    t =   230.74s         Checking existence of `"paw.board" Any`
+    t =   233.89s Added attachment named 'ko_07_colony'
+    t =   233.89s Terminate com.catgridcollection.nonogram:27663
+    t =   234.90s Open com.catgridcollection.nonogram
+    t =   234.90s     Launch com.catgridcollection.nonogram
+    t =   236.38s         Setting up automation session
+    t =   243.10s         Wait for com.catgridcollection.nonogram to idle
+    t =   248.86s Waiting 30.0s for "home.mode.cats" Button to exist
+    t =   249.92s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.cats" Button`
+    t =   249.92s         Checking existence of `"home.mode.cats" Button`
+    t =   251.97s Waiting 20.0s for "home.mode.cats" Button to exist
+    t =   253.02s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.cats" Button`
+    t =   253.02s         Checking existence of `"home.mode.cats" Button`
+    t =   253.28s Find the Window (First Match)
+    t =   253.31s Find the "home.mode.cats" Button
+    t =   253.67s Find the "home.mode.cats" Button
+    t =   253.97s Find the "home.mode.cats" Button
+    t =   254.29s Find the "home.mode.cats" Button
+    t =   254.71s Find the "home.mode.cats" Button
+    t =   255.08s Find the "home.mode.cats" Button
+    t =   255.40s Find the "home.mode.cats" Button
+    t =   255.73s Find the "home.mode.cats" Button
+    t =   256.16s Find the "home.mode.cats" Button
+    t =   257.16s Find the "home.mode.cats" Button
+    t =   257.67s Tap "home.mode.cats" Button
+    t =   257.67s     Wait for com.catgridcollection.nonogram to idle
+    t =   257.68s     Find the "home.mode.cats" Button
+    t =   258.13s     Check for interrupting elements affecting "home.mode.cats" Button
+    t =   258.77s     Synthesize event
+    t =   259.21s     Wait for com.catgridcollection.nonogram to idle
+    t =   260.77s Waiting 20.0s for "hub.continue" Button to exist
+    t =   261.86s     Checking `Expect predicate `existsNoRetry == 1` for object "hub.continue" Button`
+    t =   261.86s         Checking existence of `"hub.continue" Button`
+    t =   263.73s Tap "hub.continue" Button
+    t =   263.73s     Wait for com.catgridcollection.nonogram to idle
+    t =   263.74s     Find the "hub.continue" Button
+    t =   264.09s     Check for interrupting elements affecting "hub.continue" Button
+    t =   264.36s     Synthesize event
+    t =   264.70s     Wait for com.catgridcollection.nonogram to idle
+    t =   265.44s Waiting 20.0s for "cat.board" Any to exist
+    t =   266.49s     Checking `Expect predicate `existsNoRetry == 1` for object "cat.board" Any`
+    t =   266.49s         Checking existence of `"cat.board" Any`
+    t =   268.85s Added attachment named 'ko_08_cat_game'
+    t =   268.85s Waiting 5.0s for Button (Element at index 0) to exist
+    t =   269.90s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   269.90s         Checking existence of `Button (Element at index 0)`
+    t =   269.96s Tap Button (Element at index 0)
+    t =   269.97s     Wait for com.catgridcollection.nonogram to idle
+    t =   269.97s     Find the Button (Element at index 0)
+    t =   270.02s     Check for interrupting elements affecting "BackButton" Button
+    t =   270.06s     Synthesize event
+    t =   270.38s     Wait for com.catgridcollection.nonogram to idle
+    t =   271.44s Waiting 5.0s for Button (Element at index 0) to exist
+    t =   272.49s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   272.49s         Checking existence of `Button (Element at index 0)`
+    t =   272.74s Tap Button (Element at index 0)
+    t =   272.74s     Wait for com.catgridcollection.nonogram to idle
+    t =   272.74s     Find the Button (Element at index 0)
+    t =   273.01s     Check for interrupting elements affecting "cat.hub.back" Button
+    t =   273.22s     Synthesize event
+    t =   273.53s     Wait for com.catgridcollection.nonogram to idle
+    t =   274.58s Waiting 20.0s for "home.mode.collection" Button to exist
+    t =   275.65s     Checking `Expect predicate `existsNoRetry == 1` for object "home.mode.collection" Button`
+    t =   275.66s         Checking existence of `"home.mode.collection" Button`
+    t =   275.90s Tap "home.mode.collection" Button
+    t =   275.91s     Wait for com.catgridcollection.nonogram to idle
+    t =   275.91s     Find the "home.mode.collection" Button
+    t =   276.22s     Check for interrupting elements affecting "home.mode.collection" Button
+    t =   276.42s     Synthesize event
+    t =   276.78s     Wait for com.catgridcollection.nonogram to idle
+    t =   277.02s Waiting 20.0s for "hub.continue" Button to exist
+    t =   278.05s     Checking `Expect predicate `existsNoRetry == 1` for object "hub.continue" Button`
+    t =   278.05s         Checking existence of `"hub.continue" Button`
+    t =   278.10s Tap "hub.continue" Button
+    t =   278.10s     Wait for com.catgridcollection.nonogram to idle
+    t =   278.11s     Find the "hub.continue" Button
+    t =   278.16s     Check for interrupting elements affecting "hub.continue" Button
+    t =   278.22s     Synthesize event
+    t =   278.54s     Wait for com.catgridcollection.nonogram to idle
+    t =   278.70s Waiting 20.0s for "game.board" Any to exist
+    t =   279.74s     Checking `Expect predicate `existsNoRetry == 1` for object "game.board" Any`
+    t =   279.74s         Checking existence of `"game.board" Any`
+    t =   279.82s Waiting 30.0s for "game.board" Any to exist
+    t =   280.85s     Checking `Expect predicate `existsNoRetry == 1` for object "game.board" Any`
+    t =   280.85s         Checking existence of `"game.board" Any`
+    t =   283.58s Added attachment named 'ko_09_nonogram'
+    t =   283.58s Waiting 5.0s for Button (Element at index 0) to exist
+    t =   284.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   284.62s         Checking existence of `Button (Element at index 0)`
+    t =   284.67s Tap Button (Element at index 0)
+    t =   284.67s     Wait for com.catgridcollection.nonogram to idle
+    t =   284.67s     Find the Button (Element at index 0)
+    t =   284.73s     Check for interrupting elements affecting "BackButton" Button
+    t =   284.78s     Synthesize event
+    t =   285.10s     Wait for com.catgridcollection.nonogram to idle
+    t =   286.25s Waiting 5.0s for Button (Element at index 0) to exist
+    t =   287.29s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   287.29s         Checking existence of `Button (Element at index 0)`
+    t =   287.32s Tap Button (Element at index 0)
+    t =   287.32s     Wait for com.catgridcollection.nonogram to idle
+    t =   287.32s     Find the Button (Element at index 0)
+    t =   287.38s     Check for interrupting elements affecting "BackButton" Button
+    t =   287.43s     Synthesize event
+    t =   287.75s     Wait for com.catgridcollection.nonogram to idle
+    t =   288.74s Waiting 20.0s for "home.collection" Button to exist
+    t =   289.77s     Checking `Expect predicate `existsNoRetry == 1` for object "home.collection" Button`
+    t =   289.77s         Checking existence of `"home.collection" Button`
+    t =   291.05s Waiting 5.0s for "tab.home" Button to exist
+    t =   292.10s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.home" Button`
+    t =   292.10s         Checking existence of `"tab.home" Button`
+    t =   292.31s Find the "tab.home" Button
+    t =   292.56s Find the "home.collection" Button
+    t =   292.84s Swipe up Target Application 'com.catgridcollection.nonogram'
+    t =   292.84s     Wait for com.catgridcollection.nonogram to idle
+    t =   292.85s     Find the Target Application 'com.catgridcollection.nonogram'
+    t =   293.01s     Check for interrupting elements affecting "Catgrid" Application
+    t =   293.16s     Synthesize event
+    t =   293.68s     Wait for com.catgridcollection.nonogram to idle
+    t =   296.44s Find the "home.collection" Button
+    t =   296.78s Find the "home.collection" Button
+    t =   297.10s Find the "home.collection" Button
+    t =   297.44s Find the "home.collection" Button
+    t =   297.71s Find the "home.collection" Button
+    t =   298.04s Find the "home.collection" Button
+    t =   298.29s Find the "home.collection" Button
+    t =   298.53s Find the "home.collection" Button
+    t =   298.84s Find the "home.collection" Button
+    t =   299.19s Find the "home.collection" Button
+    t =   299.51s Checking existence of `"home.collection" Button`
+    t =   299.73s Find the "home.collection" Button
+    t =   300.13s Tap "home.collection" Button
+    t =   300.13s     Wait for com.catgridcollection.nonogram to idle
+    t =   300.14s     Find the "home.collection" Button
+    t =   300.40s     Check for interrupting elements affecting "home.collection" Button
+    t =   300.58s     Synthesize event
+    t =   300.95s     Wait for com.catgridcollection.nonogram to idle
+    t =   302.19s Checking existence of `"home.collection" Button`
+    t =   302.30s Checking existence of `"home.collection" Button`
+    t =   302.39s Checking existence of `"home.collection" Button`
+    t =   302.44s Checking existence of `"Settings" NavigationBar`
+    t =   302.48s Checking existence of `"Go Premium" StaticText`
+    t =   302.51s Waiting 6.0s for "collection.card.siamese" Any to exist
+    t =   303.55s     Checking `Expect predicate `existsNoRetry == 1` for object "collection.card.siamese" Any`
+    t =   303.55s         Checking existence of `"collection.card.siamese" Any`
+    t =   303.62s Checking existence of `"collection.card.siamese" Any`
+    t =   305.52s Added attachment named 'ko_10_collection'
+    t =   305.57s Tear Down
+Test Case '-[CatgridUITests.ScreenshotTests testCaptureStoreScreenshots]' passed (306.589 seconds).
+Test Suite 'ScreenshotTests' passed at 2026-12-18 17:47:24.132.
+	 Executed 1 test, with 0 failures (0 unexpected) in 306.589 (306.592) seconds
+Test Suite 'CatgridUITests.xctest' passed at 2026-12-18 17:47:24.133.
+	 Executed 1 test, with 0 failures (0 unexpected) in 306.589 (306.593) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 17:47:24.133.
+	 Executed 1 test, with 0 failures (0 unexpected) in 306.589 (306.595) seconds
+2026-12-18 17:48:06.864 xcodebuild[20052:311754] [MT] IDETestOperationsObserverDebug: 363.249 elapsed -- Testing started completed.
+2026-12-18 17:48:06.881 xcodebuild[20052:311754] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-18 17:48:06.882 xcodebuild[20052:311754] [MT] IDETestOperationsObserverDebug: 363.249 sec, +363.249 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/NonogramGame/NonogramGame/results/ko.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
