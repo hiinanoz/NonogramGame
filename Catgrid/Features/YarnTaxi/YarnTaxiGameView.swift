@@ -218,6 +218,7 @@ struct YarnTaxiGameScreen: View {
         } else if viewModel.isStuck {
             YarnTaxiStuckOverlay(
                 canUndo: viewModel.canUndo,
+                canAddSlot: viewModel.canAddSlot,
                 slotBadge: store.isPremium ? nil : taxi.progress.extraSlots,
                 onUndo: { viewModel.undo() },
                 onSlot: addSlot,
@@ -276,7 +277,7 @@ struct YarnTaxiGameScreen: View {
                 }
                 .accessibilityIdentifier("taxi.undo")
                 boosterButton(symbol: "parkingsign.square.fill", title: Text("+1 Place"),
-                              badge: store.isPremium ? nil : taxi.progress.extraSlots, enabled: !viewModel.isWon) {
+                              badge: store.isPremium ? nil : taxi.progress.extraSlots, enabled: viewModel.canAddSlot) {
                     addSlot()
                 }
                 .accessibilityIdentifier("taxi.slot")
@@ -365,7 +366,7 @@ struct YarnTaxiGameScreen: View {
     }
 
     private func addSlot() {
-        guard !viewModel.isWon else { return }
+        guard viewModel.canAddSlot else { return }
         if store.isPremium {
             viewModel.addSlot()
             audio.play(.card)
@@ -531,6 +532,7 @@ struct YarnTaxiWinOverlay: View {
 struct YarnTaxiStuckOverlay: View {
     @Environment(\.appTheme) private var theme
     let canUndo: Bool
+    let canAddSlot: Bool
     let slotBadge: Int?
     let onUndo: () -> Void
     let onSlot: () -> Void
@@ -547,18 +549,20 @@ struct YarnTaxiStuckOverlay: View {
                 Text("The station is full!")
                     .font(.title3.weight(.heavy))
                     .foregroundStyle(theme.textPrimary)
-                button(Text("+1 Place"), symbol: "parkingsign.square.fill", prominent: true, action: onSlot)
-                    .overlay(alignment: .topTrailing) {
-                        if let slotBadge, slotBadge == 0 {
-                            Image(systemName: "play.rectangle.fill")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(.white)
-                                .padding(5)
-                                .background(Circle().fill(Color(hex: "#F07A3C")))
-                                .offset(x: 4, y: -6)
+                if canAddSlot {
+                    button(Text("+1 Place"), symbol: "parkingsign.square.fill", prominent: true, action: onSlot)
+                        .overlay(alignment: .topTrailing) {
+                            if let slotBadge, slotBadge == 0 {
+                                Image(systemName: "play.rectangle.fill")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(.white)
+                                    .padding(5)
+                                    .background(Circle().fill(Color(hex: "#F07A3C")))
+                                    .offset(x: 4, y: -6)
+                            }
                         }
-                    }
-                    .accessibilityIdentifier("taxi.stuck.slot")
+                        .accessibilityIdentifier("taxi.stuck.slot")
+                }
                 if canUndo {
                     button(Text("Undo"), symbol: "arrow.uturn.backward", prominent: false, action: onUndo)
                         .accessibilityIdentifier("taxi.stuck.undo")

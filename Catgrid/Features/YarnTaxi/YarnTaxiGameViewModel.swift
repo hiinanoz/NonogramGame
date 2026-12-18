@@ -198,9 +198,14 @@ final class YarnTaxiGameViewModel {
     static let travelTime = 0.75
     static let hopTime = 0.26
 
+    /// Bu bölümde daha durak yeri eklenebilir mi (en fazla iki ek yer: sınırsız yer bölümü çözer).
+    var canAddSlot: Bool {
+        !isWon && game.station.count < level.slots + YarnTaxiCatalog.maxExtraSlots
+    }
+
     /// Ek durak yeri.
     func addSlot() {
-        guard !isWon, !isAnimating else { return }
+        guard canAddSlot, !isAnimating else { return }
         history.append(game)
         boostersUsed += 1
         withAnimation(.spring(response: 0.4)) { game.addSlot() }

@@ -9,7 +9,8 @@ public struct YarnTaxiLevel: Hashable, Codable, Sendable {
     public let cars: Int
     /// Kullanılabilen araba uzunlukları (2 küçük, 3 orta, 4 otobüs).
     public let lengths: [Int]
-    /// Durak yeri sayısı.
+    /// Durak yeri sayısı: araba sayısıyla orantılı (az arabalı bölümde az yer, yoksa her
+    /// dokunuş kazandırır), en az `interleave + 1`, en fazla 5.
     public let slots: Int
     /// Sırada aynı anda karışık gelen araba sayısı (1: yumaklar araba araba gelir, kolay).
     public let interleave: Int
@@ -35,12 +36,14 @@ public enum YarnTaxiCatalog {
         let breather = (local + 1) % 5 == 0
         switch number {
         case 1:
-            return YarnTaxiLevel(number: 1, rows: 4, columns: 4, colors: 2, cars: 3, lengths: [2], slots: 5, interleave: 1)
+            return YarnTaxiLevel(number: 1, rows: 4, columns: 4, colors: 2, cars: 3, lengths: [2], slots: 3, interleave: 1)
         case 2:
-            return YarnTaxiLevel(number: 2, rows: 4, columns: 4, colors: 2, cars: 4, lengths: [2], slots: 5, interleave: 1)
+            return YarnTaxiLevel(number: 2, rows: 4, columns: 4, colors: 2, cars: 4, lengths: [2], slots: 3, interleave: 1)
         case 3...10:
-            return YarnTaxiLevel(number: number, rows: 5, columns: 5, colors: 3, cars: 4 + number / 3,
-                                 lengths: [2], slots: 5, interleave: number < 7 ? 1 : 2)
+            let cars = 4 + number / 3
+            let interleave = number < 7 ? 1 : 2
+            return YarnTaxiLevel(number: number, rows: 5, columns: 5, colors: 3, cars: cars,
+                                 lengths: [2], slots: slots(cars: cars, interleave: interleave), interleave: interleave)
         default:
             let rows = min(9, 6 + Int(progress * 4))
             let columns = min(7, 5 + Int(progress * 3))
@@ -52,10 +55,18 @@ public enum YarnTaxiCatalog {
             // Mahalle içinde de artar; her mahalle biraz daha kolay başlar
             let pressure = min(0.7, 0.1 + 0.45 * progress + 0.15 * Double(local) / Double(levelsPerDistrict))
             return YarnTaxiLevel(number: number, rows: rows, columns: columns, colors: colors, cars: cars,
-                                 lengths: lengths, slots: 5, interleave: interleave,
+                                 lengths: lengths, slots: slots(cars: cars, interleave: interleave), interleave: interleave,
                                  pressure: breather ? pressure * 0.5 : pressure)
         }
     }
+
+    /// Araba sayısına göre durak yeri: 5-8 araba 3 yer, 9-12 araba 4 yer, daha fazlası 5 yer.
+    static func slots(cars: Int, interleave: Int) -> Int {
+        min(5, max(interleave + 1, 3, 1 + (cars + 3) / 4))
+    }
+
+    /// Ek durak yeri güçlendiricisiyle bir bölümde en fazla kaç yer eklenebilir.
+    public static let maxExtraSlots = 2
 
     /// Bölümün başlangıç oyunu. Her zaman çözülebilir: arabalar bir çıkış sırasıyla otoparktan
     /// alınabilecek biçimde yerleştirilir ve yumak sırası bu sıraya göre, aynı anda en fazla
