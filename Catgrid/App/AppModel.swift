@@ -24,6 +24,10 @@ final class AppModel {
     let colony: PawColonyModel
     /// Yavru Birleştir.
     let merge: KittenMergeModel
+    /// Yumak Patlat.
+    let popper: YarnPopperModel
+    /// Kedi Şifresi.
+    let code: CatCodeModel
     /// Testlerde "bugün" sabitlenebilsin diye.
     private let now: () -> Date
 
@@ -39,6 +43,8 @@ final class AppModel {
         taxi: YarnTaxiModel? = nil,
         colony: PawColonyModel? = nil,
         merge: KittenMergeModel? = nil,
+        popper: YarnPopperModel? = nil,
+        code: CatCodeModel? = nil,
         now: @escaping () -> Date = { Date() }
     ) {
         self.catalog = catalog
@@ -53,6 +59,8 @@ final class AppModel {
         self.taxi = taxi ?? .inMemory()
         self.colony = colony ?? .inMemory()
         self.merge = merge ?? .inMemory()
+        self.popper = popper ?? .inMemory()
+        self.code = code ?? .inMemory()
         self.now = now
         // 1.0'dan gelen oyuncunun hak ettiği rozetler sessizce verilir
         self.badges.update(with: badgeProgress)
@@ -75,7 +83,8 @@ final class AppModel {
                 catalog: catalog, progress: ProgressStore.live(), daily: loadDaily(), badges: BadgeStore(defaults: .standard),
                 cats: cats, crush: CrushModel(defaults: .standard), birds: BirdSortModel(defaults: .standard),
                 blocks: CatBlockModel(defaults: .standard), taxi: YarnTaxiModel(defaults: .standard),
-                colony: PawColonyModel(defaults: .standard), merge: KittenMergeModel(defaults: .standard)
+                colony: PawColonyModel(defaults: .standard), merge: KittenMergeModel(defaults: .standard),
+                popper: YarnPopperModel(defaults: .standard), code: CatCodeModel(defaults: .standard)
             )
         } catch {
             // Paketlenmiş içerik hatalıysa: testler (ContentValidationTests) bunu yayından önce yakalar
@@ -203,6 +212,8 @@ final class AppModel {
             .taxiLevels: taxi.completedCount,
             .colonyLevels: colony.completedCount,
             .mergeBest: merge.bestScore,
+            .popperLevels: popper.completedCount,
+            .codeLevels: code.completedCount,
         ])
     }
 
@@ -294,7 +305,29 @@ final class AppModel {
             mergeBestScore: merge.bestScore,
             mergeHighestLevel: merge.highestLevel,
             mergeGames: merge.gamesPlayed,
-            mergeBestCombo: merge.bestCombo
+            mergeBestCombo: merge.bestCombo,
+            popperLevelsSolved: popper.completedCount,
+            popperLevelsTotal: popper.levelCount,
+            popperThreeStarLevels: popper.progress.stars.values.filter { $0 >= 3 }.count,
+            popperStars: popper.totalStars,
+            popperKittensRescued: popper.progress.kittensRescued,
+            popperBestShot: popper.progress.bestShot,
+            popperRegionsDone: YarnPopperRegion.all.filter { region in
+                popper.regionRange(region.index).allSatisfy { popper.stars(for: $0) > 0 }
+            }.count,
+            popperPerfectRegions: YarnPopperRegion.all.filter { region in
+                popper.regionRange(region.index).allSatisfy { popper.stars(for: $0) >= 3 }
+            }.count,
+            codeLevelsSolved: code.completedCount,
+            codeLevelsTotal: code.levelCount,
+            codeThreeStarLevels: code.progress.stars.values.filter { $0 >= 3 }.count,
+            codeFirstTry: code.progress.solvedFirstTry,
+            codeInThree: code.progress.solvedInThree,
+            codeNoHints: code.progress.solvedWithoutHints,
+            codeDailyDays: code.progress.dailyDays.count,
+            codeBestStreak: code.bestDailyStreak,
+            codeTiersDone: (0..<4).filter { code.isTierDone($0) }.count,
+            codeMasterDone: code.isTierDone(3)
         )
     }
 
@@ -416,6 +449,8 @@ final class AppModel {
         taxi.reset()
         colony.reset()
         merge.reset()
+        popper.reset()
+        code.reset()
         isTutorialSkipped = false
         UserDefaults.standard.removeObject(forKey: Self.tutorialSkippedKey)
     }

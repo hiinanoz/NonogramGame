@@ -50,6 +50,16 @@ struct RootView: View {
                     case .mergeHub: KittenMergeHubView()
                     case .mergeGame(let token):
                         KittenMergeGameScreen(saved: model.merge.savedGame, best: model.merge.bestScore).id(token)
+                    case .popperHub: YarnPopperHubView()
+                    case .popperGame(let level):
+                        YarnPopperGameScreen(levelNumber: level, saved: model.popper.savedGame(for: level)).id(level)
+                    case .codeHub: CatCodeHubView()
+                    case .codeGame(let level):
+                        CatCodeGameScreen(levelNumber: level, day: nil, saved: model.code.savedGame(level: level, day: nil)).id(level)
+                    case .codeDaily:
+                        let day = model.code.todayNumber
+                        CatCodeGameScreen(levelNumber: nil, day: day, saved: model.code.savedGame(level: CatCodeCatalog.daily(dayNumber: day).levelNumber, day: day))
+                            .id("daily-\(day)")
                     }
                 }
         }

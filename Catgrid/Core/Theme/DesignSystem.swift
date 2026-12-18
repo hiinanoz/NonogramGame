@@ -13,6 +13,8 @@ enum ModeStyle: CaseIterable {
     case taxi
     case colony
     case merge
+    case popper
+    case code
 
     /// Kayıt için sabit ad.
     var key: String { String(describing: self) }
@@ -38,6 +40,10 @@ enum ModeStyle: CaseIterable {
         case (.colony, true): Color(hex: "#9ED69A")
         case (.merge, false): Color(hex: "#D9577F")
         case (.merge, true): Color(hex: "#F59BB8")
+        case (.popper, false): Color(hex: "#3E7FD0")
+        case (.popper, true): Color(hex: "#93C2F5")
+        case (.code, false): Color(hex: "#7E57C9")
+        case (.code, true): Color(hex: "#C3A6F2")
         }
     }
 
@@ -66,6 +72,10 @@ enum ModeStyle: CaseIterable {
         case (.colony, true): [Color(hex: "#2B3D28"), Color(hex: "#21301F")]
         case (.merge, false): [Color(hex: "#FFF0E6"), Color(hex: "#FAD9CF")]
         case (.merge, true): [Color(hex: "#40303A"), Color(hex: "#33252E")]
+        case (.popper, false): [Color(hex: "#E4F0FF"), Color(hex: "#C9DEFA")]
+        case (.popper, true): [Color(hex: "#263447"), Color(hex: "#1D2838")]
+        case (.code, false): [Color(hex: "#F3ECFF"), Color(hex: "#E0D3F7")]
+        case (.code, true): [Color(hex: "#30293F"), Color(hex: "#251F33")]
         }
     }
 
@@ -81,6 +91,8 @@ enum ModeStyle: CaseIterable {
         case (.taxi, false): Color(hex: "#8A4A12")
         case (.colony, false): Color(hex: "#2F6B2B")
         case (.merge, false): Color(hex: "#9A2F55")
+        case (.popper, false): Color(hex: "#1F4E8C")
+        case (.code, false): Color(hex: "#4E2F8A")
         case (_, true): theme.textPrimary
         }
     }
@@ -96,6 +108,8 @@ enum ModeStyle: CaseIterable {
         case .taxi: "car.fill"
         case .colony: "house.fill"
         case .merge: "plus.square.on.square"
+        case .popper: "circle.hexagongrid.fill"
+        case .code: "lock.square.stack.fill"
         }
     }
 
@@ -112,6 +126,8 @@ enum ModeStyle: CaseIterable {
         case .taxi: ""
         case .colony: ""
         case .merge: ""
+        case .popper: ""
+        case .code: ""
         }
     }
 
@@ -127,6 +143,8 @@ enum ModeStyle: CaseIterable {
         case .taxi: "mode-taxi"
         case .colony: "mode-colony"
         case .merge: "mode-merge"
+        case .popper: "mode-popper"
+        case .code: "mode-code"
         }
     }
 }

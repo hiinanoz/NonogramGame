@@ -27,6 +27,10 @@ final class GameCenterService: NSObject {
         case colonyLevels = "catgrid.colony.levels"
         /// Yavru Birleştir en yüksek skoru
         case mergeBest = "catgrid.merge.best"
+        /// Kazanılan Yumak Patlat bölümü sayısı
+        case popperLevels = "catgrid.popper.levels"
+        /// Çözülen Kedi Şifresi bölümü sayısı
+        case codeLevels = "catgrid.code.levels"
     }
 
     private var lastSubmitted: [Leaderboard: Int] = [:]

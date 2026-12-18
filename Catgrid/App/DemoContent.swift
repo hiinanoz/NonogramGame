@@ -115,7 +115,62 @@ enum DemoContent {
         if let best {
             colony.saveGame(PawColonySavedGame(level: 9, game: best.game))
         }
+        seedNewModes(model)
         model.refreshBadges()
+    }
+
+    /// Yeni modlar:
+    /// - Yavru Birleştir: köşe stratejisiyle oynanmış, Bengal'e ulaşmış süren bir oyun.
+    /// - Yumak Patlat: ilk 11 bölüm bitmiş, 12. bölümde iki atış yapılmış.
+    /// - Kedi Şifresi: ilk 21 bölüm çözülmüş, 22. bölümde üç tahmin yapılmış; 4 günlük seri.
+    @MainActor
+    private static func seedNewModes(_ model: AppModel) {
+        let merge = model.merge
+        var board = KittenMergeGame(seed: 2026)
+        let order: [KittenMergeDirection] = [.down, .left, .right, .up]
+        for _ in 0..<600 where !board.isOver && board.bestLevel < 7 {
+            for direction in order {
+                if let move = board.move(direction) {
+                    merge.record(game: board, merges: move.merges.count)
+                    break
+                }
+            }
+        }
+        if !board.isOver { merge.saveGame(board) }
+
+        let popper = model.popper
+        popper.markRulesSeen()
+        for level in 1...11 {
+            popper.recordWin(level: level, stars: level % 5 == 3 ? 2 : 3)
+            popper.recordShot(rescued: min(4, 1 + level / 35), cleared: 6 + level % 7)
+        }
+        var shots = YarnPopperGame(level: YarnPopperCatalog.level(12))
+        for angle in [78.0, 104.0] where shots.status == .playing {
+            shots.shoot(angle: angle)
+        }
+        if shots.status == .playing { popper.saveGame(shots) }
+
+        let code = model.code
+        code.markRulesSeen()
+        for level in 1...21 {
+            var game = CatCodeCatalog.game(level: level)
+            while game.status == .playing, game.guesses.count < (level % 3 == 1 ? 3 : 4), let guess = game.bestGuess() {
+                game.submit(guess)
+            }
+            if game.status == .playing { game.submit(game.code) }
+            if game.status == .won { code.recordWin(game: game, day: nil) }
+        }
+        for daysAgo in 1...4 {
+            var daily = CatCodeCatalog.daily(dayNumber: code.todayNumber - daysAgo)
+            daily.submit(daily.code)
+            code.recordWin(game: daily, day: code.todayNumber - daysAgo)
+        }
+        var open = CatCodeCatalog.game(level: 22)
+        for _ in 0..<3 {
+            guard let guess = open.bestGuess(), guess != open.code else { break }
+            open.submit(guess)
+        }
+        if open.status == .playing, !open.guesses.isEmpty { code.saveGame(open, day: nil) }
     }
 
     /// Son 6 günün günlük bulmacası çözülmüş (seri); bugünkü oynanmayı bekliyor.

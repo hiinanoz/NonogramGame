@@ -37,6 +37,13 @@ enum Route: Hashable {
     /// Yavru Birleştir (2048 tarzı birleştirme) modu; her açılışta yeni kimlik.
     case mergeHub
     case mergeGame(String)
+    /// Yumak Patlat (balon atıcı) modu.
+    case popperHub
+    case popperGame(level: Int)
+    /// Kedi Şifresi (Mastermind tarzı çıkarım) modu.
+    case codeHub
+    case codeGame(level: Int)
+    case codeDaily
 }
 
 /// Uygulama içi gezinme yığını. Ekranlar doğrudan `NavigationLink` yerine bunu kullanır

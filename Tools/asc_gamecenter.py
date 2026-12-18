@@ -102,6 +102,26 @@ LEADERBOARDS = {
         "pt-BR": ("Recorde da Fusão de Gatinhos", " pontos", " ponto"),
         "ko": ("아기 고양이 합치기 최고 점수", "점", "점"),
     }),
+    "catgrid.popper.levels": ("Yarn Popper levels", "DESC", "MOST_RECENT_SCORE", {
+        "en-US": ("Yarn Popper Levels", " levels", " level"),
+        "tr": ("Yumak Patlat Bölümleri", " bölüm", " bölüm"),
+        "ja": ("毛糸ポッパー クリア数", "ステージ", "ステージ"),
+        "de-DE": ("Wollknaller-Level", " Level", " Level"),
+        "fr-FR": ("Niveaux Pelotes Éclatées", " niveaux", " niveau"),
+        "es-ES": ("Niveles de Ovillos Explosivos", " niveles", " nivel"),
+        "pt-BR": ("Fases do Estoura Novelos", " fases", " fase"),
+        "ko": ("털실 팡팡 레벨", "레벨", "레벨"),
+    }),
+    "catgrid.code.levels": ("Cat Code levels", "DESC", "MOST_RECENT_SCORE", {
+        "en-US": ("Cat Code Levels", " levels", " level"),
+        "tr": ("Kedi Şifresi Bölümleri", " bölüm", " bölüm"),
+        "ja": ("ネコ暗号 クリア数", "ステージ", "ステージ"),
+        "de-DE": ("Katzencode-Level", " Level", " Level"),
+        "fr-FR": ("Niveaux Code Chat", " niveaux", " niveau"),
+        "es-ES": ("Niveles de Código Gatuno", " niveles", " nivel"),
+        "pt-BR": ("Fases do Código Felino", " fases", " fase"),
+        "ko": ("고양이 암호 레벨", "레벨", "레벨"),
+    }),
 }
 
 

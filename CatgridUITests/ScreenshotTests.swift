@@ -22,13 +22,50 @@ final class ScreenshotTests: XCTestCase {
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale, "-screenshots", "-disableAds"]
         app.launch()
 
-        // 1. Ana sayfa: "Devam et" kartı ve sekiz mod
+        // 1. Ana sayfa: "Devam et" kartı ve modlar
         let cats = app.buttons["home.mode.cats"]
         XCTAssertTrue(cats.waitForExistence(timeout: 20))
         settle(3)
         capture("01_home")
 
-        // 2. Yumak Taksi: 18. bölüm, birkaç araba yola çıkmış
+        // 2. Yavru Birleştir: Bengal'e ulaşmış, süren oyun
+        tapHomeMode(app, "home.mode.merge")
+        let mergeContinue = app.buttons["merge.continue"]
+        let mergeStart = app.buttons["merge.start"]
+        XCTAssertTrue(mergeContinue.waitForExistence(timeout: 20) || mergeStart.exists)
+        settle(1.5)
+        (mergeContinue.exists ? mergeContinue : mergeStart.firstMatch).tap()
+        XCTAssertTrue(app.descendants(matching: .any)["merge.board"].waitForExistence(timeout: 20))
+        settle(2)
+        XCTAssertEqual(app.state, .runningForeground, "Yavru Birleştir açılırken uygulama kapandı")
+        capture("02_merge")
+        goHome(app)
+
+        // 3. Yumak Patlat: 12. bölüm, iki atış yapılmış, yavrular tepede
+        tapHomeMode(app, "home.mode.popper")
+        let popperPlay = app.buttons["popper.hub.play"]
+        XCTAssertTrue(popperPlay.waitForExistence(timeout: 20))
+        settle(1.5)
+        popperPlay.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["popper.board"].waitForExistence(timeout: 20))
+        settle(2)
+        XCTAssertEqual(app.state, .runningForeground, "Yumak Patlat açılırken uygulama kapandı")
+        capture("03_popper")
+        goHome(app)
+
+        // 4. Kedi Şifresi: 22. bölüm, üç tahmin ve patiler
+        tapHomeMode(app, "home.mode.code")
+        let codePlay = app.buttons["code.hub.play"]
+        XCTAssertTrue(codePlay.waitForExistence(timeout: 20))
+        settle(1.5)
+        codePlay.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["code.secret"].waitForExistence(timeout: 20))
+        settle(2)
+        XCTAssertEqual(app.state, .runningForeground, "Kedi Şifresi açılırken uygulama kapandı")
+        capture("04_code")
+        goHome(app)
+
+        // 5. Yumak Taksi: 18. bölüm, birkaç araba yola çıkmış
         tapHomeMode(app, "home.mode.taxi")
         let taxiPlay = app.buttons["taxi.hub.play"]
         XCTAssertTrue(taxiPlay.waitForExistence(timeout: 20))
@@ -37,10 +74,10 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["taxi.lot"].waitForExistence(timeout: 20))
         settle(2.5)
         XCTAssertEqual(app.state, .runningForeground, "Yumak Taksi açılırken uygulama kapandı")
-        capture("02_taxi")
+        capture("05_taxi")
         goHome(app)
 
-        // 3. Pati Kolonisi: 9. bölüm, kediler yün yollarıyla evleri kazanıyor
+        // 6. Pati Kolonisi: 9. bölüm, kediler yün yollarıyla evleri kazanıyor
         tapHomeMode(app, "home.mode.colony")
         let colonyPlay = app.buttons["paw.hub.play"]
         XCTAssertTrue(colonyPlay.waitForExistence(timeout: 20))
@@ -49,10 +86,10 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["paw.board"].waitForExistence(timeout: 20))
         settle(2.5)
         XCTAssertEqual(app.state, .runningForeground, "Pati Kolonisi açılırken uygulama kapandı")
-        capture("03_colony")
+        capture("06_colony")
         goHome(app)
 
-        // 4. Miyav Crush: Kedi Kulesi'ndeki sıradaki bölüm
+        // 7. Miyav Crush: Kedi Kulesi'ndeki sıradaki bölüm
         tapHomeMode(app, "home.mode.crush")
         let crushPlay = app.buttons["crush.hub.play"]
         XCTAssertTrue(crushPlay.waitForExistence(timeout: 20))
@@ -64,32 +101,10 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["crush.board"].waitForExistence(timeout: 20))
         settle(3)
         XCTAssertEqual(app.state, .runningForeground, "Miyav Crush açılırken uygulama kapandı")
-        capture("04_crush")
+        capture("07_crush")
         goHome(app)
 
-        // 5. Miyav Sort: sıradaki bölümün dalları
-        tapHomeMode(app, "home.mode.birds")
-        let birdsPlay = app.buttons["birds.hub.play"]
-        XCTAssertTrue(birdsPlay.waitForExistence(timeout: 20))
-        settle(1.5)
-        birdsPlay.tap()
-        _ = app.descendants(matching: .any)["birds.board"].waitForExistence(timeout: 30)
-        settle(3)
-        capture("05_sort")
-        goHome(app)
-
-        // 6. Kedi Kutusu: yarısı dolu, devam eden oyun
-        tapHomeMode(app, "home.mode.block")
-        let blockContinue = app.buttons["block.continue"]
-        XCTAssertTrue(blockContinue.waitForExistence(timeout: 20))
-        settle(1)
-        blockContinue.tap()
-        _ = app.descendants(matching: .any)["block.board"].waitForExistence(timeout: 20)
-        settle(2)
-        capture("06_block")
-        goHome(app)
-
-        // 7. Kedi Bulmaca oyunu (serüven haritasından): kedilerin yarısı bulunmuş
+        // 8. Kedi Bulmaca oyunu (serüven haritasından): kedilerin yarısı bulunmuş
         tapHomeMode(app, "home.mode.cats")
         let play = app.buttons["hub.continue"]
         XCTAssertTrue(play.waitForExistence(timeout: 20))
@@ -98,11 +113,11 @@ final class ScreenshotTests: XCTestCase {
         let catBoard = app.descendants(matching: .any)["cat.board"]
         _ = catBoard.waitForExistence(timeout: 20)
         settle(2)
-        capture("07_cat_game")
+        capture("08_cat_game")
         goBack(app)
         goBack(app)
 
-        // 8. Nonogram: yarısı çözülmüş bölüm
+        // 9. Nonogram: yarısı çözülmüş bölüm
         let collectionMode = app.buttons["home.mode.collection"]
         XCTAssertTrue(collectionMode.waitForExistence(timeout: 20))
         collectionMode.tap()
@@ -115,17 +130,8 @@ final class ScreenshotTests: XCTestCase {
         }
         XCTAssertTrue(board.waitForExistence(timeout: 30))
         settle(2.5)
-        capture("08_nonogram")
+        capture("09_nonogram")
         goBack(app)
-        goBack(app)
-
-        // 9. Günlük bulmaca: takvim ve seri
-        let daily = app.buttons["home.daily"]
-        XCTAssertTrue(daily.waitForExistence(timeout: 20))
-        daily.tap()
-        _ = app.buttons["daily.play"].waitForExistence(timeout: 20)
-        settle(2)
-        capture("09_daily")
         goBack(app)
 
         // 10. Kart koleksiyonu
@@ -133,7 +139,7 @@ final class ScreenshotTests: XCTestCase {
         let collection = app.buttons["home.collection"]
         XCTAssertTrue(collection.waitForExistence(timeout: 20))
         settle(1)
-        // Koleksiyon önizlemesi sekiz mod kartının altında: görünene kadar kaydır
+        // Koleksiyon önizlemesi mod kartlarının altında: görünene kadar kaydır
         // Alt menü kendi çizimimiz: düğme onun altında kalsa bile "dokunulabilir" sayılır ve dokunuş
         // Ayarlar sekmesine gider. Düğme menünün üst kenarının belirgin biçimde üstüne çıkana kadar kaydır.
         let tabBarTop = app.buttons["tab.home"].waitForExistence(timeout: 5)

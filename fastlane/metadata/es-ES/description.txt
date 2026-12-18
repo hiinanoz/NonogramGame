@@ -17,6 +17,11 @@ Toca un coche con el camino libre: va a la parada y los ovillos suben por colore
 NUEVO: COLONIA DE PATITAS
 ¡Los ratones se han mudado al pueblo de Muffin! Traza caminos de lana entre las casas para enviar a tus gatos, haz crecer tus casas y recupéralas. Cinco regiones, cada una con su jefe ratón, 100 niveles en total.
 
+NUEVO: TRES JUEGOS RÁPIDOS
+• Fusión de gatitos: desliza para fusionar gatitos en razas más grandes, hasta el Maine Coon.
+• Ovillos Explosivos: apunta, rebota y explota ovillos para rescatar gatitos. 150 niveles.
+• Código Gatuno: adivina qué gato se esconde en cada caja con patitas doradas y plateadas como pistas. 120 niveles y un código del día.
+
 MEOW CRUSH
 Combina tres o más premios gatunos, crea ovillos a rayas y potenciadores y cumple los objetivos de cada nivel. 300 niveles en los cuatro edificios de la Torre Gatuna, con gatos dormilones en cada piso.
 
@@ -26,7 +31,7 @@ Ordena los pájaros para que en cada rama quede una sola especie. Al completar u
 BLOQUE GATUNO
 Coloca bloques pastel en un tablero de 8×8 y limpia filas y columnas completas. Encadena combos, deja el tablero vacío y supera tu récord.
 
-Pausa cuando quieras: Meow Crush, Miau Sort, Bloque Gatuno, Taxi Ovillo y Colonia de Patitas siguen justo donde lo dejaste.
+Pausa cuando quieras: cada juego sigue justo donde lo dejaste.
 
 PUZLE DIARIO
 Un nuevo nonograma experto cada día. Mantén tu racha, recupera los días perdidos y gana insignias semanales.

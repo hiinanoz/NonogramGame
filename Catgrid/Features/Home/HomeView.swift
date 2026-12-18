@@ -146,6 +146,12 @@ struct HomeView: View {
             ModeEntry(style: .merge, title: "Kitten Merge", caption: Text("Best \(model.merge.bestScore)"),
                       identifier: "home.mode.merge", hub: .mergeHub, resume: .mergeGame(UUID().uuidString),
                       isNew: model.merge.gamesPlayed == 0 && model.merge.savedGame == nil),
+            ModeEntry(style: .popper, title: "Yarn Popper", caption: Text("Level \(model.popper.currentLevel)"),
+                      identifier: "home.mode.popper", hub: .popperHub, resume: .popperGame(level: model.popper.currentLevel),
+                      isNew: model.popper.completedCount == 0),
+            ModeEntry(style: .code, title: "Cat Code", caption: Text("Level \(model.code.currentLevel)"),
+                      identifier: "home.mode.code", hub: .codeHub, resume: .codeGame(level: model.code.currentLevel),
+                      isNew: model.code.progress.gamesWon == 0),
         ]
     }
 
@@ -400,6 +406,10 @@ struct ModeCard<Caption: View>: View {
                         PawColonyCardArt()
                     } else if style == .merge {
                         KittenMergeCardArt()
+                    } else if style == .popper {
+                        YarnPopperCardArt()
+                    } else if style == .code {
+                        CatCodeCardArt()
                     } else if LoopingCatAnimation.isAvailable(style.animation) {
                         LoopingCatView(name: style.animation)
                     } else {

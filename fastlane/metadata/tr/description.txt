@@ -17,6 +17,11 @@ YENİ: YUMAK TAKSİ
 YENİ: PATİ KOLONİSİ
 Fareler Muffin'in mahallesine yerleşmiş! Evler arasında yün yolları çekip kedilerini gönder, evlerini büyüt ve mahalleyi geri al. Her birinin sonunda bir fare lideri bekleyen beş bölgede 100 bölüm.
 
+YENİ: ÜÇ HIZLI OYUN
+• Yavru Birleştir: kaydır, yavruları birleştir, Maine Coon'a kadar büyük türlere ulaş.
+• Yumak Patlat: nişan al, duvardan sektir, yumakları patlat ve dolanmış yavruları kurtar. 150 bölüm.
+• Kedi Şifresi: hangi kutuda hangi kedi saklanıyor? Altın ve gümüş patiler ipucu verir. 120 bölüm ve Günlük Şifre.
+
 MİYAV CRUSH
 Üç ya da daha fazla kedi ödülünü eşleştir, çizgili yumaklar ve güçlendiriciler oluştur, bölüm hedeflerini tamamla. Kedi Kulesi'nin dört binasında 300 bölüm; her dairede uyuklayan kediler.
 
@@ -26,7 +31,7 @@ Kuşları sırala, her dalda tek tür kalsın. Dal tamamlanınca kuşlar uçar, 
 KEDİ KUTUSU
 Pastel blokları 8×8 tahtaya yerleştir, dolan satır ve sütunları temizle. Kombolar yap, tahtayı tamamen boşalt ve rekorunu geç.
 
-İstediğin an ara ver: Miyav Crush, Miyav Sort, Kedi Kutusu, Yumak Taksi ve Pati Kolonisi kaldığın yerden devam eder.
+İstediğin an ara ver: her oyun kaldığın yerden devam eder.
 
 GÜNLÜK BULMACA
 Her gün yeni bir uzman nonogram. Serini sürdür, kaçırdığın günleri tamamla, haftalık rozetler kazan.

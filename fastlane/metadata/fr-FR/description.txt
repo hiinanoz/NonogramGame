@@ -6,7 +6,7 @@ Catgrid Collection est un jeu de nonogrammes (aussi appelés logigrammes ou hanj
 Du Siamois et du Persan au Maine Coon, en passant par le Van turc et le Bobtail japonais. Chaque race propose 16 grilles, des grilles faciles en 5×5 jusqu'aux défis corsés en 12×12.
 
 COLLECTIONNE LES CARTES DE RACE
-Termine toutes les grilles d'une race pour gagner sa carte à collectionner, avec son origine, son espérance de vie, son pelage, ses traits de caractère et une anecdote amusante. Retourne la carte pour en savoir plus sur la race.
+Termine toutes les grilles d'une race pour gagner sa carte à collectionner, avec son origine, son espérance de vie, son pelage, ses traits de caractère et une anecdote amusante.
 
 PUZZLE CHAT
 Place un chat dans chaque couleur, chaque ligne et chaque colonne, sans que deux chats se touchent. 335 niveaux sur quatre cartes d'aventure au fil des saisons, du jardin printanier au conte d'hiver. En mode facile, les cases autour de chaque chat trouvé sont barrées pour toi ; en mode difficile, tout est entre tes pattes.
@@ -17,6 +17,11 @@ Touche une voiture dont la route est libre : elle file à la station et les pelo
 NOUVEAU : COLONIE DES PATTES
 Les souris ont envahi la ville de Muffin ! Trace des chemins de laine entre les maisons pour envoyer tes chats, fais grandir tes maisons et reprends-les. Cinq régions, chacune avec son chef souris, 100 niveaux en tout.
 
+NOUVEAU : TROIS JEUX RAPIDES
+• Fusion de chatons : glisse pour fusionner les chatons en races plus grandes, jusqu'au Maine Coon.
+• Pelotes Éclatées : vise, fais rebondir et éclate les pelotes pour sauver les chatons. 150 niveaux.
+• Code Chat : devine quel chat se cache dans chaque boîte grâce aux pattes dorées et argentées. 120 niveaux et un code du jour.
+
 MEOW CRUSH
 Associe au moins trois friandises pour chat, crée des pelotes rayées et des bonus, et remplis les objectifs de chaque niveau. 300 niveaux dans les quatre immeubles de la Tour des Chats, avec des chats endormis dans chaque appartement.
 
@@ -26,13 +31,10 @@ Trie les oiseaux pour qu'il n'y ait qu'une espèce par branche. Une branche comp
 BLOC CHAT
 Pose des blocs pastel sur un plateau 8×8 et efface les lignes et colonnes pleines. Enchaîne les combos, vide tout le plateau et bats ton record.
 
-Pause à tout moment : Meow Crush, Miaou Sort, Bloc Chat, Taxi Pelote et Colonie des Pattes reprennent là où tu t'étais arrêté.
+Pause à tout moment : chaque jeu reprend là où tu t'étais arrêté.
 
 GRILLE DU JOUR
 Un nouveau nonogramme expert chaque jour. Garde ta série, rattrape les jours manqués et gagne des badges hebdomadaires.
-
-PARTAGE ET DÉFIS
-Partage tes grilles résolues avec tes amis et grimpe dans les classements Game Center.
 
 APPRENDS EN QUELQUES MINUTES
 L'École des chatons t'enseigne chaque technique pas à pas, en 6 courtes leçons.

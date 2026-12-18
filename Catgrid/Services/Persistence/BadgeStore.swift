@@ -8,6 +8,8 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
     case taxi
     case colony
     case merge
+    case popper
+    case code
 
     var id: String { rawValue }
 
@@ -19,6 +21,8 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
         case .taxi: "Yarn Taxi"
         case .colony: "Paw Colony"
         case .merge: "Kitten Merge"
+        case .popper: "Yarn Popper"
+        case .code: "Cat Code"
         }
     }
 
@@ -31,6 +35,8 @@ enum BadgeMode: String, CaseIterable, Identifiable, Hashable {
         case .taxi: "Yarn Taxi"
         case .colony: "Paw Colony"
         case .merge: "Kitten Merge"
+        case .popper: "Yarn Popper"
+        case .code: "Cat Code"
         }
     }
 }
@@ -175,6 +181,47 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
     case mergeGames50
     case mergeGames100
     case mergeTriple
+    // MARK: Yumak Patlat
+    case popperFirst
+    case popper10
+    case popper25
+    case popper50
+    case popper75
+    case popper100
+    case popperAll
+    case popperThreeStars
+    case popperThreeStars10
+    case popperThreeStars25
+    case popperThreeStars50
+    case popperStars100
+    case popperStars250
+    case popperKittens10
+    case popperKittens50
+    case popperKittens200
+    case popperShot10
+    case popperShot20
+    case popperRegion
+    case popperPerfectRegion
+    case codeFirst
+    case code10
+    case code25
+    case code50
+    case code75
+    case code100
+    case codeAll
+    case codeThreeStars10
+    case codeThreeStars50
+    case codeFirstTry
+    case codeInThree
+    case codeInThree10
+    case codeNoHints10
+    case codeDailyFirst
+    case codeStreak3
+    case codeStreak7
+    case codeStreak30
+    case codeDaily50
+    case codeTier
+    case codeMaster
 
     var id: String { rawValue }
 
@@ -201,6 +248,13 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
              .mergeNorwegian, .mergeMaineCoon, .mergeAngora, .mergeVan, .mergeScore1k, .mergeScore5k, .mergeScore10k,
              .mergeScore25k, .mergeScore50k, .mergeGames10, .mergeGames50, .mergeGames100, .mergeTriple:
             .merge
+        case .popperFirst, .popper10, .popper25, .popper50, .popper75, .popper100, .popperAll, .popperThreeStars,
+             .popperThreeStars10, .popperThreeStars25, .popperThreeStars50, .popperStars100, .popperStars250,
+             .popperKittens10, .popperKittens50, .popperKittens200, .popperShot10, .popperShot20, .popperRegion,
+             .popperPerfectRegion:
+            .popper
+        case .codeFirst, .code10, .code25, .code50, .code75, .code100, .codeAll, .codeThreeStars10, .codeThreeStars50, .codeFirstTry, .codeInThree, .codeInThree10, .codeNoHints10, .codeDailyFirst, .codeStreak3, .codeStreak7, .codeStreak30, .codeDaily50, .codeTier, .codeMaster:
+            .code
         default:
             .cats
         }
@@ -340,6 +394,46 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .mergeGames50: "heart.fill"
         case .mergeGames100: "house.fill"
         case .mergeTriple: "square.stack.3d.up.fill"
+        case .popperFirst: "circle.hexagongrid.fill"
+        case .popper10: "pawprint.fill"
+        case .popper25: "scope"
+        case .popper50: "target"
+        case .popper75: "burst.fill"
+        case .popper100: "sparkles"
+        case .popperAll: "crown.fill"
+        case .popperThreeStars: "star.fill"
+        case .popperThreeStars10: "star.circle.fill"
+        case .popperThreeStars25: "star.square.on.square.fill"
+        case .popperThreeStars50: "bolt.fill"
+        case .popperStars100: "moon.stars.fill"
+        case .popperStars250: "sun.max.fill"
+        case .popperKittens10: "cat.fill"
+        case .popperKittens50: "heart.fill"
+        case .popperKittens200: "house.fill"
+        case .popperShot10: "flame.fill"
+        case .popperShot20: "tornado"
+        case .popperRegion: "map.fill"
+        case .popperPerfectRegion: "trophy.fill"
+        case .codeFirst: "lock.open.fill"
+        case .code10: "key.fill"
+        case .code25: "magnifyingglass"
+        case .code50: "eyeglasses"
+        case .code75: "brain.head.profile"
+        case .code100: "sparkles"
+        case .codeAll: "crown.fill"
+        case .codeThreeStars10: "star.circle.fill"
+        case .codeThreeStars50: "star.square.on.square.fill"
+        case .codeFirstTry: "bolt.fill"
+        case .codeInThree: "3.circle.fill"
+        case .codeInThree10: "flame.fill"
+        case .codeNoHints10: "lightbulb.slash.fill"
+        case .codeDailyFirst: "calendar"
+        case .codeStreak3: "calendar.badge.clock"
+        case .codeStreak7: "calendar.badge.checkmark"
+        case .codeStreak30: "medal.fill"
+        case .codeDaily50: "calendar.circle.fill"
+        case .codeTier: "checkmark.seal.fill"
+        case .codeMaster: "trophy.fill"
         }
     }
 
@@ -473,6 +567,46 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .mergeGames50: "Devoted Friend"
         case .mergeGames100: "Kitten Keeper"
         case .mergeTriple: "Triple Merge"
+        case .popperFirst: "First Pop"
+        case .popper10: "Yarn Flinger"
+        case .popper25: "Sharp Aim"
+        case .popper50: "Sure Shot"
+        case .popper75: "Pop Star"
+        case .popper100: "Yarn Wizard"
+        case .popperAll: "Every Kitten Home"
+        case .popperThreeStars: "Clean Shot"
+        case .popperThreeStars10: "Steady Paw"
+        case .popperThreeStars25: "Precision Paw"
+        case .popperThreeStars50: "Trick Shooter"
+        case .popperStars100: "Starry Yarn"
+        case .popperStars250: "Shining Shooter"
+        case .popperKittens10: "Kitten Rescuer"
+        case .popperKittens50: "Kitten Hero"
+        case .popperKittens200: "Kitten Guardian"
+        case .popperShot10: "Great Shot"
+        case .popperShot20: "Yarn Avalanche"
+        case .popperRegion: "Attic Cleared"
+        case .popperPerfectRegion: "Perfect Region"
+        case .codeFirst: "Code Cracker"
+        case .code10: "Box Peeker"
+        case .code25: "Box Detective"
+        case .code50: "Sharp Whiskers"
+        case .code75: "Code Whisperer"
+        case .code100: "Mastermind Cat"
+        case .codeAll: "Every Box Open"
+        case .codeThreeStars10: "Quick Whiskers"
+        case .codeThreeStars50: "Lightning Logic"
+        case .codeFirstTry: "Lucky Paw"
+        case .codeInThree: "Three and Done"
+        case .codeInThree10: "Hot Streak Detective"
+        case .codeNoHints10: "No Hints Needed"
+        case .codeDailyFirst: "Daily Detective"
+        case .codeStreak3: "Three Days Running"
+        case .codeStreak7: "Code Week"
+        case .codeStreak30: "Code Month"
+        case .codeDaily50: "Code Regular"
+        case .codeTier: "Stage Cleared"
+        case .codeMaster: "Master of Boxes"
         }
     }
 
@@ -606,6 +740,46 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .mergeGames50: "Play 50 Kitten Merge games."
         case .mergeGames100: "Play 100 Kitten Merge games."
         case .mergeTriple: "Make 3 merges with a single swipe."
+        case .popperFirst: "Win your first Yarn Popper level."
+        case .popper10: "Win 10 Yarn Popper levels."
+        case .popper25: "Win 25 Yarn Popper levels."
+        case .popper50: "Win 50 Yarn Popper levels."
+        case .popper75: "Win 75 Yarn Popper levels."
+        case .popper100: "Win 100 Yarn Popper levels."
+        case .popperAll: "Win every Yarn Popper level."
+        case .popperThreeStars: "Get 3 stars on a Yarn Popper level."
+        case .popperThreeStars10: "Get 3 stars on 10 Yarn Popper levels."
+        case .popperThreeStars25: "Get 3 stars on 25 Yarn Popper levels."
+        case .popperThreeStars50: "Get 3 stars on 50 Yarn Popper levels."
+        case .popperStars100: "Collect 100 stars in Yarn Popper."
+        case .popperStars250: "Collect 250 stars in Yarn Popper."
+        case .popperKittens10: "Rescue 10 kittens in Yarn Popper."
+        case .popperKittens50: "Rescue 50 kittens in Yarn Popper."
+        case .popperKittens200: "Rescue 200 kittens in Yarn Popper."
+        case .popperShot10: "Pop or drop 10 yarns with one shot."
+        case .popperShot20: "Pop or drop 20 yarns with one shot."
+        case .popperRegion: "Finish every level of a Yarn Popper region."
+        case .popperPerfectRegion: "Get 3 stars on every level of a Yarn Popper region."
+        case .codeFirst: "Crack your first Cat Code level."
+        case .code10: "Crack 10 Cat Code levels."
+        case .code25: "Crack 25 Cat Code levels."
+        case .code50: "Crack 50 Cat Code levels."
+        case .code75: "Crack 75 Cat Code levels."
+        case .code100: "Crack 100 Cat Code levels."
+        case .codeAll: "Crack every Cat Code level."
+        case .codeThreeStars10: "Get 3 stars on 10 Cat Code levels."
+        case .codeThreeStars50: "Get 3 stars on 50 Cat Code levels."
+        case .codeFirstTry: "Crack a code with your very first guess."
+        case .codeInThree: "Crack a code in 3 guesses or fewer."
+        case .codeInThree10: "Crack 10 codes in 3 guesses or fewer."
+        case .codeNoHints10: "Crack 10 codes without hints."
+        case .codeDailyFirst: "Crack your first Daily Code."
+        case .codeStreak3: "Crack the Daily Code 3 days in a row."
+        case .codeStreak7: "Crack the Daily Code 7 days in a row."
+        case .codeStreak30: "Crack the Daily Code 30 days in a row."
+        case .codeDaily50: "Crack 50 Daily Codes."
+        case .codeTier: "Finish every level of a Cat Code stage."
+        case .codeMaster: "Finish every Master level of Cat Code."
         }
     }
 
@@ -739,6 +913,46 @@ enum Badge: String, CaseIterable, Identifiable, Codable {
         case .mergeGames50: progress.mergeGames >= 50
         case .mergeGames100: progress.mergeGames >= 100
         case .mergeTriple: progress.mergeBestCombo >= 3
+        case .popperFirst: progress.popperLevelsSolved >= 1
+        case .popper10: progress.popperLevelsSolved >= 10
+        case .popper25: progress.popperLevelsSolved >= 25
+        case .popper50: progress.popperLevelsSolved >= 50
+        case .popper75: progress.popperLevelsSolved >= 75
+        case .popper100: progress.popperLevelsSolved >= 100
+        case .popperAll: progress.popperLevelsTotal > 0 && progress.popperLevelsSolved >= progress.popperLevelsTotal
+        case .popperThreeStars: progress.popperThreeStarLevels >= 1
+        case .popperThreeStars10: progress.popperThreeStarLevels >= 10
+        case .popperThreeStars25: progress.popperThreeStarLevels >= 25
+        case .popperThreeStars50: progress.popperThreeStarLevels >= 50
+        case .popperStars100: progress.popperStars >= 100
+        case .popperStars250: progress.popperStars >= 250
+        case .popperKittens10: progress.popperKittensRescued >= 10
+        case .popperKittens50: progress.popperKittensRescued >= 50
+        case .popperKittens200: progress.popperKittensRescued >= 200
+        case .popperShot10: progress.popperBestShot >= 10
+        case .popperShot20: progress.popperBestShot >= 20
+        case .popperRegion: progress.popperRegionsDone >= 1
+        case .popperPerfectRegion: progress.popperPerfectRegions >= 1
+        case .codeFirst: progress.codeLevelsSolved >= 1
+        case .code10: progress.codeLevelsSolved >= 10
+        case .code25: progress.codeLevelsSolved >= 25
+        case .code50: progress.codeLevelsSolved >= 50
+        case .code75: progress.codeLevelsSolved >= 75
+        case .code100: progress.codeLevelsSolved >= 100
+        case .codeAll: progress.codeLevelsTotal > 0 && progress.codeLevelsSolved >= progress.codeLevelsTotal
+        case .codeThreeStars10: progress.codeThreeStarLevels >= 10
+        case .codeThreeStars50: progress.codeThreeStarLevels >= 50
+        case .codeFirstTry: progress.codeFirstTry >= 1
+        case .codeInThree: progress.codeInThree >= 1
+        case .codeInThree10: progress.codeInThree >= 10
+        case .codeNoHints10: progress.codeNoHints >= 10
+        case .codeDailyFirst: progress.codeDailyDays >= 1
+        case .codeStreak3: progress.codeBestStreak >= 3
+        case .codeStreak7: progress.codeBestStreak >= 7
+        case .codeStreak30: progress.codeBestStreak >= 30
+        case .codeDaily50: progress.codeDailyDays >= 50
+        case .codeTier: progress.codeTiersDone >= 1
+        case .codeMaster: progress.codeMasterDone
         }
     }
 }
@@ -804,6 +1018,31 @@ struct BadgeProgress: Equatable {
     var mergeGames = 0
     /// Tek kaydırmadaki en çok birleşme.
     var mergeBestCombo = 0
+    // Yumak Patlat
+    var popperLevelsSolved = 0
+    var popperLevelsTotal = 0
+    var popperThreeStarLevels = 0
+    var popperStars = 0
+    var popperKittensRescued = 0
+    /// Tek atışta patlayan + düşen en çok yumak.
+    var popperBestShot = 0
+    /// Tüm bölümleri bitmiş bölgeler.
+    var popperRegionsDone = 0
+    /// Tüm bölümleri 3 yıldızlı bölgeler.
+    var popperPerfectRegions = 0
+    // Kedi Şifresi
+    var codeLevelsSolved = 0
+    var codeLevelsTotal = 0
+    var codeThreeStarLevels = 0
+    var codeFirstTry = 0
+    /// Üç ya da daha az tahminde çözülenler.
+    var codeInThree = 0
+    var codeNoHints = 0
+    var codeDailyDays = 0
+    var codeBestStreak = 0
+    /// Tüm bölümleri bitmiş zorluk basamakları.
+    var codeTiersDone = 0
+    var codeMasterDone = false
 }
 
 /// Kazanılan rozetler (kazanma tarihiyle) ve art arda hatasız çözüm sayısı. Rozetler bir kez

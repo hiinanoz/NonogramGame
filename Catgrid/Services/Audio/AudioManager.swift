@@ -39,6 +39,14 @@ enum SoundEffect: String, CaseIterable {
     case mergePop = "merge_pop"
     case mergeSlide = "merge_slide"
     case mergeNewCat = "merge_newcat"
+    // Yumak Patlat: fırlatma, patlama, oturma
+    case popperShoot = "popper_shoot"
+    case popperPop = "popper_pop"
+    case popperLand = "popper_land"
+    // Kedi Şifresi: kutuya yerleşme, pati damgası, kapak açılması
+    case codePlace = "code_place"
+    case codePaw = "code_paw"
+    case codeOpen = "code_open"
 }
 
 /// Bir müzik parçası. `gain`: parçalar arası ses farkını dengeler (ses ayarıyla çarpılır).

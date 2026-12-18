@@ -17,6 +17,11 @@ Toque em um carro com o caminho livre: ele vai até o ponto e os novelos embarca
 NOVO: COLÔNIA DAS PATINHAS
 Os ratos se mudaram para a cidade da Muffin! Puxe caminhos de lã entre as casas para enviar seus gatos, faça suas casas crescerem e retome-as. Cinco regiões, cada uma com um chefão rato, 100 fases no total.
 
+NOVO: TRÊS JOGOS RÁPIDOS
+• Fusão de Gatinhos: deslize para juntar gatinhos em raças maiores, até o Maine Coon.
+• Estoura Novelos: mire, quique e estoure novelos para resgatar gatinhos. 150 fases.
+• Código Felino: adivinhe qual gato está em cada caixa com patinhas douradas e prateadas como pistas. 120 fases e um código do dia.
+
 MEOW CRUSH
 Combine três ou mais petiscos de gato, crie novelos listrados e poderes especiais e cumpra os objetivos de cada fase. 300 fases nos quatro prédios da Torre dos Gatos, com gatos sonolentos em cada apartamento.
 
@@ -26,7 +31,7 @@ Organize os pássaros até que cada galho tenha uma só espécie. Quando um galh
 BLOCO DO GATO
 Encaixe blocos em tons pastel num tabuleiro 8×8 e limpe linhas e colunas completas. Faça combos, deixe o tabuleiro vazio e bata seu recorde.
 
-Pause quando quiser: Meow Crush, Miau Sort, Bloco do Gato, Táxi Novelo e Colônia das Patinhas continuam de onde você parou.
+Pause quando quiser: cada jogo continua de onde você parou.
 
 DESAFIO DIÁRIO
 Um novo nonograma de nível especialista todo dia. Mantenha sua sequência, recupere os dias perdidos e ganhe medalhas semanais.
