@@ -21,40 +21,19 @@ final class AdPolicyTests: XCTestCase {
         for _ in 0..<count { policy.registerCompletion(isTutorial: false, now: date) }
     }
 
-    func testTutorialNeverCountsTowardAds() {
+    func testTutorialNeverCountsTowardTheDaysLevels() {
         let policy = makePolicy()
         for _ in 0..<30 { policy.registerCompletion(isTutorial: true, now: day) }
-        XCTAssertFalse(policy.isInterstitialDue(now: day))
+        XCTAssertEqual(policy.completionsToday(now: day), 0)
+        XCTAssertFalse(policy.isPremiumPromoDue(now: day))
     }
 
-    func testNoInterstitialOnInstallDay() {
-        let policy = makePolicy()
-        complete(policy, 40, at: installDay)
-        XCTAssertFalse(policy.isInterstitialDue(now: installDay))
-    }
-
-    func testFirstTwelveLevelsOfTheDayAreFreeThenEveryFour() {
-        let policy = makePolicy()
-        complete(policy, AdPolicy.freeCompletionsPerDay, at: day)
-        XCTAssertFalse(policy.isInterstitialDue(now: day), "Günün ilk 12 bölümü reklamsız")
-        complete(policy, 3, at: day)
-        XCTAssertFalse(policy.isInterstitialDue(now: day))
-        complete(policy, 1, at: day)
-        XCTAssertTrue(policy.isInterstitialDue(now: day), "Sonra her 4 bölümde bir")
-
-        policy.recordInterstitialShown(now: day)
-        complete(policy, 4, at: day)
-        XCTAssertFalse(policy.isInterstitialDue(now: day.addingTimeInterval(60)), "En az 4 dakika ara")
-        XCTAssertTrue(policy.isInterstitialDue(now: day.addingTimeInterval(AdPolicy.minimumInterval)))
-    }
-
-    func testFreeLevelsResetEachDay() {
+    func testCompletionsResetEachDay() {
         let policy = makePolicy()
         complete(policy, 20, at: day)
+        XCTAssertEqual(policy.completionsToday(now: day), 20)
         let nextDay = day.addingTimeInterval(86_400)
         XCTAssertEqual(policy.completionsToday(now: nextDay), 0)
-        complete(policy, 5, at: nextDay)
-        XCTAssertFalse(policy.isInterstitialDue(now: nextDay))
     }
 
     func testPremiumPromoOncePerDayAfterFreeLevels() {
@@ -71,31 +50,18 @@ final class AdPolicyTests: XCTestCase {
 
 @MainActor
 final class AdCoordinatorTests: XCTestCase {
-    func testShowsInterstitialOnlyWhenDueThenContinues() async {
+    func testNeverShowsAdsBetweenLevels() {
         let service = NoAdService()
-        var clock = Date(timeIntervalSinceReferenceDate: 0)
-        let policy = AdPolicy(defaults: UserDefaults(suiteName: "AdCoordinatorTests-\(UUID().uuidString)")!, now: clock)
-        clock.addTimeInterval(86_400 * 3)
-        let coordinator = AdCoordinator(service: service, policy: policy, now: { clock })
+        let policy = AdPolicy(defaults: UserDefaults(suiteName: "AdCoordinatorTests-\(UUID().uuidString)")!)
+        let coordinator = AdCoordinator(service: service, policy: policy)
         coordinator.showsPremiumPromo = false
 
         var navigations = 0
-        for _ in 0..<(AdPolicy.freeCompletionsPerDay + AdPolicy.interstitialEvery - 1) {
+        for _ in 0..<40 {
             coordinator.puzzleCompleted(isTutorial: false)
+            coordinator.continueAfterPuzzle { navigations += 1 }
         }
-        coordinator.continueAfterPuzzle { navigations += 1 }
-        XCTAssertEqual(navigations, 1)
-        XCTAssertEqual(service.interstitialsShown, 0)
-
-        coordinator.puzzleCompleted(isTutorial: false)
-        let shown = expectation(description: "reklam sonrası devam")
-        coordinator.continueAfterPuzzle {
-            navigations += 1
-            shown.fulfill()
-        }
-        await fulfillment(of: [shown], timeout: 2)
-        XCTAssertEqual(navigations, 2)
-        XCTAssertEqual(service.interstitialsShown, 1)
+        XCTAssertEqual(navigations, 40, "Her bölümden sonra reklamsız, hemen devam edilmeli")
     }
 
     func testPremiumPromoOpensAfterTheDaysFreeLevels() async {
@@ -106,25 +72,25 @@ final class AdCoordinatorTests: XCTestCase {
         for _ in 0..<AdPolicy.freeCompletionsPerDay { coordinator.puzzleCompleted(isTutorial: false) }
         coordinator.continueAfterPuzzle {}
         try? await Task.sleep(for: .milliseconds(900))
-        XCTAssertEqual(service.interstitialsShown, 0)
         XCTAssertTrue(coordinator.isPremiumPromoPresented)
     }
 }
 
 @MainActor
 final class RemoveAdsTests: XCTestCase {
-    func testPurchasedRemoveAdsSkipsInterstitials() async {
+    func testPremiumSkipsThePromo() async {
         let service = NoAdService()
         let policy = AdPolicy(defaults: UserDefaults(suiteName: "RemoveAds-\(UUID().uuidString)")!)
         let coordinator = AdCoordinator(service: service, policy: policy)
-        coordinator.interstitialsDisabled = true
+        coordinator.isPremium = true
 
-        for _ in 0..<4 { coordinator.puzzleCompleted(isTutorial: false) }
+        for _ in 0..<AdPolicy.freeCompletionsPerDay { coordinator.puzzleCompleted(isTutorial: false) }
         var navigated = false
         coordinator.continueAfterPuzzle { navigated = true }
 
-        XCTAssertTrue(navigated, "Reklam olmadan hemen devam edilmeli")
-        XCTAssertEqual(service.interstitialsShown, 0)
+        XCTAssertTrue(navigated)
+        try? await Task.sleep(for: .milliseconds(900))
+        XCTAssertFalse(coordinator.isPremiumPromoPresented)
     }
 
     @MainActor

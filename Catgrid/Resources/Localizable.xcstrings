@@ -4297,48 +4297,48 @@
         }
       }
     },
-    "No ads between puzzles": {
+    "Helpers without watching videos": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bulmacalar arasında reklam yok"
+            "value": "Video izlemeden yardımcılar"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "パズルの合間に広告なし"
+            "value": "動画を見ずにお助けアイテム"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keine Werbung zwischen Rätseln"
+            "value": "Helfer ohne Videos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas de pubs entre les grilles"
+            "value": "Des aides sans regarder de vidéo"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin anuncios entre puzles"
+            "value": "Ayudas sin ver vídeos"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem anúncios entre as fases"
+            "value": "Ajudas sem assistir a vídeos"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "퍼즐 사이 광고 없음"
+            "value": "동영상 없이 도우미 사용"
           }
         }
       }

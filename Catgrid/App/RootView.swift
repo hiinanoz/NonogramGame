@@ -94,7 +94,7 @@ struct RootView: View {
                 .environment(\.appTheme, themeManager.theme(for: colorScheme))
         }
         .onChange(of: store.isPremium, initial: true) { _, removed in
-            ads.interstitialsDisabled = removed
+            ads.isPremium = removed
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {

@@ -4,7 +4,7 @@ import GoogleMobileAds
 import UIKit
 import UserMessagingPlatform
 
-/// Google Mobile Ads 13 ile geçiş ve ödüllü reklamlar. (11.5 sürümünde yeni iPhone ekranlarında
+/// Google Mobile Ads 13 ile yalnızca isteğe bağlı ödüllü reklamlar (geçiş reklamı yok). (11.5 sürümünde yeni iPhone ekranlarında
 /// reklamın kapatma düğmesi ekranın kenarından taşıyordu.)
 @MainActor
 @Observable
@@ -13,16 +13,13 @@ final class GoogleAdService: NSObject, AdService {
     private(set) var isPrivacyOptionsRequired = false
 
     private let configuration: AdConfiguration
-    private var interstitial: InterstitialAd?
     private var rewarded: RewardedAd?
     private var isStarted = false
     private var dismissContinuation: CheckedContinuation<Void, Never>?
     /// Teşhis için son durumlar (reklam yüklenemezse AdMob'un hata mesajı).
-    private var interstitialStatus = "not requested"
     private var rewardedStatus = "not requested"
     private var startStatus = "waiting"
     /// Art arda başarısız yüklemelerde bekleme (30 sn, 60 sn, ... en çok 5 dk).
-    private var interstitialFailures = 0
     private var rewardedFailures = 0
 
     init(configuration: AdConfiguration = .current) {
@@ -49,7 +46,6 @@ final class GoogleAdService: NSObject, AdService {
             MobileAds.shared.start { _ in continuation.resume() }
         }
         startStatus = "SDK started"
-        loadInterstitial()
         loadRewarded()
     }
 
@@ -85,25 +81,6 @@ final class GoogleAdService: NSObject, AdService {
 
     // MARK: - Yükleme
 
-    private func loadInterstitial() {
-        interstitialStatus = "loading"
-        InterstitialAd.load(with: configuration.interstitialUnitID, request: Request()) { [weak self] ad, error in
-            Task { @MainActor in
-                guard let self else { return }
-                self.interstitial = ad
-                ad?.fullScreenContentDelegate = self
-                if ad != nil {
-                    self.interstitialFailures = 0
-                    self.interstitialStatus = "ready"
-                } else {
-                    self.interstitialFailures += 1
-                    self.interstitialStatus = "failed: \(error?.localizedDescription ?? "unknown")"
-                    self.retry(after: self.interstitialFailures) { $0.loadInterstitial() }
-                }
-            }
-        }
-    }
-
     private func loadRewarded() {
         rewardedStatus = "loading"
         RewardedAd.load(with: configuration.rewardedUnitID, request: Request()) { [weak self] ad, error in
@@ -135,20 +112,6 @@ final class GoogleAdService: NSObject, AdService {
     }
 
     // MARK: - Gösterme
-
-    func showInterstitial() async -> Bool {
-        guard let ad = interstitial, let root = UIApplication.shared.topViewController else {
-            if isStarted, interstitial == nil { loadInterstitial() }
-            return false
-        }
-        interstitial = nil
-        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            dismissContinuation = continuation
-            ad.present(from: root)
-        }
-        loadInterstitial()
-        return true
-    }
 
     func showRewarded() async -> Bool {
         guard let ad = rewarded, let root = UIApplication.shared.topViewController else { return false }

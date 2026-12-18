@@ -47,7 +47,7 @@ struct PremiumPaywall: View {
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    benefit("No ads between puzzles", icon: "nosign")
+                    benefit("Helpers without watching videos", icon: "play.slash.fill")
                     benefit("9 golden puzzles for every breed", icon: "crown.fill")
                     benefit("Collect shiny Golden Cards", icon: "rectangle.stack.fill")
                     benefit("Cat Puzzle: 6 Cat Finders and 6 hints every day", icon: "cat.fill")

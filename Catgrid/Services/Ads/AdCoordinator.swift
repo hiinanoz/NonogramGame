@@ -30,10 +30,10 @@ final class AdCoordinator {
         #endif
     }
 
-    /// Premium aboneyse bölümler arası reklam (ve Premium tanıtımı) gösterilmez.
-    var interstitialsDisabled = false
+    /// Premium aboneyse Premium tanıtımı gösterilmez.
+    var isPremium = false
 
-    /// Günün reklamsız bölümleri bitince açılan Premium tanıtım ekranı (RootView sunar).
+    /// Günün ilk 12 bölümü bitince açılan Premium tanıtım ekranı (RootView sunar).
     var isPremiumPromoPresented = false
     var showsPremiumPromo = true
 
@@ -48,25 +48,12 @@ final class AdCoordinator {
         policy.registerCompletion(isTutorial: isTutorial, now: now())
     }
 
-    /// Sonuç kartından ayrılırken çağrılır: sırası geldiyse önce geçiş reklamı, sonra `action`.
-    /// Günün reklamsız bölümleri bitince günde bir kez Premium tanıtımı açılır.
+    /// Sonuç kartından ayrılırken çağrılır. Bölüm geçişlerinde reklam yok: hemen `action`;
+    /// günün ilk 12 bölümü bitince günde bir kez Premium tanıtımı açılır.
     func continueAfterPuzzle(_ action: @escaping () -> Void) {
-        guard !interstitialsDisabled else {
-            action()
-            return
-        }
-        guard policy.isInterstitialDue(now: now()) else {
-            action()
-            presentPremiumPromoIfDue()
-            return
-        }
-        Task {
-            if await service.showInterstitial() {
-                policy.recordInterstitialShown(now: now())
-            }
-            action()
-            presentPremiumPromoIfDue()
-        }
+        action()
+        guard !isPremium else { return }
+        presentPremiumPromoIfDue()
     }
 
     private func presentPremiumPromoIfDue() {
