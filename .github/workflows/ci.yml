@@ -3,6 +3,11 @@ name: CI
 # Testler ve yayın derlemesi aynı derleyiciyle: en yeni Xcode 26 (TestFlight'a giden sürüm).
 on:
   push:
+    # App Store Connect araçları uygulamayı etkilemez; değişince CI baştan başlamasın
+    paths-ignore:
+      - Tools/asc_*.py
+      - .github/workflows/asc-*.yml
+      - .github/workflows/gamecenter.yml
   pull_request:
   workflow_dispatch:
 

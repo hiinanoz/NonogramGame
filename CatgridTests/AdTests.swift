@@ -71,7 +71,10 @@ final class AdCoordinatorTests: XCTestCase {
 
         for _ in 0..<AdPolicy.freeCompletionsPerDay { coordinator.puzzleCompleted(isTutorial: false) }
         coordinator.continueAfterPuzzle {}
-        try? await Task.sleep(for: .milliseconds(900))
+        // Tanıtım 0,6 sn sonra açılır; yavaş CI makinesinde biraz daha uzun sürebilir
+        for _ in 0..<50 where !coordinator.isPremiumPromoPresented {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
         XCTAssertTrue(coordinator.isPremiumPromoPresented)
     }
 }
